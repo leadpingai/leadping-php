@@ -124,6 +124,11 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
     private ?string $domain = null;
     
     /**
+     * @var int|null $duplicateLeadLookbackDays Days to look back for possible duplicate leads across the organization. Zero disables detection.
+    */
+    private ?int $duplicateLeadLookbackDays = null;
+    
+    /**
      * @var string|null $ein Employer Identification Number used for organization and 10DLC verification.
     */
     private ?string $ein = null;
@@ -416,6 +421,14 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+     * @return int|null
+    */
+    public function getDuplicateLeadLookbackDays(): ?int {
+        return $this->duplicateLeadLookbackDays;
+    }
+
+    /**
      * Gets the ein property value. Employer Identification Number used for organization and 10DLC verification.
      * @return string|null
     */
@@ -467,6 +480,7 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'domain' => fn(ParseNode $n) => $o->setDomain($n->getStringValue()),
+            'duplicateLeadLookbackDays' => fn(ParseNode $n) => $o->setDuplicateLeadLookbackDays($n->getIntegerValue()),
             'ein' => fn(ParseNode $n) => $o->setEin($n->getStringValue()),
             'einDocument' => fn(ParseNode $n) => $o->setEinDocument($n->getObjectValue([OrganizationResponse_einDocument::class, 'createFromDiscriminatorValue'])),
             'enabled' => fn(ParseNode $n) => $o->setEnabled($n->getBooleanValue()),
@@ -652,6 +666,7 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
         $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('description', $this->getDescription());
         $writer->writeStringValue('domain', $this->getDomain());
+        $writer->writeIntegerValue('duplicateLeadLookbackDays', $this->getDuplicateLeadLookbackDays());
         $writer->writeStringValue('ein', $this->getEin());
         $writer->writeObjectValue('einDocument', $this->getEinDocument());
         $writer->writeBooleanValue('enabled', $this->getEnabled());
@@ -849,6 +864,14 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
     */
     public function setDomain(?string $value): void {
         $this->domain = $value;
+    }
+
+    /**
+     * Sets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+     * @param int|null $value Value to set for the duplicateLeadLookbackDays property.
+    */
+    public function setDuplicateLeadLookbackDays(?int $value): void {
+        $this->duplicateLeadLookbackDays = $value;
     }
 
     /**

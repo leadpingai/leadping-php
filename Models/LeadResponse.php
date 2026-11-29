@@ -134,6 +134,11 @@ class LeadResponse implements AdditionalDataHolder, Parsable
     private ?LeadResponse_phoneIdentity $phoneIdentity = null;
     
     /**
+     * @var LeadResponse_possibleDuplicate|null $possibleDuplicate An intake match. Earlier lead details are supplied only when visible to the viewer.
+    */
+    private ?LeadResponse_possibleDuplicate $possibleDuplicate = null;
+    
+    /**
      * @var LeadResponse_processingStatus|null $processingStatus Defines the asynchronous verification and enrichment lifecycle for a lead.
     */
     private ?LeadResponse_processingStatus $processingStatus = null;
@@ -337,6 +342,7 @@ class LeadResponse implements AdditionalDataHolder, Parsable
             'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([LeadMetadata::class, 'createFromDiscriminatorValue'])),
             'modifiedAt' => fn(ParseNode $n) => $o->setModifiedAt($n->getDateTimeValue()),
             'phoneIdentity' => fn(ParseNode $n) => $o->setPhoneIdentity($n->getObjectValue([LeadResponse_phoneIdentity::class, 'createFromDiscriminatorValue'])),
+            'possibleDuplicate' => fn(ParseNode $n) => $o->setPossibleDuplicate($n->getObjectValue([LeadResponse_possibleDuplicate::class, 'createFromDiscriminatorValue'])),
             'processingStatus' => fn(ParseNode $n) => $o->setProcessingStatus($n->getEnumValue(LeadResponse_processingStatus::class)),
             'processingStatusChangedAt' => fn(ParseNode $n) => $o->setProcessingStatusChangedAt($n->getDateTimeValue()),
             'processingStatusReason' => fn(ParseNode $n) => $o->setProcessingStatusReason($n->getStringValue()),
@@ -408,6 +414,14 @@ class LeadResponse implements AdditionalDataHolder, Parsable
     */
     public function getPhoneIdentity(): ?LeadResponse_phoneIdentity {
         return $this->phoneIdentity;
+    }
+
+    /**
+     * Gets the possibleDuplicate property value. An intake match. Earlier lead details are supplied only when visible to the viewer.
+     * @return LeadResponse_possibleDuplicate|null
+    */
+    public function getPossibleDuplicate(): ?LeadResponse_possibleDuplicate {
+        return $this->possibleDuplicate;
     }
 
     /**
@@ -486,6 +500,7 @@ class LeadResponse implements AdditionalDataHolder, Parsable
         $writer->writeObjectValue('metadata', $this->getMetadata());
         $writer->writeDateTimeValue('modifiedAt', $this->getModifiedAt());
         $writer->writeObjectValue('phoneIdentity', $this->getPhoneIdentity());
+        $writer->writeObjectValue('possibleDuplicate', $this->getPossibleDuplicate());
         $writer->writeEnumValue('processingStatus', $this->getProcessingStatus());
         $writer->writeDateTimeValue('processingStatusChangedAt', $this->getProcessingStatusChangedAt());
         $writer->writeStringValue('processingStatusReason', $this->getProcessingStatusReason());
@@ -685,6 +700,14 @@ class LeadResponse implements AdditionalDataHolder, Parsable
     */
     public function setPhoneIdentity(?LeadResponse_phoneIdentity $value): void {
         $this->phoneIdentity = $value;
+    }
+
+    /**
+     * Sets the possibleDuplicate property value. An intake match. Earlier lead details are supplied only when visible to the viewer.
+     * @param LeadResponse_possibleDuplicate|null $value Value to set for the possibleDuplicate property.
+    */
+    public function setPossibleDuplicate(?LeadResponse_possibleDuplicate $value): void {
+        $this->possibleDuplicate = $value;
     }
 
     /**

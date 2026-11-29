@@ -53,6 +53,11 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
     private ?string $description = null;
     
     /**
+     * @var int|null $duplicateLeadLookbackDays Days to look back for possible duplicate leads across the organization. Zero disables detection.
+    */
+    private ?int $duplicateLeadLookbackDays = null;
+    
+    /**
      * @var string|null $ein Employer Identification Number used for organization and 10DLC verification.
     */
     private ?string $ein = null;
@@ -188,6 +193,14 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+     * @return int|null
+    */
+    public function getDuplicateLeadLookbackDays(): ?int {
+        return $this->duplicateLeadLookbackDays;
+    }
+
+    /**
      * Gets the ein property value. Employer Identification Number used for organization and 10DLC verification.
      * @return string|null
     */
@@ -209,6 +222,7 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
             'automaticallyMarkLeadsMessaged' => fn(ParseNode $n) => $o->setAutomaticallyMarkLeadsMessaged($n->getBooleanValue()),
             'calledLeadStatusId' => fn(ParseNode $n) => $o->setCalledLeadStatusId($n->getStringValue()),
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
+            'duplicateLeadLookbackDays' => fn(ParseNode $n) => $o->setDuplicateLeadLookbackDays($n->getIntegerValue()),
             'ein' => fn(ParseNode $n) => $o->setEin($n->getStringValue()),
             'isYoungerThan90' => fn(ParseNode $n) => $o->setIsYoungerThan90($n->getBooleanValue()),
             'messagedLeadStatusId' => fn(ParseNode $n) => $o->setMessagedLeadStatusId($n->getStringValue()),
@@ -315,6 +329,7 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
         $writer->writeBooleanValue('automaticallyMarkLeadsMessaged', $this->getAutomaticallyMarkLeadsMessaged());
         $writer->writeStringValue('calledLeadStatusId', $this->getCalledLeadStatusId());
         $writer->writeStringValue('description', $this->getDescription());
+        $writer->writeIntegerValue('duplicateLeadLookbackDays', $this->getDuplicateLeadLookbackDays());
         $writer->writeStringValue('ein', $this->getEin());
         $writer->writeBooleanValue('isYoungerThan90', $this->getIsYoungerThan90());
         $writer->writeStringValue('messagedLeadStatusId', $this->getMessagedLeadStatusId());
@@ -391,6 +406,14 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
     */
     public function setDescription(?string $value): void {
         $this->description = $value;
+    }
+
+    /**
+     * Sets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+     * @param int|null $value Value to set for the duplicateLeadLookbackDays property.
+    */
+    public function setDuplicateLeadLookbackDays(?int $value): void {
+        $this->duplicateLeadLookbackDays = $value;
     }
 
     /**
