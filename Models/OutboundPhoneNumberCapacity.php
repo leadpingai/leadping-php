@@ -54,12 +54,12 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
     private ?bool $smsApproved = null;
     
     /**
-     * @var DateTime|null $smsDailyResetsAt Next midnight Eastern time, when SMS daily capacity resets.
+     * @var DateTime|null $smsDailyResetsAt Next time an attempt leaves the rolling 24-hour SMS window.
     */
     private ?DateTime $smsDailyResetsAt = null;
     
     /**
-     * @var DateTime|null $smsHourlyResetsAt Start of the next Eastern time hour, when SMS hourly capacity resets.
+     * @var DateTime|null $smsHourlyResetsAt Next time an attempt leaves the rolling 60-minute SMS window.
     */
     private ?DateTime $smsHourlyResetsAt = null;
     
@@ -82,6 +82,11 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
      * @var DateTime|null $smsMinutelyResetsAt The next time SMS capacity becomes available in the rolling minute window.
     */
     private ?DateTime $smsMinutelyResetsAt = null;
+    
+    /**
+     * @var DateTime|null $smsNextSlotAt Earliest projected automated SMS slot under the current sender limits and spacing. Null when unavailable.
+    */
+    private ?DateTime $smsNextSlotAt = null;
     
     /**
      * @var OutboundPhoneNumberCapacity_smsRampDirection|null $smsRampDirection Indicates whether a phone number's channel capacity is increasing, decreasing, or stable.
@@ -124,12 +129,12 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
     private ?int $smsUsedToday = null;
     
     /**
-     * @var DateTime|null $voiceDailyResetsAt Next midnight Eastern time, when voice daily capacity resets.
+     * @var DateTime|null $voiceDailyResetsAt Next time an attempt leaves the rolling 24-hour voice window.
     */
     private ?DateTime $voiceDailyResetsAt = null;
     
     /**
-     * @var DateTime|null $voiceHourlyResetsAt Start of the next Eastern time hour, when voice hourly capacity resets.
+     * @var DateTime|null $voiceHourlyResetsAt Next time an attempt leaves the rolling 60-minute voice window.
     */
     private ?DateTime $voiceHourlyResetsAt = null;
     
@@ -152,6 +157,11 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
      * @var DateTime|null $voiceMinutelyResetsAt The next time voice capacity becomes available in the rolling minute window.
     */
     private ?DateTime $voiceMinutelyResetsAt = null;
+    
+    /**
+     * @var DateTime|null $voiceNextSlotAt Earliest projected call slot under the current sender limits and spacing. Null when unavailable.
+    */
+    private ?DateTime $voiceNextSlotAt = null;
     
     /**
      * @var OutboundPhoneNumberCapacity_voiceRampDirection|null $voiceRampDirection Indicates whether a phone number's channel capacity is increasing, decreasing, or stable.
@@ -245,6 +255,7 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
             'smsLimitThisMinute' => fn(ParseNode $n) => $o->setSmsLimitThisMinute($n->getIntegerValue()),
             'smsLimitToday' => fn(ParseNode $n) => $o->setSmsLimitToday($n->getIntegerValue()),
             'smsMinutelyResetsAt' => fn(ParseNode $n) => $o->setSmsMinutelyResetsAt($n->getDateTimeValue()),
+            'smsNextSlotAt' => fn(ParseNode $n) => $o->setSmsNextSlotAt($n->getDateTimeValue()),
             'smsRampDirection' => fn(ParseNode $n) => $o->setSmsRampDirection($n->getEnumValue(OutboundPhoneNumberCapacity_smsRampDirection::class)),
             'smsRamping' => fn(ParseNode $n) => $o->setSmsRamping($n->getBooleanValue()),
             'smsRemainingThisHour' => fn(ParseNode $n) => $o->setSmsRemainingThisHour($n->getIntegerValue()),
@@ -259,6 +270,7 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
             'voiceLimitThisMinute' => fn(ParseNode $n) => $o->setVoiceLimitThisMinute($n->getIntegerValue()),
             'voiceLimitToday' => fn(ParseNode $n) => $o->setVoiceLimitToday($n->getIntegerValue()),
             'voiceMinutelyResetsAt' => fn(ParseNode $n) => $o->setVoiceMinutelyResetsAt($n->getDateTimeValue()),
+            'voiceNextSlotAt' => fn(ParseNode $n) => $o->setVoiceNextSlotAt($n->getDateTimeValue()),
             'voiceRampDirection' => fn(ParseNode $n) => $o->setVoiceRampDirection($n->getEnumValue(OutboundPhoneNumberCapacity_voiceRampDirection::class)),
             'voiceRamping' => fn(ParseNode $n) => $o->setVoiceRamping($n->getBooleanValue()),
             'voiceRemainingThisHour' => fn(ParseNode $n) => $o->setVoiceRemainingThisHour($n->getIntegerValue()),
@@ -319,7 +331,7 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the smsDailyResetsAt property value. Next midnight Eastern time, when SMS daily capacity resets.
+     * Gets the smsDailyResetsAt property value. Next time an attempt leaves the rolling 24-hour SMS window.
      * @return DateTime|null
     */
     public function getSmsDailyResetsAt(): ?DateTime {
@@ -327,7 +339,7 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the smsHourlyResetsAt property value. Start of the next Eastern time hour, when SMS hourly capacity resets.
+     * Gets the smsHourlyResetsAt property value. Next time an attempt leaves the rolling 60-minute SMS window.
      * @return DateTime|null
     */
     public function getSmsHourlyResetsAt(): ?DateTime {
@@ -364,6 +376,14 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
     */
     public function getSmsMinutelyResetsAt(): ?DateTime {
         return $this->smsMinutelyResetsAt;
+    }
+
+    /**
+     * Gets the smsNextSlotAt property value. Earliest projected automated SMS slot under the current sender limits and spacing. Null when unavailable.
+     * @return DateTime|null
+    */
+    public function getSmsNextSlotAt(): ?DateTime {
+        return $this->smsNextSlotAt;
     }
 
     /**
@@ -431,7 +451,7 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the voiceDailyResetsAt property value. Next midnight Eastern time, when voice daily capacity resets.
+     * Gets the voiceDailyResetsAt property value. Next time an attempt leaves the rolling 24-hour voice window.
      * @return DateTime|null
     */
     public function getVoiceDailyResetsAt(): ?DateTime {
@@ -439,7 +459,7 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the voiceHourlyResetsAt property value. Start of the next Eastern time hour, when voice hourly capacity resets.
+     * Gets the voiceHourlyResetsAt property value. Next time an attempt leaves the rolling 60-minute voice window.
      * @return DateTime|null
     */
     public function getVoiceHourlyResetsAt(): ?DateTime {
@@ -476,6 +496,14 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
     */
     public function getVoiceMinutelyResetsAt(): ?DateTime {
         return $this->voiceMinutelyResetsAt;
+    }
+
+    /**
+     * Gets the voiceNextSlotAt property value. Earliest projected call slot under the current sender limits and spacing. Null when unavailable.
+     * @return DateTime|null
+    */
+    public function getVoiceNextSlotAt(): ?DateTime {
+        return $this->voiceNextSlotAt;
     }
 
     /**
@@ -560,6 +588,7 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
         $writer->writeIntegerValue('smsLimitThisMinute', $this->getSmsLimitThisMinute());
         $writer->writeIntegerValue('smsLimitToday', $this->getSmsLimitToday());
         $writer->writeDateTimeValue('smsMinutelyResetsAt', $this->getSmsMinutelyResetsAt());
+        $writer->writeDateTimeValue('smsNextSlotAt', $this->getSmsNextSlotAt());
         $writer->writeEnumValue('smsRampDirection', $this->getSmsRampDirection());
         $writer->writeBooleanValue('smsRamping', $this->getSmsRamping());
         $writer->writeIntegerValue('smsRemainingThisHour', $this->getSmsRemainingThisHour());
@@ -574,6 +603,7 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
         $writer->writeIntegerValue('voiceLimitThisMinute', $this->getVoiceLimitThisMinute());
         $writer->writeIntegerValue('voiceLimitToday', $this->getVoiceLimitToday());
         $writer->writeDateTimeValue('voiceMinutelyResetsAt', $this->getVoiceMinutelyResetsAt());
+        $writer->writeDateTimeValue('voiceNextSlotAt', $this->getVoiceNextSlotAt());
         $writer->writeEnumValue('voiceRampDirection', $this->getVoiceRampDirection());
         $writer->writeBooleanValue('voiceRamping', $this->getVoiceRamping());
         $writer->writeIntegerValue('voiceRemainingThisHour', $this->getVoiceRemainingThisHour());
@@ -650,7 +680,7 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the smsDailyResetsAt property value. Next midnight Eastern time, when SMS daily capacity resets.
+     * Sets the smsDailyResetsAt property value. Next time an attempt leaves the rolling 24-hour SMS window.
      * @param DateTime|null $value Value to set for the smsDailyResetsAt property.
     */
     public function setSmsDailyResetsAt(?DateTime $value): void {
@@ -658,7 +688,7 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the smsHourlyResetsAt property value. Start of the next Eastern time hour, when SMS hourly capacity resets.
+     * Sets the smsHourlyResetsAt property value. Next time an attempt leaves the rolling 60-minute SMS window.
      * @param DateTime|null $value Value to set for the smsHourlyResetsAt property.
     */
     public function setSmsHourlyResetsAt(?DateTime $value): void {
@@ -695,6 +725,14 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
     */
     public function setSmsMinutelyResetsAt(?DateTime $value): void {
         $this->smsMinutelyResetsAt = $value;
+    }
+
+    /**
+     * Sets the smsNextSlotAt property value. Earliest projected automated SMS slot under the current sender limits and spacing. Null when unavailable.
+     * @param DateTime|null $value Value to set for the smsNextSlotAt property.
+    */
+    public function setSmsNextSlotAt(?DateTime $value): void {
+        $this->smsNextSlotAt = $value;
     }
 
     /**
@@ -762,7 +800,7 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the voiceDailyResetsAt property value. Next midnight Eastern time, when voice daily capacity resets.
+     * Sets the voiceDailyResetsAt property value. Next time an attempt leaves the rolling 24-hour voice window.
      * @param DateTime|null $value Value to set for the voiceDailyResetsAt property.
     */
     public function setVoiceDailyResetsAt(?DateTime $value): void {
@@ -770,7 +808,7 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the voiceHourlyResetsAt property value. Start of the next Eastern time hour, when voice hourly capacity resets.
+     * Sets the voiceHourlyResetsAt property value. Next time an attempt leaves the rolling 60-minute voice window.
      * @param DateTime|null $value Value to set for the voiceHourlyResetsAt property.
     */
     public function setVoiceHourlyResetsAt(?DateTime $value): void {
@@ -807,6 +845,14 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
     */
     public function setVoiceMinutelyResetsAt(?DateTime $value): void {
         $this->voiceMinutelyResetsAt = $value;
+    }
+
+    /**
+     * Sets the voiceNextSlotAt property value. Earliest projected call slot under the current sender limits and spacing. Null when unavailable.
+     * @param DateTime|null $value Value to set for the voiceNextSlotAt property.
+    */
+    public function setVoiceNextSlotAt(?DateTime $value): void {
+        $this->voiceNextSlotAt = $value;
     }
 
     /**

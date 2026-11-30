@@ -7,6 +7,7 @@ use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
  * Describes organization profile data returned by Leadping.
@@ -167,6 +168,21 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
      * @var string|null $name Human-readable display name of the resource.
     */
     private ?string $name = null;
+    
+    /**
+     * @var array<string>|null $nextCallExcludedStatusIds Statuses excluded from Next call.
+    */
+    private ?array $nextCallExcludedStatusIds = null;
+    
+    /**
+     * @var array<string>|null $nextCallExcludedTagIds Tags that exclude a lead from Next call.
+    */
+    private ?array $nextCallExcludedTagIds = null;
+    
+    /**
+     * @var array<string>|null $nextCallIncludedStatusIds Additional statuses eligible for Next call.
+    */
+    private ?array $nextCallIncludedStatusIds = null;
     
     /**
      * @var string|null $phone Phone details for the lead, user, or organization represented by this organization profile response.
@@ -489,6 +505,30 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
             'messagedLeadStatusId' => fn(ParseNode $n) => $o->setMessagedLeadStatusId($n->getStringValue()),
             'modifiedAt' => fn(ParseNode $n) => $o->setModifiedAt($n->getDateTimeValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
+            'nextCallExcludedStatusIds' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setNextCallExcludedStatusIds($val);
+            },
+            'nextCallExcludedTagIds' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setNextCallExcludedTagIds($val);
+            },
+            'nextCallIncludedStatusIds' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setNextCallIncludedStatusIds($val);
+            },
             'phone' => fn(ParseNode $n) => $o->setPhone($n->getStringValue()),
             'phones' => fn(ParseNode $n) => $o->setPhones($n->getCollectionOfObjectValues([IdNameValue::class, 'createFromDiscriminatorValue'])),
             'secondaryName' => fn(ParseNode $n) => $o->setSecondaryName($n->getStringValue()),
@@ -542,6 +582,30 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
     */
     public function getName(): ?string {
         return $this->name;
+    }
+
+    /**
+     * Gets the nextCallExcludedStatusIds property value. Statuses excluded from Next call.
+     * @return array<string>|null
+    */
+    public function getNextCallExcludedStatusIds(): ?array {
+        return $this->nextCallExcludedStatusIds;
+    }
+
+    /**
+     * Gets the nextCallExcludedTagIds property value. Tags that exclude a lead from Next call.
+     * @return array<string>|null
+    */
+    public function getNextCallExcludedTagIds(): ?array {
+        return $this->nextCallExcludedTagIds;
+    }
+
+    /**
+     * Gets the nextCallIncludedStatusIds property value. Additional statuses eligible for Next call.
+     * @return array<string>|null
+    */
+    public function getNextCallIncludedStatusIds(): ?array {
+        return $this->nextCallIncludedStatusIds;
     }
 
     /**
@@ -675,6 +739,9 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('messagedLeadStatusId', $this->getMessagedLeadStatusId());
         $writer->writeDateTimeValue('modifiedAt', $this->getModifiedAt());
         $writer->writeStringValue('name', $this->getName());
+        $writer->writeCollectionOfPrimitiveValues('nextCallExcludedStatusIds', $this->getNextCallExcludedStatusIds());
+        $writer->writeCollectionOfPrimitiveValues('nextCallExcludedTagIds', $this->getNextCallExcludedTagIds());
+        $writer->writeCollectionOfPrimitiveValues('nextCallIncludedStatusIds', $this->getNextCallIncludedStatusIds());
         $writer->writeStringValue('phone', $this->getPhone());
         $writer->writeCollectionOfObjectValues('phones', $this->getPhones());
         $writer->writeStringValue('secondaryName', $this->getSecondaryName());
@@ -936,6 +1003,30 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
     */
     public function setName(?string $value): void {
         $this->name = $value;
+    }
+
+    /**
+     * Sets the nextCallExcludedStatusIds property value. Statuses excluded from Next call.
+     * @param array<string>|null $value Value to set for the nextCallExcludedStatusIds property.
+    */
+    public function setNextCallExcludedStatusIds(?array $value): void {
+        $this->nextCallExcludedStatusIds = $value;
+    }
+
+    /**
+     * Sets the nextCallExcludedTagIds property value. Tags that exclude a lead from Next call.
+     * @param array<string>|null $value Value to set for the nextCallExcludedTagIds property.
+    */
+    public function setNextCallExcludedTagIds(?array $value): void {
+        $this->nextCallExcludedTagIds = $value;
+    }
+
+    /**
+     * Sets the nextCallIncludedStatusIds property value. Additional statuses eligible for Next call.
+     * @param array<string>|null $value Value to set for the nextCallIncludedStatusIds property.
+    */
+    public function setNextCallIncludedStatusIds(?array $value): void {
+        $this->nextCallIncludedStatusIds = $value;
     }
 
     /**

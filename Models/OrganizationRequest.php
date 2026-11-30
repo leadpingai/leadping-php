@@ -6,6 +6,7 @@ use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
  * Defines the fields clients can send when working with organization profile.
@@ -76,6 +77,21 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
      * @var string|null $name Primary organization name.
     */
     private ?string $name = null;
+    
+    /**
+     * @var array<string>|null $nextCallExcludedStatusIds Statuses excluded from Next call.
+    */
+    private ?array $nextCallExcludedStatusIds = null;
+    
+    /**
+     * @var array<string>|null $nextCallExcludedTagIds Tags that exclude a lead from Next call.
+    */
+    private ?array $nextCallExcludedTagIds = null;
+    
+    /**
+     * @var array<string>|null $nextCallIncludedStatusIds Additional statuses eligible for Next call.
+    */
+    private ?array $nextCallIncludedStatusIds = null;
     
     /**
      * @var string|null $offer Main service or offer described during organization setup.
@@ -227,6 +243,30 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
             'isYoungerThan90' => fn(ParseNode $n) => $o->setIsYoungerThan90($n->getBooleanValue()),
             'messagedLeadStatusId' => fn(ParseNode $n) => $o->setMessagedLeadStatusId($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
+            'nextCallExcludedStatusIds' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setNextCallExcludedStatusIds($val);
+            },
+            'nextCallExcludedTagIds' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setNextCallExcludedTagIds($val);
+            },
+            'nextCallIncludedStatusIds' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setNextCallIncludedStatusIds($val);
+            },
             'offer' => fn(ParseNode $n) => $o->setOffer($n->getStringValue()),
             'phone' => fn(ParseNode $n) => $o->setPhone($n->getStringValue()),
             'secondaryName' => fn(ParseNode $n) => $o->setSecondaryName($n->getStringValue()),
@@ -259,6 +299,30 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
     */
     public function getName(): ?string {
         return $this->name;
+    }
+
+    /**
+     * Gets the nextCallExcludedStatusIds property value. Statuses excluded from Next call.
+     * @return array<string>|null
+    */
+    public function getNextCallExcludedStatusIds(): ?array {
+        return $this->nextCallExcludedStatusIds;
+    }
+
+    /**
+     * Gets the nextCallExcludedTagIds property value. Tags that exclude a lead from Next call.
+     * @return array<string>|null
+    */
+    public function getNextCallExcludedTagIds(): ?array {
+        return $this->nextCallExcludedTagIds;
+    }
+
+    /**
+     * Gets the nextCallIncludedStatusIds property value. Additional statuses eligible for Next call.
+     * @return array<string>|null
+    */
+    public function getNextCallIncludedStatusIds(): ?array {
+        return $this->nextCallIncludedStatusIds;
     }
 
     /**
@@ -334,6 +398,9 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
         $writer->writeBooleanValue('isYoungerThan90', $this->getIsYoungerThan90());
         $writer->writeStringValue('messagedLeadStatusId', $this->getMessagedLeadStatusId());
         $writer->writeStringValue('name', $this->getName());
+        $writer->writeCollectionOfPrimitiveValues('nextCallExcludedStatusIds', $this->getNextCallExcludedStatusIds());
+        $writer->writeCollectionOfPrimitiveValues('nextCallExcludedTagIds', $this->getNextCallExcludedTagIds());
+        $writer->writeCollectionOfPrimitiveValues('nextCallIncludedStatusIds', $this->getNextCallIncludedStatusIds());
         $writer->writeStringValue('offer', $this->getOffer());
         $writer->writeStringValue('phone', $this->getPhone());
         $writer->writeStringValue('secondaryName', $this->getSecondaryName());
@@ -446,6 +513,30 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
     */
     public function setName(?string $value): void {
         $this->name = $value;
+    }
+
+    /**
+     * Sets the nextCallExcludedStatusIds property value. Statuses excluded from Next call.
+     * @param array<string>|null $value Value to set for the nextCallExcludedStatusIds property.
+    */
+    public function setNextCallExcludedStatusIds(?array $value): void {
+        $this->nextCallExcludedStatusIds = $value;
+    }
+
+    /**
+     * Sets the nextCallExcludedTagIds property value. Tags that exclude a lead from Next call.
+     * @param array<string>|null $value Value to set for the nextCallExcludedTagIds property.
+    */
+    public function setNextCallExcludedTagIds(?array $value): void {
+        $this->nextCallExcludedTagIds = $value;
+    }
+
+    /**
+     * Sets the nextCallIncludedStatusIds property value. Additional statuses eligible for Next call.
+     * @param array<string>|null $value Value to set for the nextCallIncludedStatusIds property.
+    */
+    public function setNextCallIncludedStatusIds(?array $value): void {
+        $this->nextCallIncludedStatusIds = $value;
     }
 
     /**

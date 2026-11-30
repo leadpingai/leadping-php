@@ -18,6 +18,16 @@ class IncomingCallerResponse implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
+     * @var string|null $leadAvatarUrl The matched lead's profile image, when available.
+    */
+    private ?string $leadAvatarUrl = null;
+    
+    /**
+     * @var string|null $leadEmail The matched lead's email for Gravatar fallback.
+    */
+    private ?string $leadEmail = null;
+    
+    /**
      * @var string|null $leadId The lead associated with the caller in the current organization.
     */
     private ?string $leadId = null;
@@ -58,9 +68,27 @@ class IncomingCallerResponse implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'leadAvatarUrl' => fn(ParseNode $n) => $o->setLeadAvatarUrl($n->getStringValue()),
+            'leadEmail' => fn(ParseNode $n) => $o->setLeadEmail($n->getStringValue()),
             'leadId' => fn(ParseNode $n) => $o->setLeadId($n->getStringValue()),
             'leadName' => fn(ParseNode $n) => $o->setLeadName($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the leadAvatarUrl property value. The matched lead's profile image, when available.
+     * @return string|null
+    */
+    public function getLeadAvatarUrl(): ?string {
+        return $this->leadAvatarUrl;
+    }
+
+    /**
+     * Gets the leadEmail property value. The matched lead's email for Gravatar fallback.
+     * @return string|null
+    */
+    public function getLeadEmail(): ?string {
+        return $this->leadEmail;
     }
 
     /**
@@ -84,6 +112,8 @@ class IncomingCallerResponse implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeStringValue('leadAvatarUrl', $this->getLeadAvatarUrl());
+        $writer->writeStringValue('leadEmail', $this->getLeadEmail());
         $writer->writeStringValue('leadId', $this->getLeadId());
         $writer->writeStringValue('leadName', $this->getLeadName());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -95,6 +125,22 @@ class IncomingCallerResponse implements AdditionalDataHolder, Parsable
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the leadAvatarUrl property value. The matched lead's profile image, when available.
+     * @param string|null $value Value to set for the leadAvatarUrl property.
+    */
+    public function setLeadAvatarUrl(?string $value): void {
+        $this->leadAvatarUrl = $value;
+    }
+
+    /**
+     * Sets the leadEmail property value. The matched lead's email for Gravatar fallback.
+     * @param string|null $value Value to set for the leadEmail property.
+    */
+    public function setLeadEmail(?string $value): void {
+        $this->leadEmail = $value;
     }
 
     /**

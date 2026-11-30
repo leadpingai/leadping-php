@@ -104,6 +104,11 @@ class AutomationResponse implements AdditionalDataHolder, Parsable
     private ?string $organizationId = null;
     
     /**
+     * @var DateTime|null $scheduleStartedAt When the current automation version was saved and its schedule started.
+    */
+    private ?DateTime $scheduleStartedAt = null;
+    
+    /**
      * @var string|null $scope Scope that limits where this automation configuration response applies in Leadping.
     */
     private ?string $scope = null;
@@ -237,6 +242,7 @@ class AutomationResponse implements AdditionalDataHolder, Parsable
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'organization' => fn(ParseNode $n) => $o->setOrganization($n->getObjectValue([AutomationResponse_organization::class, 'createFromDiscriminatorValue'])),
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
+            'scheduleStartedAt' => fn(ParseNode $n) => $o->setScheduleStartedAt($n->getDateTimeValue()),
             'scope' => fn(ParseNode $n) => $o->setScope($n->getStringValue()),
             'timeZoneId' => fn(ParseNode $n) => $o->setTimeZoneId($n->getStringValue()),
             'triggers' => fn(ParseNode $n) => $o->setTriggers($n->getCollectionOfObjectValues([AutomationTrigger::class, 'createFromDiscriminatorValue'])),
@@ -327,6 +333,14 @@ class AutomationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the scheduleStartedAt property value. When the current automation version was saved and its schedule started.
+     * @return DateTime|null
+    */
+    public function getScheduleStartedAt(): ?DateTime {
+        return $this->scheduleStartedAt;
+    }
+
+    /**
      * Gets the scope property value. Scope that limits where this automation configuration response applies in Leadping.
      * @return string|null
     */
@@ -396,6 +410,7 @@ class AutomationResponse implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('name', $this->getName());
         $writer->writeObjectValue('organization', $this->getOrganization());
         $writer->writeStringValue('organizationId', $this->getOrganizationId());
+        $writer->writeDateTimeValue('scheduleStartedAt', $this->getScheduleStartedAt());
         $writer->writeStringValue('scope', $this->getScope());
         $writer->writeStringValue('timeZoneId', $this->getTimeZoneId());
         $writer->writeCollectionOfObjectValues('triggers', $this->getTriggers());
@@ -547,6 +562,14 @@ class AutomationResponse implements AdditionalDataHolder, Parsable
     */
     public function setOrganizationId(?string $value): void {
         $this->organizationId = $value;
+    }
+
+    /**
+     * Sets the scheduleStartedAt property value. When the current automation version was saved and its schedule started.
+     * @param DateTime|null $value Value to set for the scheduleStartedAt property.
+    */
+    public function setScheduleStartedAt(?DateTime $value): void {
+        $this->scheduleStartedAt = $value;
     }
 
     /**
