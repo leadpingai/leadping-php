@@ -28,7 +28,7 @@ class WithRequestItemRequestBuilderPostRequestConfiguration extends BaseRequestC
 
     /**
      * Instantiates a new WithRequestItemRequestBuilderPostQueryParameters.
-     * @param bool|null $texting 
+     * @param bool|null $texting Whether to use the texting inbox filters when selecting the next lead.
      * @return WithRequestItemRequestBuilderPostQueryParameters
     */
     public static function createQueryParameters(?bool $texting = null): WithRequestItemRequestBuilderPostQueryParameters {

@@ -64,9 +64,14 @@ class PhoneIdentityResponse implements AdditionalDataHolder, Parsable
     private ?string $number = null;
     
     /**
-     * @var bool|null $smsNotRoutable Whether Telnyx rejected SMS routing to this destination with error 40001.
+     * @var bool|null $smsNotRoutable Whether a recipient-specific carrier rejection currently blocks texting.
     */
     private ?bool $smsNotRoutable = null;
+    
+    /**
+     * @var string|null $smsRestrictionCode The provider error code responsible for the current texting restriction.
+    */
+    private ?string $smsRestrictionCode = null;
     
     /**
      * Instantiates a new PhoneIdentityResponse and sets the default values.
@@ -117,6 +122,7 @@ class PhoneIdentityResponse implements AdditionalDataHolder, Parsable
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'number' => fn(ParseNode $n) => $o->setNumber($n->getStringValue()),
             'smsNotRoutable' => fn(ParseNode $n) => $o->setSmsNotRoutable($n->getBooleanValue()),
+            'smsRestrictionCode' => fn(ParseNode $n) => $o->setSmsRestrictionCode($n->getStringValue()),
         ];
     }
 
@@ -185,11 +191,19 @@ class PhoneIdentityResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the smsNotRoutable property value. Whether Telnyx rejected SMS routing to this destination with error 40001.
+     * Gets the smsNotRoutable property value. Whether a recipient-specific carrier rejection currently blocks texting.
      * @return bool|null
     */
     public function getSmsNotRoutable(): ?bool {
         return $this->smsNotRoutable;
+    }
+
+    /**
+     * Gets the smsRestrictionCode property value. The provider error code responsible for the current texting restriction.
+     * @return string|null
+    */
+    public function getSmsRestrictionCode(): ?string {
+        return $this->smsRestrictionCode;
     }
 
     /**
@@ -207,6 +221,7 @@ class PhoneIdentityResponse implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('number', $this->getNumber());
         $writer->writeBooleanValue('smsNotRoutable', $this->getSmsNotRoutable());
+        $writer->writeStringValue('smsRestrictionCode', $this->getSmsRestrictionCode());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -291,11 +306,19 @@ class PhoneIdentityResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the smsNotRoutable property value. Whether Telnyx rejected SMS routing to this destination with error 40001.
+     * Sets the smsNotRoutable property value. Whether a recipient-specific carrier rejection currently blocks texting.
      * @param bool|null $value Value to set for the smsNotRoutable property.
     */
     public function setSmsNotRoutable(?bool $value): void {
         $this->smsNotRoutable = $value;
+    }
+
+    /**
+     * Sets the smsRestrictionCode property value. The provider error code responsible for the current texting restriction.
+     * @param string|null $value Value to set for the smsRestrictionCode property.
+    */
+    public function setSmsRestrictionCode(?string $value): void {
+        $this->smsRestrictionCode = $value;
     }
 
 }

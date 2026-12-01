@@ -21,7 +21,7 @@ class NextRequestBuilder extends BaseRequestBuilder
     
     /**
      * Gets an item from the Leadping/OpenApiClient.phoneCall.next.item collection
-     * @param string $requestId Unique identifier of the item
+     * @param string $requestId The identifier to reuse when retrying the same request.
      * @return WithRequestItemRequestBuilder
     */
     public function byRequestId(string $requestId): WithRequestItemRequestBuilder {

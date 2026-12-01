@@ -8,13 +8,13 @@ namespace Leadping\OpenApiClient\PhoneCall\Next\Item;
 class WithRequestItemRequestBuilderPostQueryParameters 
 {
     /**
-     * @var bool|null $texting 
+     * @var bool|null $texting Whether to use the texting inbox filters when selecting the next lead.
     */
     public ?bool $texting = null;
     
     /**
      * Instantiates a new WithRequestItemRequestBuilderPostQueryParameters and sets the default values.
-     * @param bool|null $texting 
+     * @param bool|null $texting Whether to use the texting inbox filters when selecting the next lead.
     */
     public function __construct(?bool $texting = null) {
         $this->texting = $texting;

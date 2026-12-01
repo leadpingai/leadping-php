@@ -13,7 +13,7 @@ class RunRequestBuilder extends BaseRequestBuilder
 {
     /**
      * Gets an item from the Leadping/OpenApiClient.automations.item.leads.item.run.item collection
-     * @param string $requestId Unique identifier of the item
+     * @param string $requestId The identifier to reuse when retrying the same request.
      * @return WithRequestItemRequestBuilder
     */
     public function byRequestId(string $requestId): WithRequestItemRequestBuilder {

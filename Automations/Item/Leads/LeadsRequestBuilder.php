@@ -19,7 +19,7 @@ class LeadsRequestBuilder extends BaseRequestBuilder
 {
     /**
      * Gets an item from the Leadping/OpenApiClient.automations.item.leads.item collection
-     * @param string $leadId Unique identifier of the item
+     * @param string $leadId The lead identifier.
      * @return WithLeadItemRequestBuilder
     */
     public function byLeadId(string $leadId): WithLeadItemRequestBuilder {
@@ -43,7 +43,7 @@ class LeadsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Lists the leads currently enrolled in an automation that the caller can view.
+     * Each entry identifies a lead by ID and display name.
      * @param LeadsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<array<IdNamePair>|null>
      * @throws Exception
@@ -53,13 +53,14 @@ class LeadsRequestBuilder extends BaseRequestBuilder
         $errorMappings = [
                 '401' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '403' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
+                '404' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '429' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendCollectionAsync($requestInfo, [IdNamePair::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**
-     * Lists the leads currently enrolled in an automation that the caller can view.
+     * Each entry identifies a lead by ID and display name.
      * @param LeadsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
@@ -72,7 +73,7 @@ class LeadsRequestBuilder extends BaseRequestBuilder
             $requestInfo->addHeaders($requestConfiguration->headers);
             $requestInfo->addRequestOptions(...$requestConfiguration->options);
         }
-        $requestInfo->tryAddHeader('Accept', "text/plain;q=0.9");
+        $requestInfo->tryAddHeader('Accept', "application/json");
         return $requestInfo;
     }
 

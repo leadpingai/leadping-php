@@ -28,9 +28,9 @@ class BookedTimesRequestBuilderGetRequestConfiguration extends BaseRequestConfig
 
     /**
      * Instantiates a new BookedTimesRequestBuilderGetQueryParameters.
-     * @param string|null $appointmentId 
-     * @param string|null $leadId 
-     * @param string|null $ownerId 
+     * @param string|null $appointmentId The appointment to exclude when rescheduling.
+     * @param string|null $leadId The lead identifier.
+     * @param string|null $ownerId The assignee whose schedule to check. Defaults to the lead assignee or current user.
      * @return BookedTimesRequestBuilderGetQueryParameters
     */
     public static function createQueryParameters(?string $appointmentId = null, ?string $leadId = null, ?string $ownerId = null): BookedTimesRequestBuilderGetQueryParameters {

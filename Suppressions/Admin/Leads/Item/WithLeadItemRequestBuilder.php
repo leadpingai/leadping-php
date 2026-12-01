@@ -13,7 +13,7 @@ class WithLeadItemRequestBuilder extends BaseRequestBuilder
 {
     /**
      * Gets an item from the Leadping/OpenApiClient.suppressions.admin.leads.item.item collection
-     * @param string $channel Unique identifier of the item
+     * @param string $channel The consent channel, SMS or voice.
      * @return WithChannelItemRequestBuilder
     */
     public function byChannel(string $channel): WithChannelItemRequestBuilder {

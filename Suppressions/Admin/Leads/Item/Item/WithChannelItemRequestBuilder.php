@@ -13,7 +13,7 @@ class WithChannelItemRequestBuilder extends BaseRequestBuilder
 {
     /**
      * Gets an item from the Leadping/OpenApiClient.suppressions.admin.leads.item.item.item collection
-     * @param bool $optedIn Unique identifier of the item
+     * @param bool $optedIn Whether the lead opted in to the specified channel.
      * @return WithOptedInItemRequestBuilder
     */
     public function byOptedIn(bool $optedIn): WithOptedInItemRequestBuilder {

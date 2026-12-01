@@ -31,7 +31,7 @@ class BudgetRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Checks whether wallet credit and spending limits allow the current organization to start a call.
+     * Uses the current organization to determine the wallet and spending limits that apply.
      * @param BudgetRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<CallBudgetResponse|null>
      * @throws Exception
@@ -47,7 +47,7 @@ class BudgetRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Checks whether wallet credit and spending limits allow the current organization to start a call.
+     * Uses the current organization to determine the wallet and spending limits that apply.
      * @param BudgetRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
@@ -60,7 +60,7 @@ class BudgetRequestBuilder extends BaseRequestBuilder
             $requestInfo->addHeaders($requestConfiguration->headers);
             $requestInfo->addRequestOptions(...$requestConfiguration->options);
         }
-        $requestInfo->tryAddHeader('Accept', "text/plain;q=0.9");
+        $requestInfo->tryAddHeader('Accept', "application/json");
         return $requestInfo;
     }
 

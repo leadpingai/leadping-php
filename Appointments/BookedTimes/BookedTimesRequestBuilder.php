@@ -4,12 +4,12 @@ namespace Leadping\OpenApiClient\Appointments\BookedTimes;
 
 use Exception;
 use Http\Promise\Promise;
+use Leadping\OpenApiClient\Models\AppointmentInterval;
 use Leadping\OpenApiClient\Models\ProblemDetails;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
-use Psr\Http\Message\StreamInterface;
 
 /**
  * Builds and executes requests for operations under /appointments/booked-times
@@ -33,7 +33,7 @@ class BookedTimesRequestBuilder extends BaseRequestBuilder
     /**
      * Look up appointment times already booked for a lead’s selected assignee in Leadping before choosing a time for a new or rescheduled callback.
      * @param BookedTimesRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<StreamInterface|null>
+     * @return Promise<array<AppointmentInterval>|null>
      * @throws Exception
     */
     public function get(?BookedTimesRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
@@ -41,11 +41,10 @@ class BookedTimesRequestBuilder extends BaseRequestBuilder
         $errorMappings = [
                 '401' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '403' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
+                '404' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '429' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
         ];
-        /** @var Promise<StreamInterface|null> $result */
-        $result = $this->requestAdapter->sendPrimitiveAsync($requestInfo, StreamInterface::class, $errorMappings);
-        return $result;
+        return $this->requestAdapter->sendCollectionAsync($requestInfo, [AppointmentInterval::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**
@@ -65,7 +64,7 @@ class BookedTimesRequestBuilder extends BaseRequestBuilder
             }
             $requestInfo->addRequestOptions(...$requestConfiguration->options);
         }
-        $requestInfo->tryAddHeader('Accept', "application/problem+json");
+        $requestInfo->tryAddHeader('Accept', "application/json");
         return $requestInfo;
     }
 

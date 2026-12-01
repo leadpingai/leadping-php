@@ -27,7 +27,7 @@ class InvitationsRequestBuilder extends BaseRequestBuilder
     
     /**
      * Gets an item from the Leadping/OpenApiClient.invitations.item collection
-     * @param string $id Unique identifier of the item
+     * @param string $id The invitation identifier.
      * @return InvitationsItemRequestBuilder
     */
     public function byId(string $id): InvitationsItemRequestBuilder {
@@ -83,7 +83,7 @@ class InvitationsRequestBuilder extends BaseRequestBuilder
             }
             $requestInfo->addRequestOptions(...$requestConfiguration->options);
         }
-        $requestInfo->tryAddHeader('Accept', "text/plain;q=0.9");
+        $requestInfo->tryAddHeader('Accept', "application/json");
         return $requestInfo;
     }
 

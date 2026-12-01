@@ -31,7 +31,7 @@ class WithOptedInItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Record a lead's SMS or voice opt-in or opt-out as a platform administrator.
+     * Records the opt-in or opt-out for the specified lead and channel.
      * @param WithOptedInItemRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<SuppressionCheckResult|null>
      * @throws Exception
@@ -39,6 +39,7 @@ class WithOptedInItemRequestBuilder extends BaseRequestBuilder
     public function post(?WithOptedInItemRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($requestConfiguration);
         $errorMappings = [
+                '400' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '401' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '403' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '429' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
@@ -47,7 +48,7 @@ class WithOptedInItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Record a lead's SMS or voice opt-in or opt-out as a platform administrator.
+     * Records the opt-in or opt-out for the specified lead and channel.
      * @param WithOptedInItemRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
@@ -60,7 +61,7 @@ class WithOptedInItemRequestBuilder extends BaseRequestBuilder
             $requestInfo->addHeaders($requestConfiguration->headers);
             $requestInfo->addRequestOptions(...$requestConfiguration->options);
         }
-        $requestInfo->tryAddHeader('Accept', "text/plain;q=0.9");
+        $requestInfo->tryAddHeader('Accept', "application/json");
         return $requestInfo;
     }
 

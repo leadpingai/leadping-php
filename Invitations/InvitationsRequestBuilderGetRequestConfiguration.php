@@ -28,7 +28,7 @@ class InvitationsRequestBuilderGetRequestConfiguration extends BaseRequestConfig
 
     /**
      * Instantiates a new InvitationsRequestBuilderGetQueryParameters.
-     * @param string|null $token 
+     * @param string|null $token The optional invitation link token for the recipient.
      * @return InvitationsRequestBuilderGetQueryParameters
     */
     public static function createQueryParameters(?string $token = null): InvitationsRequestBuilderGetQueryParameters {
