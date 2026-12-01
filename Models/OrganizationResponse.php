@@ -155,6 +155,11 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
     private ?bool $isDemo = null;
     
     /**
+     * @var float|null $lowBalanceWarningThreshold Wallet balance in USD at or below which the organization receives a low-balance warning.
+    */
+    private ?float $lowBalanceWarningThreshold = null;
+    
+    /**
      * @var string|null $messagedLeadStatusId Destination status for delivered outbound messages.
     */
     private ?string $messagedLeadStatusId = null;
@@ -502,6 +507,7 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
             'enabled' => fn(ParseNode $n) => $o->setEnabled($n->getBooleanValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'isDemo' => fn(ParseNode $n) => $o->setIsDemo($n->getBooleanValue()),
+            'lowBalanceWarningThreshold' => fn(ParseNode $n) => $o->setLowBalanceWarningThreshold($n->getFloatValue()),
             'messagedLeadStatusId' => fn(ParseNode $n) => $o->setMessagedLeadStatusId($n->getStringValue()),
             'modifiedAt' => fn(ParseNode $n) => $o->setModifiedAt($n->getDateTimeValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
@@ -558,6 +564,14 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
     */
     public function getIsDemo(): ?bool {
         return $this->isDemo;
+    }
+
+    /**
+     * Gets the lowBalanceWarningThreshold property value. Wallet balance in USD at or below which the organization receives a low-balance warning.
+     * @return float|null
+    */
+    public function getLowBalanceWarningThreshold(): ?float {
+        return $this->lowBalanceWarningThreshold;
     }
 
     /**
@@ -736,6 +750,7 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
         $writer->writeBooleanValue('enabled', $this->getEnabled());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeBooleanValue('isDemo', $this->getIsDemo());
+        $writer->writeFloatValue('lowBalanceWarningThreshold', $this->getLowBalanceWarningThreshold());
         $writer->writeStringValue('messagedLeadStatusId', $this->getMessagedLeadStatusId());
         $writer->writeDateTimeValue('modifiedAt', $this->getModifiedAt());
         $writer->writeStringValue('name', $this->getName());
@@ -979,6 +994,14 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
     */
     public function setIsDemo(?bool $value): void {
         $this->isDemo = $value;
+    }
+
+    /**
+     * Sets the lowBalanceWarningThreshold property value. Wallet balance in USD at or below which the organization receives a low-balance warning.
+     * @param float|null $value Value to set for the lowBalanceWarningThreshold property.
+    */
+    public function setLowBalanceWarningThreshold(?float $value): void {
+        $this->lowBalanceWarningThreshold = $value;
     }
 
     /**

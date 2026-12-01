@@ -3,6 +3,7 @@
 namespace Leadping\OpenApiClient\PhoneCall\Next;
 
 use Leadping\OpenApiClient\PhoneCall\Next\Item\WithRequestItemRequestBuilder;
+use Leadping\OpenApiClient\PhoneCall\Next\Mobile\MobileRequestBuilder;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 
@@ -11,6 +12,13 @@ use Microsoft\Kiota\Abstractions\RequestAdapter;
 */
 class NextRequestBuilder extends BaseRequestBuilder 
 {
+    /**
+     * The mobile property
+    */
+    public function mobile(): MobileRequestBuilder {
+        return new MobileRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
     /**
      * Gets an item from the Leadping/OpenApiClient.phoneCall.next.item collection
      * @param string $requestId Unique identifier of the item

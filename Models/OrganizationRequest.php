@@ -69,6 +69,11 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
     private ?bool $isYoungerThan90 = null;
     
     /**
+     * @var float|null $lowBalanceWarningThreshold Wallet balance in USD at or below which the organization receives a low-balance warning.
+    */
+    private ?float $lowBalanceWarningThreshold = null;
+    
+    /**
      * @var string|null $messagedLeadStatusId Destination status for delivered outbound messages.
     */
     private ?string $messagedLeadStatusId = null;
@@ -241,6 +246,7 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
             'duplicateLeadLookbackDays' => fn(ParseNode $n) => $o->setDuplicateLeadLookbackDays($n->getIntegerValue()),
             'ein' => fn(ParseNode $n) => $o->setEin($n->getStringValue()),
             'isYoungerThan90' => fn(ParseNode $n) => $o->setIsYoungerThan90($n->getBooleanValue()),
+            'lowBalanceWarningThreshold' => fn(ParseNode $n) => $o->setLowBalanceWarningThreshold($n->getFloatValue()),
             'messagedLeadStatusId' => fn(ParseNode $n) => $o->setMessagedLeadStatusId($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'nextCallExcludedStatusIds' => function (ParseNode $n) {
@@ -283,6 +289,14 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
     */
     public function getIsYoungerThan90(): ?bool {
         return $this->isYoungerThan90;
+    }
+
+    /**
+     * Gets the lowBalanceWarningThreshold property value. Wallet balance in USD at or below which the organization receives a low-balance warning.
+     * @return float|null
+    */
+    public function getLowBalanceWarningThreshold(): ?float {
+        return $this->lowBalanceWarningThreshold;
     }
 
     /**
@@ -396,6 +410,7 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
         $writer->writeIntegerValue('duplicateLeadLookbackDays', $this->getDuplicateLeadLookbackDays());
         $writer->writeStringValue('ein', $this->getEin());
         $writer->writeBooleanValue('isYoungerThan90', $this->getIsYoungerThan90());
+        $writer->writeFloatValue('lowBalanceWarningThreshold', $this->getLowBalanceWarningThreshold());
         $writer->writeStringValue('messagedLeadStatusId', $this->getMessagedLeadStatusId());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeCollectionOfPrimitiveValues('nextCallExcludedStatusIds', $this->getNextCallExcludedStatusIds());
@@ -497,6 +512,14 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
     */
     public function setIsYoungerThan90(?bool $value): void {
         $this->isYoungerThan90 = $value;
+    }
+
+    /**
+     * Sets the lowBalanceWarningThreshold property value. Wallet balance in USD at or below which the organization receives a low-balance warning.
+     * @param float|null $value Value to set for the lowBalanceWarningThreshold property.
+    */
+    public function setLowBalanceWarningThreshold(?float $value): void {
+        $this->lowBalanceWarningThreshold = $value;
     }
 
     /**
