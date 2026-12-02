@@ -69,6 +69,11 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     private ?ConversationResponse_currentLeadStatus $currentLeadStatus = null;
     
     /**
+     * @var DateTime|null $eligibilityChangesAt Next scheduled change requiring fresh server eligibility for this live row.
+    */
+    private ?DateTime $eligibilityChangesAt = null;
+    
+    /**
      * @var string|null $email Email address used to resolve the lead's avatar when available.
     */
     private ?string $email = null;
@@ -192,6 +197,16 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
      * @var ConversationResponse_phoneNumber|null $phoneNumber Extends an identifier-and-name resource reference with an optional string value used for display or selection metadata.
     */
     private ?ConversationResponse_phoneNumber $phoneNumber = null;
+    
+    /**
+     * @var int|null $priorityCallAction The reason a conversation appears in the priority inbox.
+    */
+    private ?int $priorityCallAction = null;
+    
+    /**
+     * @var DateTime|null $priorityCallAt The priorityCallAt property
+    */
+    private ?DateTime $priorityCallAt = null;
     
     /**
      * @var string|null $priorityLabel The priorityLabel property
@@ -323,6 +338,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the eligibilityChangesAt property value. Next scheduled change requiring fresh server eligibility for this live row.
+     * @return DateTime|null
+    */
+    public function getEligibilityChangesAt(): ?DateTime {
+        return $this->eligibilityChangesAt;
+    }
+
+    /**
      * Gets the email property value. Email address used to resolve the lead's avatar when available.
      * @return string|null
     */
@@ -355,6 +378,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
             'canTextNow' => fn(ParseNode $n) => $o->setCanTextNow($n->getBooleanValue()),
             'complianceStatus' => fn(ParseNode $n) => $o->setComplianceStatus($n->getStringValue()),
             'currentLeadStatus' => fn(ParseNode $n) => $o->setCurrentLeadStatus($n->getObjectValue([ConversationResponse_currentLeadStatus::class, 'createFromDiscriminatorValue'])),
+            'eligibilityChangesAt' => fn(ParseNode $n) => $o->setEligibilityChangesAt($n->getDateTimeValue()),
             'email' => fn(ParseNode $n) => $o->setEmail($n->getStringValue()),
             'eventVersion' => fn(ParseNode $n) => $o->setEventVersion($n->getIntegerValue()),
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getStringValue()),
@@ -380,6 +404,8 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
             'nextStep' => fn(ParseNode $n) => $o->setNextStep($n->getStringValue()),
             'outboundPhoneNumberOverrideId' => fn(ParseNode $n) => $o->setOutboundPhoneNumberOverrideId($n->getStringValue()),
             'phoneNumber' => fn(ParseNode $n) => $o->setPhoneNumber($n->getObjectValue([ConversationResponse_phoneNumber::class, 'createFromDiscriminatorValue'])),
+            'priorityCallAction' => fn(ParseNode $n) => $o->setPriorityCallAction($n->getIntegerValue()),
+            'priorityCallAt' => fn(ParseNode $n) => $o->setPriorityCallAt($n->getDateTimeValue()),
             'priorityLabel' => fn(ParseNode $n) => $o->setPriorityLabel($n->getStringValue()),
             'priorityPreview' => fn(ParseNode $n) => $o->setPriorityPreview($n->getStringValue()),
             'replyVersion' => fn(ParseNode $n) => $o->setReplyVersion($n->getIntegerValue()),
@@ -573,6 +599,22 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the priorityCallAction property value. The reason a conversation appears in the priority inbox.
+     * @return int|null
+    */
+    public function getPriorityCallAction(): ?int {
+        return $this->priorityCallAction;
+    }
+
+    /**
+     * Gets the priorityCallAt property value. The priorityCallAt property
+     * @return DateTime|null
+    */
+    public function getPriorityCallAt(): ?DateTime {
+        return $this->priorityCallAt;
+    }
+
+    /**
      * Gets the priorityLabel property value. The priorityLabel property
      * @return string|null
     */
@@ -627,6 +669,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
         $writer->writeBooleanValue('canTextNow', $this->getCanTextNow());
         $writer->writeStringValue('complianceStatus', $this->getComplianceStatus());
         $writer->writeObjectValue('currentLeadStatus', $this->getCurrentLeadStatus());
+        $writer->writeDateTimeValue('eligibilityChangesAt', $this->getEligibilityChangesAt());
         $writer->writeStringValue('email', $this->getEmail());
         $writer->writeIntegerValue('eventVersion', $this->getEventVersion());
         $writer->writeStringValue('firstName', $this->getFirstName());
@@ -652,6 +695,8 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('nextStep', $this->getNextStep());
         $writer->writeStringValue('outboundPhoneNumberOverrideId', $this->getOutboundPhoneNumberOverrideId());
         $writer->writeObjectValue('phoneNumber', $this->getPhoneNumber());
+        $writer->writeIntegerValue('priorityCallAction', $this->getPriorityCallAction());
+        $writer->writeDateTimeValue('priorityCallAt', $this->getPriorityCallAt());
         $writer->writeStringValue('priorityLabel', $this->getPriorityLabel());
         $writer->writeStringValue('priorityPreview', $this->getPriorityPreview());
         $writer->writeIntegerValue('replyVersion', $this->getReplyVersion());
@@ -746,6 +791,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     */
     public function setCurrentLeadStatus(?ConversationResponse_currentLeadStatus $value): void {
         $this->currentLeadStatus = $value;
+    }
+
+    /**
+     * Sets the eligibilityChangesAt property value. Next scheduled change requiring fresh server eligibility for this live row.
+     * @param DateTime|null $value Value to set for the eligibilityChangesAt property.
+    */
+    public function setEligibilityChangesAt(?DateTime $value): void {
+        $this->eligibilityChangesAt = $value;
     }
 
     /**
@@ -946,6 +999,22 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     */
     public function setPhoneNumber(?ConversationResponse_phoneNumber $value): void {
         $this->phoneNumber = $value;
+    }
+
+    /**
+     * Sets the priorityCallAction property value. The reason a conversation appears in the priority inbox.
+     * @param int|null $value Value to set for the priorityCallAction property.
+    */
+    public function setPriorityCallAction(?int $value): void {
+        $this->priorityCallAction = $value;
+    }
+
+    /**
+     * Sets the priorityCallAt property value. The priorityCallAt property
+     * @param DateTime|null $value Value to set for the priorityCallAt property.
+    */
+    public function setPriorityCallAt(?DateTime $value): void {
+        $this->priorityCallAt = $value;
     }
 
     /**

@@ -6,6 +6,7 @@ use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
  * A page of inbox conversations with optional action counts and refresh timing.
@@ -23,6 +24,11 @@ class ConversationPage implements AdditionalDataHolder, Parsable
     private ?string $continuationToken = null;
     
     /**
+     * @var string|null $eligibilityRefreshAfter Time until a scheduled eligibility change, excluding periodic score re-ranking.
+    */
+    private ?string $eligibilityRefreshAfter = null;
+    
+    /**
      * @var array<ConversationResponse>|null $items The items property
     */
     private ?array $items = null;
@@ -31,6 +37,11 @@ class ConversationPage implements AdditionalDataHolder, Parsable
      * @var int|null $needsReplyCount Visible unanswered conversations, capped at ReplyCountDisplayLimit + 1. Included on request.
     */
     private ?int $needsReplyCount = null;
+    
+    /**
+     * @var array<string>|null $needsReplyIds The authorized conversation IDs included in the capped reply count.
+    */
+    private ?array $needsReplyIds = null;
     
     /**
      * @var int|null $pageSize The pageSize property
@@ -85,6 +96,14 @@ class ConversationPage implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the eligibilityRefreshAfter property value. Time until a scheduled eligibility change, excluding periodic score re-ranking.
+     * @return string|null
+    */
+    public function getEligibilityRefreshAfter(): ?string {
+        return $this->eligibilityRefreshAfter;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -92,8 +111,17 @@ class ConversationPage implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'continuationToken' => fn(ParseNode $n) => $o->setContinuationToken($n->getStringValue()),
+            'eligibilityRefreshAfter' => fn(ParseNode $n) => $o->setEligibilityRefreshAfter($n->getStringValue()),
             'items' => fn(ParseNode $n) => $o->setItems($n->getCollectionOfObjectValues([ConversationResponse::class, 'createFromDiscriminatorValue'])),
             'needsReplyCount' => fn(ParseNode $n) => $o->setNeedsReplyCount($n->getIntegerValue()),
+            'needsReplyIds' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setNeedsReplyIds($val);
+            },
             'pageSize' => fn(ParseNode $n) => $o->setPageSize($n->getIntegerValue()),
             'refreshAfter' => fn(ParseNode $n) => $o->setRefreshAfter($n->getStringValue()),
             'selectedConversation' => fn(ParseNode $n) => $o->setSelectedConversation($n->getObjectValue([ConversationPage_selectedConversation::class, 'createFromDiscriminatorValue'])),
@@ -115,6 +143,14 @@ class ConversationPage implements AdditionalDataHolder, Parsable
     */
     public function getNeedsReplyCount(): ?int {
         return $this->needsReplyCount;
+    }
+
+    /**
+     * Gets the needsReplyIds property value. The authorized conversation IDs included in the capped reply count.
+     * @return array<string>|null
+    */
+    public function getNeedsReplyIds(): ?array {
+        return $this->needsReplyIds;
     }
 
     /**
@@ -155,8 +191,10 @@ class ConversationPage implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('continuationToken', $this->getContinuationToken());
+        $writer->writeStringValue('eligibilityRefreshAfter', $this->getEligibilityRefreshAfter());
         $writer->writeCollectionOfObjectValues('items', $this->getItems());
         $writer->writeIntegerValue('needsReplyCount', $this->getNeedsReplyCount());
+        $writer->writeCollectionOfPrimitiveValues('needsReplyIds', $this->getNeedsReplyIds());
         $writer->writeIntegerValue('pageSize', $this->getPageSize());
         $writer->writeStringValue('refreshAfter', $this->getRefreshAfter());
         $writer->writeObjectValue('selectedConversation', $this->getSelectedConversation());
@@ -181,6 +219,14 @@ class ConversationPage implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the eligibilityRefreshAfter property value. Time until a scheduled eligibility change, excluding periodic score re-ranking.
+     * @param string|null $value Value to set for the eligibilityRefreshAfter property.
+    */
+    public function setEligibilityRefreshAfter(?string $value): void {
+        $this->eligibilityRefreshAfter = $value;
+    }
+
+    /**
      * Sets the items property value. The items property
      * @param array<ConversationResponse>|null $value Value to set for the items property.
     */
@@ -194,6 +240,14 @@ class ConversationPage implements AdditionalDataHolder, Parsable
     */
     public function setNeedsReplyCount(?int $value): void {
         $this->needsReplyCount = $value;
+    }
+
+    /**
+     * Sets the needsReplyIds property value. The authorized conversation IDs included in the capped reply count.
+     * @param array<string>|null $value Value to set for the needsReplyIds property.
+    */
+    public function setNeedsReplyIds(?array $value): void {
+        $this->needsReplyIds = $value;
     }
 
     /**
