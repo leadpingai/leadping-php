@@ -32,7 +32,7 @@ class CloneRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Clones an automation as a disabled workflow in the same organization.
+     * The newly created, disabled copy of the automation.
      * @param CloneAutomationRequest $body The request body
      * @param CloneRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<AutomationResponse|null>
@@ -49,7 +49,7 @@ class CloneRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Clones an automation as a disabled workflow in the same organization.
+     * The newly created, disabled copy of the automation.
      * @param CloneAutomationRequest $body The request body
      * @param CloneRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

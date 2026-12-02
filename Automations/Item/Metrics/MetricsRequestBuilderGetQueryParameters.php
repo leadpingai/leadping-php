@@ -5,7 +5,7 @@ namespace Leadping\OpenApiClient\Automations\Item\Metrics;
 use Microsoft\Kiota\Abstractions\Types\Date;
 
 /**
- * Get daily execution metrics for an automation over the selected local dates.
+ * Daily execution metrics grouped by date in the requested time zone.
 */
 class MetricsRequestBuilderGetQueryParameters 
 {

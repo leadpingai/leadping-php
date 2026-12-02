@@ -7,6 +7,7 @@ use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
  * Describes conversation data returned by Leadping.
@@ -72,6 +73,11 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
      * @var DateTime|null $eligibilityChangesAt Next scheduled change requiring fresh server eligibility for this live row.
     */
     private ?DateTime $eligibilityChangesAt = null;
+    
+    /**
+     * @var array<int>|null $eligibleCallActions Call filters satisfied by this live row regardless of its winning priority action.
+    */
+    private ?array $eligibleCallActions = null;
     
     /**
      * @var string|null $email Email address used to resolve the lead's avatar when available.
@@ -346,6 +352,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the eligibleCallActions property value. Call filters satisfied by this live row regardless of its winning priority action.
+     * @return array<int>|null
+    */
+    public function getEligibleCallActions(): ?array {
+        return $this->eligibleCallActions;
+    }
+
+    /**
      * Gets the email property value. Email address used to resolve the lead's avatar when available.
      * @return string|null
     */
@@ -379,6 +393,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
             'complianceStatus' => fn(ParseNode $n) => $o->setComplianceStatus($n->getStringValue()),
             'currentLeadStatus' => fn(ParseNode $n) => $o->setCurrentLeadStatus($n->getObjectValue([ConversationResponse_currentLeadStatus::class, 'createFromDiscriminatorValue'])),
             'eligibilityChangesAt' => fn(ParseNode $n) => $o->setEligibilityChangesAt($n->getDateTimeValue()),
+            'eligibleCallActions' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'int');
+                }
+                /** @var array<int>|null $val */
+                $this->setEligibleCallActions($val);
+            },
             'email' => fn(ParseNode $n) => $o->setEmail($n->getStringValue()),
             'eventVersion' => fn(ParseNode $n) => $o->setEventVersion($n->getIntegerValue()),
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getStringValue()),
@@ -670,6 +692,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('complianceStatus', $this->getComplianceStatus());
         $writer->writeObjectValue('currentLeadStatus', $this->getCurrentLeadStatus());
         $writer->writeDateTimeValue('eligibilityChangesAt', $this->getEligibilityChangesAt());
+        $writer->writeCollectionOfPrimitiveValues('eligibleCallActions', $this->getEligibleCallActions());
         $writer->writeStringValue('email', $this->getEmail());
         $writer->writeIntegerValue('eventVersion', $this->getEventVersion());
         $writer->writeStringValue('firstName', $this->getFirstName());
@@ -799,6 +822,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     */
     public function setEligibilityChangesAt(?DateTime $value): void {
         $this->eligibilityChangesAt = $value;
+    }
+
+    /**
+     * Sets the eligibleCallActions property value. Call filters satisfied by this live row regardless of its winning priority action.
+     * @param array<int>|null $value Value to set for the eligibleCallActions property.
+    */
+    public function setEligibleCallActions(?array $value): void {
+        $this->eligibleCallActions = $value;
     }
 
     /**

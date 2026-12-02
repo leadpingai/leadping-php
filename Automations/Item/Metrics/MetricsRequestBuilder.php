@@ -31,7 +31,7 @@ class MetricsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get daily execution metrics for an automation over the selected local dates.
+     * Daily execution metrics grouped by date in the requested time zone.
      * @param MetricsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<array<AutomationMetricsDay>|null>
      * @throws Exception
@@ -47,7 +47,7 @@ class MetricsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get daily execution metrics for an automation over the selected local dates.
+     * Daily execution metrics grouped by date in the requested time zone.
      * @param MetricsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
