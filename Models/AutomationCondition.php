@@ -33,6 +33,11 @@ class AutomationCondition implements AdditionalDataHolder, Parsable
     private ?string $operator = null;
     
     /**
+     * @var int|null $priority The priority property
+    */
+    private ?int $priority = null;
+    
+    /**
      * @var AutomationCondition_settings|null $settings Key-value settings that configure how this automation condition behaves.
     */
     private ?AutomationCondition_settings $settings = null;
@@ -76,6 +81,7 @@ class AutomationCondition implements AdditionalDataHolder, Parsable
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'isEnabled' => fn(ParseNode $n) => $o->setIsEnabled($n->getBooleanValue()),
             'operator' => fn(ParseNode $n) => $o->setOperator($n->getStringValue()),
+            'priority' => fn(ParseNode $n) => $o->setPriority($n->getIntegerValue()),
             'settings' => fn(ParseNode $n) => $o->setSettings($n->getObjectValue([AutomationCondition_settings::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
@@ -106,6 +112,14 @@ class AutomationCondition implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the priority property value. The priority property
+     * @return int|null
+    */
+    public function getPriority(): ?int {
+        return $this->priority;
+    }
+
+    /**
      * Gets the settings property value. Key-value settings that configure how this automation condition behaves.
      * @return AutomationCondition_settings|null
     */
@@ -129,6 +143,7 @@ class AutomationCondition implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('id', $this->getId());
         $writer->writeBooleanValue('isEnabled', $this->getIsEnabled());
         $writer->writeStringValue('operator', $this->getOperator());
+        $writer->writeIntegerValue('priority', $this->getPriority());
         $writer->writeObjectValue('settings', $this->getSettings());
         $writer->writeStringValue('type', $this->getType());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -164,6 +179,14 @@ class AutomationCondition implements AdditionalDataHolder, Parsable
     */
     public function setOperator(?string $value): void {
         $this->operator = $value;
+    }
+
+    /**
+     * Sets the priority property value. The priority property
+     * @param int|null $value Value to set for the priority property.
+    */
+    public function setPriority(?int $value): void {
+        $this->priority = $value;
     }
 
     /**

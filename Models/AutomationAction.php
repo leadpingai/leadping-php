@@ -18,6 +18,11 @@ class AutomationAction implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
+     * @var string|null $displayName Optional name shown in the automation editor in place of the generated action title.
+    */
+    private ?string $displayName = null;
+    
+    /**
      * @var string|null $id Unique Leadping identifier for this automation action.
     */
     private ?string $id = null;
@@ -67,12 +72,21 @@ class AutomationAction implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the displayName property value. Optional name shown in the automation editor in place of the generated action title.
+     * @return string|null
+    */
+    public function getDisplayName(): ?string {
+        return $this->displayName;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'displayName' => fn(ParseNode $n) => $o->setDisplayName($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'isEnabled' => fn(ParseNode $n) => $o->setIsEnabled($n->getBooleanValue()),
             'order' => fn(ParseNode $n) => $o->setOrder($n->getIntegerValue()),
@@ -126,6 +140,7 @@ class AutomationAction implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeStringValue('displayName', $this->getDisplayName());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeBooleanValue('isEnabled', $this->getIsEnabled());
         $writer->writeIntegerValue('order', $this->getOrder());
@@ -140,6 +155,14 @@ class AutomationAction implements AdditionalDataHolder, Parsable
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the displayName property value. Optional name shown in the automation editor in place of the generated action title.
+     * @param string|null $value Value to set for the displayName property.
+    */
+    public function setDisplayName(?string $value): void {
+        $this->displayName = $value;
     }
 
     /**

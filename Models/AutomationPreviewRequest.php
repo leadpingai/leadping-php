@@ -23,6 +23,21 @@ class AutomationPreviewRequest implements AdditionalDataHolder, Parsable
     private ?AutomationRequestSnapshot $automation = null;
     
     /**
+     * @var string|null $decisionActionId The decisionActionId property
+    */
+    private ?string $decisionActionId = null;
+    
+    /**
+     * @var string|null $exampleReply The exampleReply property
+    */
+    private ?string $exampleReply = null;
+    
+    /**
+     * @var string|null $previousMessage The previousMessage property
+    */
+    private ?string $previousMessage = null;
+    
+    /**
      * @var string|null $triggerType Automation trigger type that starts the workflow.
     */
     private ?string $triggerType = null;
@@ -60,6 +75,22 @@ class AutomationPreviewRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the decisionActionId property value. The decisionActionId property
+     * @return string|null
+    */
+    public function getDecisionActionId(): ?string {
+        return $this->decisionActionId;
+    }
+
+    /**
+     * Gets the exampleReply property value. The exampleReply property
+     * @return string|null
+    */
+    public function getExampleReply(): ?string {
+        return $this->exampleReply;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -67,8 +98,19 @@ class AutomationPreviewRequest implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'automation' => fn(ParseNode $n) => $o->setAutomation($n->getObjectValue([AutomationRequestSnapshot::class, 'createFromDiscriminatorValue'])),
+            'decisionActionId' => fn(ParseNode $n) => $o->setDecisionActionId($n->getStringValue()),
+            'exampleReply' => fn(ParseNode $n) => $o->setExampleReply($n->getStringValue()),
+            'previousMessage' => fn(ParseNode $n) => $o->setPreviousMessage($n->getStringValue()),
             'triggerType' => fn(ParseNode $n) => $o->setTriggerType($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the previousMessage property value. The previousMessage property
+     * @return string|null
+    */
+    public function getPreviousMessage(): ?string {
+        return $this->previousMessage;
     }
 
     /**
@@ -85,6 +127,9 @@ class AutomationPreviewRequest implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeObjectValue('automation', $this->getAutomation());
+        $writer->writeStringValue('decisionActionId', $this->getDecisionActionId());
+        $writer->writeStringValue('exampleReply', $this->getExampleReply());
+        $writer->writeStringValue('previousMessage', $this->getPreviousMessage());
         $writer->writeStringValue('triggerType', $this->getTriggerType());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -103,6 +148,30 @@ class AutomationPreviewRequest implements AdditionalDataHolder, Parsable
     */
     public function setAutomation(?AutomationRequestSnapshot $value): void {
         $this->automation = $value;
+    }
+
+    /**
+     * Sets the decisionActionId property value. The decisionActionId property
+     * @param string|null $value Value to set for the decisionActionId property.
+    */
+    public function setDecisionActionId(?string $value): void {
+        $this->decisionActionId = $value;
+    }
+
+    /**
+     * Sets the exampleReply property value. The exampleReply property
+     * @param string|null $value Value to set for the exampleReply property.
+    */
+    public function setExampleReply(?string $value): void {
+        $this->exampleReply = $value;
+    }
+
+    /**
+     * Sets the previousMessage property value. The previousMessage property
+     * @param string|null $value Value to set for the previousMessage property.
+    */
+    public function setPreviousMessage(?string $value): void {
+        $this->previousMessage = $value;
     }
 
     /**

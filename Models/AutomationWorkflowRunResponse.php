@@ -114,6 +114,11 @@ class AutomationWorkflowRunResponse implements AdditionalDataHolder, Parsable
     private ?string $organizationId = null;
     
     /**
+     * @var string|null $replyEventId Inbound message that stopped the run.
+    */
+    private ?string $replyEventId = null;
+    
+    /**
      * @var int|null $retryCount Total number of retry records represented by this Leadping automation workflow run.
     */
     private ?int $retryCount = null;
@@ -272,6 +277,7 @@ class AutomationWorkflowRunResponse implements AdditionalDataHolder, Parsable
             'nextExecutionAt' => fn(ParseNode $n) => $o->setNextExecutionAt($n->getDateTimeValue()),
             'nextRetryAt' => fn(ParseNode $n) => $o->setNextRetryAt($n->getDateTimeValue()),
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
+            'replyEventId' => fn(ParseNode $n) => $o->setReplyEventId($n->getStringValue()),
             'retryCount' => fn(ParseNode $n) => $o->setRetryCount($n->getIntegerValue()),
             'skipReasonCode' => fn(ParseNode $n) => $o->setSkipReasonCode($n->getStringValue()),
             'skipReasonDisplay' => fn(ParseNode $n) => $o->setSkipReasonDisplay($n->getStringValue()),
@@ -373,6 +379,14 @@ class AutomationWorkflowRunResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the replyEventId property value. Inbound message that stopped the run.
+     * @return string|null
+    */
+    public function getReplyEventId(): ?string {
+        return $this->replyEventId;
+    }
+
+    /**
      * Gets the retryCount property value. Total number of retry records represented by this Leadping automation workflow run.
      * @return int|null
     */
@@ -468,6 +482,7 @@ class AutomationWorkflowRunResponse implements AdditionalDataHolder, Parsable
         $writer->writeDateTimeValue('nextExecutionAt', $this->getNextExecutionAt());
         $writer->writeDateTimeValue('nextRetryAt', $this->getNextRetryAt());
         $writer->writeStringValue('organizationId', $this->getOrganizationId());
+        $writer->writeStringValue('replyEventId', $this->getReplyEventId());
         $writer->writeIntegerValue('retryCount', $this->getRetryCount());
         $writer->writeStringValue('skipReasonCode', $this->getSkipReasonCode());
         $writer->writeStringValue('skipReasonDisplay', $this->getSkipReasonDisplay());
@@ -638,6 +653,14 @@ class AutomationWorkflowRunResponse implements AdditionalDataHolder, Parsable
     */
     public function setOrganizationId(?string $value): void {
         $this->organizationId = $value;
+    }
+
+    /**
+     * Sets the replyEventId property value. Inbound message that stopped the run.
+     * @param string|null $value Value to set for the replyEventId property.
+    */
+    public function setReplyEventId(?string $value): void {
+        $this->replyEventId = $value;
     }
 
     /**

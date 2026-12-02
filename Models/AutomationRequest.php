@@ -38,7 +38,7 @@ class AutomationRequest implements AdditionalDataHolder, Parsable
     private ?string $description = null;
     
     /**
-     * @var bool|null $enabled Indicates whether this automation configuration request is active and available in the Leadping API.
+     * @var bool|null $enabled Set to true to enable a valid workflow or false to save it disabled. When omitted on update, an active workflow stays enabled only if the edited definition is runnable.
     */
     private ?bool $enabled = null;
     
@@ -56,6 +56,11 @@ class AutomationRequest implements AdditionalDataHolder, Parsable
      * @var string|null $scope Scope that limits where this automation configuration request applies in Leadping.
     */
     private ?string $scope = null;
+    
+    /**
+     * @var bool|null $stopOnReply Ends an enrolled lead’s run when an inbound SMS or MMS arrives.
+    */
+    private ?bool $stopOnReply = null;
     
     /**
      * @var string|null $timeZoneId Time zone used by workflow time and day conditions in preview and runtime. New workflows default to the organization's time zone.
@@ -134,7 +139,7 @@ class AutomationRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the enabled property value. Indicates whether this automation configuration request is active and available in the Leadping API.
+     * Gets the enabled property value. Set to true to enable a valid workflow or false to save it disabled. When omitted on update, an active workflow stays enabled only if the edited definition is runnable.
      * @return bool|null
     */
     public function getEnabled(): ?bool {
@@ -156,6 +161,7 @@ class AutomationRequest implements AdditionalDataHolder, Parsable
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'scope' => fn(ParseNode $n) => $o->setScope($n->getStringValue()),
+            'stopOnReply' => fn(ParseNode $n) => $o->setStopOnReply($n->getBooleanValue()),
             'timeZoneId' => fn(ParseNode $n) => $o->setTimeZoneId($n->getStringValue()),
             'triggers' => fn(ParseNode $n) => $o->setTriggers($n->getCollectionOfObjectValues([AutomationTrigger::class, 'createFromDiscriminatorValue'])),
             'version' => fn(ParseNode $n) => $o->setVersion($n->getIntegerValue()),
@@ -185,6 +191,14 @@ class AutomationRequest implements AdditionalDataHolder, Parsable
     */
     public function getScope(): ?string {
         return $this->scope;
+    }
+
+    /**
+     * Gets the stopOnReply property value. Ends an enrolled lead’s run when an inbound SMS or MMS arrives.
+     * @return bool|null
+    */
+    public function getStopOnReply(): ?bool {
+        return $this->stopOnReply;
     }
 
     /**
@@ -232,6 +246,7 @@ class AutomationRequest implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('scope', $this->getScope());
+        $writer->writeBooleanValue('stopOnReply', $this->getStopOnReply());
         $writer->writeStringValue('timeZoneId', $this->getTimeZoneId());
         $writer->writeCollectionOfObjectValues('triggers', $this->getTriggers());
         $writer->writeIntegerValue('version', $this->getVersion());
@@ -280,7 +295,7 @@ class AutomationRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the enabled property value. Indicates whether this automation configuration request is active and available in the Leadping API.
+     * Sets the enabled property value. Set to true to enable a valid workflow or false to save it disabled. When omitted on update, an active workflow stays enabled only if the edited definition is runnable.
      * @param bool|null $value Value to set for the enabled property.
     */
     public function setEnabled(?bool $value): void {
@@ -309,6 +324,14 @@ class AutomationRequest implements AdditionalDataHolder, Parsable
     */
     public function setScope(?string $value): void {
         $this->scope = $value;
+    }
+
+    /**
+     * Sets the stopOnReply property value. Ends an enrolled lead’s run when an inbound SMS or MMS arrives.
+     * @param bool|null $value Value to set for the stopOnReply property.
+    */
+    public function setStopOnReply(?bool $value): void {
+        $this->stopOnReply = $value;
     }
 
     /**

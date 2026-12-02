@@ -4,6 +4,7 @@ namespace Leadping\OpenApiClient\Automations\Item;
 
 use Exception;
 use Http\Promise\Promise;
+use Leadping\OpenApiClient\Automations\Item\EscapedClone\CloneRequestBuilder;
 use Leadping\OpenApiClient\Automations\Item\Leads\LeadsRequestBuilder;
 use Leadping\OpenApiClient\Automations\Item\Run\RunRequestBuilder;
 use Leadping\OpenApiClient\Automations\Item\RunForAudience\RunForAudienceRequestBuilder;
@@ -21,6 +22,13 @@ use Microsoft\Kiota\Abstractions\RequestInformation;
 */
 class AutomationsItemRequestBuilder extends BaseRequestBuilder 
 {
+    /**
+     * The clone property
+    */
+    public function escapedClone(): CloneRequestBuilder {
+        return new CloneRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
     /**
      * The leads property
     */

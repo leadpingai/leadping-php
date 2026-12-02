@@ -114,6 +114,11 @@ class AutomationResponse implements AdditionalDataHolder, Parsable
     private ?string $scope = null;
     
     /**
+     * @var bool|null $stopOnReply Ends an enrolled lead’s run when an inbound SMS or MMS arrives.
+    */
+    private ?bool $stopOnReply = null;
+    
+    /**
      * @var string|null $timeZoneId Time zone used by workflow time and day conditions in preview and runtime. Defaults to UTC.
     */
     private ?string $timeZoneId = null;
@@ -244,6 +249,7 @@ class AutomationResponse implements AdditionalDataHolder, Parsable
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
             'scheduleStartedAt' => fn(ParseNode $n) => $o->setScheduleStartedAt($n->getDateTimeValue()),
             'scope' => fn(ParseNode $n) => $o->setScope($n->getStringValue()),
+            'stopOnReply' => fn(ParseNode $n) => $o->setStopOnReply($n->getBooleanValue()),
             'timeZoneId' => fn(ParseNode $n) => $o->setTimeZoneId($n->getStringValue()),
             'triggers' => fn(ParseNode $n) => $o->setTriggers($n->getCollectionOfObjectValues([AutomationTrigger::class, 'createFromDiscriminatorValue'])),
             'user' => fn(ParseNode $n) => $o->setUser($n->getObjectValue([AutomationResponse_user::class, 'createFromDiscriminatorValue'])),
@@ -349,6 +355,14 @@ class AutomationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the stopOnReply property value. Ends an enrolled lead’s run when an inbound SMS or MMS arrives.
+     * @return bool|null
+    */
+    public function getStopOnReply(): ?bool {
+        return $this->stopOnReply;
+    }
+
+    /**
      * Gets the timeZoneId property value. Time zone used by workflow time and day conditions in preview and runtime. Defaults to UTC.
      * @return string|null
     */
@@ -412,6 +426,7 @@ class AutomationResponse implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('organizationId', $this->getOrganizationId());
         $writer->writeDateTimeValue('scheduleStartedAt', $this->getScheduleStartedAt());
         $writer->writeStringValue('scope', $this->getScope());
+        $writer->writeBooleanValue('stopOnReply', $this->getStopOnReply());
         $writer->writeStringValue('timeZoneId', $this->getTimeZoneId());
         $writer->writeCollectionOfObjectValues('triggers', $this->getTriggers());
         $writer->writeObjectValue('user', $this->getUser());
@@ -578,6 +593,14 @@ class AutomationResponse implements AdditionalDataHolder, Parsable
     */
     public function setScope(?string $value): void {
         $this->scope = $value;
+    }
+
+    /**
+     * Sets the stopOnReply property value. Ends an enrolled lead’s run when an inbound SMS or MMS arrives.
+     * @param bool|null $value Value to set for the stopOnReply property.
+    */
+    public function setStopOnReply(?bool $value): void {
+        $this->stopOnReply = $value;
     }
 
     /**

@@ -34,6 +34,11 @@ class AutomationPreviewResponse implements AdditionalDataHolder, Parsable
     private ?AutomationPreviewResponse_samplePayload $samplePayload = null;
     
     /**
+     * @var string|null $selectedConnectionId The selectedConnectionId property
+    */
+    private ?string $selectedConnectionId = null;
+    
+    /**
      * @var string|null $triggerType Automation trigger type that starts the workflow.
     */
     private ?string $triggerType = null;
@@ -98,6 +103,7 @@ class AutomationPreviewResponse implements AdditionalDataHolder, Parsable
             'actionResults' => fn(ParseNode $n) => $o->setActionResults($n->getCollectionOfObjectValues([AutomationPreviewActionResult::class, 'createFromDiscriminatorValue'])),
             'conditionResults' => fn(ParseNode $n) => $o->setConditionResults($n->getCollectionOfObjectValues([AutomationPreviewConditionResult::class, 'createFromDiscriminatorValue'])),
             'samplePayload' => fn(ParseNode $n) => $o->setSamplePayload($n->getObjectValue([AutomationPreviewResponse_samplePayload::class, 'createFromDiscriminatorValue'])),
+            'selectedConnectionId' => fn(ParseNode $n) => $o->setSelectedConnectionId($n->getStringValue()),
             'triggerType' => fn(ParseNode $n) => $o->setTriggerType($n->getStringValue()),
             'validation' => fn(ParseNode $n) => $o->setValidation($n->getObjectValue([AutomationValidationResult::class, 'createFromDiscriminatorValue'])),
             'warnings' => function (ParseNode $n) {
@@ -117,6 +123,14 @@ class AutomationPreviewResponse implements AdditionalDataHolder, Parsable
     */
     public function getSamplePayload(): ?AutomationPreviewResponse_samplePayload {
         return $this->samplePayload;
+    }
+
+    /**
+     * Gets the selectedConnectionId property value. The selectedConnectionId property
+     * @return string|null
+    */
+    public function getSelectedConnectionId(): ?string {
+        return $this->selectedConnectionId;
     }
 
     /**
@@ -151,6 +165,7 @@ class AutomationPreviewResponse implements AdditionalDataHolder, Parsable
         $writer->writeCollectionOfObjectValues('actionResults', $this->getActionResults());
         $writer->writeCollectionOfObjectValues('conditionResults', $this->getConditionResults());
         $writer->writeObjectValue('samplePayload', $this->getSamplePayload());
+        $writer->writeStringValue('selectedConnectionId', $this->getSelectedConnectionId());
         $writer->writeStringValue('triggerType', $this->getTriggerType());
         $writer->writeObjectValue('validation', $this->getValidation());
         $writer->writeCollectionOfPrimitiveValues('warnings', $this->getWarnings());
@@ -187,6 +202,14 @@ class AutomationPreviewResponse implements AdditionalDataHolder, Parsable
     */
     public function setSamplePayload(?AutomationPreviewResponse_samplePayload $value): void {
         $this->samplePayload = $value;
+    }
+
+    /**
+     * Sets the selectedConnectionId property value. The selectedConnectionId property
+     * @param string|null $value Value to set for the selectedConnectionId property.
+    */
+    public function setSelectedConnectionId(?string $value): void {
+        $this->selectedConnectionId = $value;
     }
 
     /**

@@ -79,6 +79,11 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     private ?int $processingAttempts = null;
     
     /**
+     * @var string|null $replyEventId The replyEventId property
+    */
+    private ?string $replyEventId = null;
+    
+    /**
      * @var string|null $skippedReason Human-readable reason explaining why Leadping skipped this automation run.
     */
     private ?string $skippedReason = null;
@@ -92,6 +97,11 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
      * @var string|null $status Current lifecycle status for this automation run record in the Leadping API.
     */
     private ?string $status = null;
+    
+    /**
+     * @var bool|null $stopOnReply The stopOnReply property
+    */
+    private ?bool $stopOnReply = null;
     
     /**
      * @var string|null $triggerId Identifier of the trigger node selected when this run was queued.
@@ -202,9 +212,11 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
             'leadId' => fn(ParseNode $n) => $o->setLeadId($n->getStringValue()),
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
             'processingAttempts' => fn(ParseNode $n) => $o->setProcessingAttempts($n->getIntegerValue()),
+            'replyEventId' => fn(ParseNode $n) => $o->setReplyEventId($n->getStringValue()),
             'skippedReason' => fn(ParseNode $n) => $o->setSkippedReason($n->getStringValue()),
             'startedAt' => fn(ParseNode $n) => $o->setStartedAt($n->getDateTimeValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getStringValue()),
+            'stopOnReply' => fn(ParseNode $n) => $o->setStopOnReply($n->getBooleanValue()),
             'triggerId' => fn(ParseNode $n) => $o->setTriggerId($n->getStringValue()),
             'triggerType' => fn(ParseNode $n) => $o->setTriggerType($n->getStringValue()),
         ];
@@ -251,6 +263,14 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the replyEventId property value. The replyEventId property
+     * @return string|null
+    */
+    public function getReplyEventId(): ?string {
+        return $this->replyEventId;
+    }
+
+    /**
      * Gets the skippedReason property value. Human-readable reason explaining why Leadping skipped this automation run.
      * @return string|null
     */
@@ -272,6 +292,14 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     */
     public function getStatus(): ?string {
         return $this->status;
+    }
+
+    /**
+     * Gets the stopOnReply property value. The stopOnReply property
+     * @return bool|null
+    */
+    public function getStopOnReply(): ?bool {
+        return $this->stopOnReply;
     }
 
     /**
@@ -307,9 +335,11 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('leadId', $this->getLeadId());
         $writer->writeStringValue('organizationId', $this->getOrganizationId());
         $writer->writeIntegerValue('processingAttempts', $this->getProcessingAttempts());
+        $writer->writeStringValue('replyEventId', $this->getReplyEventId());
         $writer->writeStringValue('skippedReason', $this->getSkippedReason());
         $writer->writeDateTimeValue('startedAt', $this->getStartedAt());
         $writer->writeStringValue('status', $this->getStatus());
+        $writer->writeBooleanValue('stopOnReply', $this->getStopOnReply());
         $writer->writeStringValue('triggerId', $this->getTriggerId());
         $writer->writeStringValue('triggerType', $this->getTriggerType());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -420,6 +450,14 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the replyEventId property value. The replyEventId property
+     * @param string|null $value Value to set for the replyEventId property.
+    */
+    public function setReplyEventId(?string $value): void {
+        $this->replyEventId = $value;
+    }
+
+    /**
      * Sets the skippedReason property value. Human-readable reason explaining why Leadping skipped this automation run.
      * @param string|null $value Value to set for the skippedReason property.
     */
@@ -441,6 +479,14 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     */
     public function setStatus(?string $value): void {
         $this->status = $value;
+    }
+
+    /**
+     * Sets the stopOnReply property value. The stopOnReply property
+     * @param bool|null $value Value to set for the stopOnReply property.
+    */
+    public function setStopOnReply(?bool $value): void {
+        $this->stopOnReply = $value;
     }
 
     /**
