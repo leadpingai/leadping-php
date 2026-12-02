@@ -28,7 +28,7 @@ class SpendLimitsRequest implements AdditionalDataHolder, Parsable
     private ?SpendPeriod $callingPeriod = null;
     
     /**
-     * @var float|null $dailyLimit Daily usage budget in USD for the UTC calendar day. Null removes the limit; zero stops new paid usage.
+     * @var float|null $dailyLimit Daily usage budget in USD for the organization’s local calendar day. Null removes the limit; zero stops new paid usage.
     */
     private ?float $dailyLimit = null;
     
@@ -88,7 +88,7 @@ class SpendLimitsRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the dailyLimit property value. Daily usage budget in USD for the UTC calendar day. Null removes the limit; zero stops new paid usage.
+     * Gets the dailyLimit property value. Daily usage budget in USD for the organization’s local calendar day. Null removes the limit; zero stops new paid usage.
      * @return float|null
     */
     public function getDailyLimit(): ?float {
@@ -174,7 +174,7 @@ class SpendLimitsRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the dailyLimit property value. Daily usage budget in USD for the UTC calendar day. Null removes the limit; zero stops new paid usage.
+     * Sets the dailyLimit property value. Daily usage budget in USD for the organization’s local calendar day. Null removes the limit; zero stops new paid usage.
      * @param float|null $value Value to set for the dailyLimit property.
     */
     public function setDailyLimit(?float $value): void {

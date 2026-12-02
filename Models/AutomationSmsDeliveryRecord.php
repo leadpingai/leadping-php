@@ -19,6 +19,11 @@ class AutomationSmsDeliveryRecord implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
+     * @var string|null $conversationId The conversationId property
+    */
+    private ?string $conversationId = null;
+    
+    /**
      * @var string|null $errorCode Machine-readable delivery failure code.
     */
     private ?string $errorCode = null;
@@ -78,6 +83,14 @@ class AutomationSmsDeliveryRecord implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the conversationId property value. The conversationId property
+     * @return string|null
+    */
+    public function getConversationId(): ?string {
+        return $this->conversationId;
+    }
+
+    /**
      * Gets the errorCode property value. Machine-readable delivery failure code.
      * @return string|null
     */
@@ -92,6 +105,7 @@ class AutomationSmsDeliveryRecord implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'conversationId' => fn(ParseNode $n) => $o->setConversationId($n->getStringValue()),
             'errorCode' => fn(ParseNode $n) => $o->setErrorCode($n->getStringValue()),
             'nextRetryAt' => fn(ParseNode $n) => $o->setNextRetryAt($n->getDateTimeValue()),
             'reason' => fn(ParseNode $n) => $o->setReason($n->getStringValue()),
@@ -155,6 +169,7 @@ class AutomationSmsDeliveryRecord implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeStringValue('conversationId', $this->getConversationId());
         $writer->writeStringValue('errorCode', $this->getErrorCode());
         $writer->writeDateTimeValue('nextRetryAt', $this->getNextRetryAt());
         $writer->writeStringValue('reason', $this->getReason());
@@ -171,6 +186,14 @@ class AutomationSmsDeliveryRecord implements AdditionalDataHolder, Parsable
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the conversationId property value. The conversationId property
+     * @param string|null $value Value to set for the conversationId property.
+    */
+    public function setConversationId(?string $value): void {
+        $this->conversationId = $value;
     }
 
     /**

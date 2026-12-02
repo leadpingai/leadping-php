@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * UTC calendar usage budgets, settled spend, and pending usage reservations in USD.
+ * Calendar usage budgets, settled spend, and pending usage reservations in USD.
 */
 class SpendLimitsResponse implements AdditionalDataHolder, Parsable 
 {
@@ -39,12 +39,12 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
     private ?float $dailyLimit = null;
     
     /**
-     * @var DateTime|null $dailyResetsAt UTC timestamp when the next calendar day begins and daily spending resets.
+     * @var DateTime|null $dailyResetsAt UTC timestamp when the organization’s next local calendar day begins and daily spending resets.
     */
     private ?DateTime $dailyResetsAt = null;
     
     /**
-     * @var float|null $dailySpent Settled usage spending in USD for the current UTC calendar day.
+     * @var float|null $dailySpent Settled usage spending in USD for the organization’s current local calendar day.
     */
     private ?float $dailySpent = null;
     
@@ -82,6 +82,16 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
      * @var float|null $textingUsed Settled texting charges this period plus pending texting reservations.
     */
     private ?float $textingUsed = null;
+    
+    /**
+     * @var string|null $timeZoneId The timeZoneId property
+    */
+    private ?string $timeZoneId = null;
+    
+    /**
+     * @var DateTime|null $weeklyResetsAt The weeklyResetsAt property
+    */
+    private ?DateTime $weeklyResetsAt = null;
     
     /**
      * Instantiates a new SpendLimitsResponse and sets the default values.
@@ -140,7 +150,7 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the dailyResetsAt property value. UTC timestamp when the next calendar day begins and daily spending resets.
+     * Gets the dailyResetsAt property value. UTC timestamp when the organization’s next local calendar day begins and daily spending resets.
      * @return DateTime|null
     */
     public function getDailyResetsAt(): ?DateTime {
@@ -148,7 +158,7 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the dailySpent property value. Settled usage spending in USD for the current UTC calendar day.
+     * Gets the dailySpent property value. Settled usage spending in USD for the organization’s current local calendar day.
      * @return float|null
     */
     public function getDailySpent(): ?float {
@@ -175,6 +185,8 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
             'textingLimit' => fn(ParseNode $n) => $o->setTextingLimit($n->getFloatValue()),
             'textingPeriod' => fn(ParseNode $n) => $o->setTextingPeriod($n->getEnumValue(SpendPeriod::class)),
             'textingUsed' => fn(ParseNode $n) => $o->setTextingUsed($n->getFloatValue()),
+            'timeZoneId' => fn(ParseNode $n) => $o->setTimeZoneId($n->getStringValue()),
+            'weeklyResetsAt' => fn(ParseNode $n) => $o->setWeeklyResetsAt($n->getDateTimeValue()),
         ];
     }
 
@@ -235,6 +247,22 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the timeZoneId property value. The timeZoneId property
+     * @return string|null
+    */
+    public function getTimeZoneId(): ?string {
+        return $this->timeZoneId;
+    }
+
+    /**
+     * Gets the weeklyResetsAt property value. The weeklyResetsAt property
+     * @return DateTime|null
+    */
+    public function getWeeklyResetsAt(): ?DateTime {
+        return $this->weeklyResetsAt;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -252,6 +280,8 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
         $writer->writeFloatValue('textingLimit', $this->getTextingLimit());
         $writer->writeEnumValue('textingPeriod', $this->getTextingPeriod());
         $writer->writeFloatValue('textingUsed', $this->getTextingUsed());
+        $writer->writeStringValue('timeZoneId', $this->getTimeZoneId());
+        $writer->writeDateTimeValue('weeklyResetsAt', $this->getWeeklyResetsAt());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -296,7 +326,7 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the dailyResetsAt property value. UTC timestamp when the next calendar day begins and daily spending resets.
+     * Sets the dailyResetsAt property value. UTC timestamp when the organization’s next local calendar day begins and daily spending resets.
      * @param DateTime|null $value Value to set for the dailyResetsAt property.
     */
     public function setDailyResetsAt(?DateTime $value): void {
@@ -304,7 +334,7 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the dailySpent property value. Settled usage spending in USD for the current UTC calendar day.
+     * Sets the dailySpent property value. Settled usage spending in USD for the organization’s current local calendar day.
      * @param float|null $value Value to set for the dailySpent property.
     */
     public function setDailySpent(?float $value): void {
@@ -365,6 +395,22 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
     */
     public function setTextingUsed(?float $value): void {
         $this->textingUsed = $value;
+    }
+
+    /**
+     * Sets the timeZoneId property value. The timeZoneId property
+     * @param string|null $value Value to set for the timeZoneId property.
+    */
+    public function setTimeZoneId(?string $value): void {
+        $this->timeZoneId = $value;
+    }
+
+    /**
+     * Sets the weeklyResetsAt property value. The weeklyResetsAt property
+     * @param DateTime|null $value Value to set for the weeklyResetsAt property.
+    */
+    public function setWeeklyResetsAt(?DateTime $value): void {
+        $this->weeklyResetsAt = $value;
     }
 
 }

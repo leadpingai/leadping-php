@@ -35,6 +35,11 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     private ?int $archiveReason = null;
     
     /**
+     * @var int|null $assignedInboxAction The reason a conversation appears in the priority inbox.
+    */
+    private ?int $assignedInboxAction = null;
+    
+    /**
      * @var string|null $assignedToUserId The lead assignee used for inbox audience selection.
     */
     private ?string $assignedToUserId = null;
@@ -103,6 +108,11 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
      * @var int|null $inboxAction The reason a conversation appears in the priority inbox.
     */
     private ?int $inboxAction = null;
+    
+    /**
+     * @var DateTime|null $inboxActionAssignedAt The inboxActionAssignedAt property
+    */
+    private ?DateTime $inboxActionAssignedAt = null;
     
     /**
      * @var DateTime|null $inboxActionAt Customer reply time, due time, or request time explaining the action.
@@ -288,6 +298,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the assignedInboxAction property value. The reason a conversation appears in the priority inbox.
+     * @return int|null
+    */
+    public function getAssignedInboxAction(): ?int {
+        return $this->assignedInboxAction;
+    }
+
+    /**
      * Gets the assignedToUserId property value. The lead assignee used for inbox audience selection.
      * @return string|null
     */
@@ -385,6 +403,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
             'activeOutboundPhoneNumberId' => fn(ParseNode $n) => $o->setActiveOutboundPhoneNumberId($n->getStringValue()),
             'archivedAt' => fn(ParseNode $n) => $o->setArchivedAt($n->getDateTimeValue()),
             'archiveReason' => fn(ParseNode $n) => $o->setArchiveReason($n->getIntegerValue()),
+            'assignedInboxAction' => fn(ParseNode $n) => $o->setAssignedInboxAction($n->getIntegerValue()),
             'assignedToUserId' => fn(ParseNode $n) => $o->setAssignedToUserId($n->getStringValue()),
             'avatarUrl' => fn(ParseNode $n) => $o->setAvatarUrl($n->getStringValue()),
             'callRetryAt' => fn(ParseNode $n) => $o->setCallRetryAt($n->getDateTimeValue()),
@@ -406,6 +425,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'inboxAction' => fn(ParseNode $n) => $o->setInboxAction($n->getIntegerValue()),
+            'inboxActionAssignedAt' => fn(ParseNode $n) => $o->setInboxActionAssignedAt($n->getDateTimeValue()),
             'inboxActionAt' => fn(ParseNode $n) => $o->setInboxActionAt($n->getDateTimeValue()),
             'isArchived' => fn(ParseNode $n) => $o->setIsArchived($n->getBooleanValue()),
             'isDemo' => fn(ParseNode $n) => $o->setIsDemo($n->getBooleanValue()),
@@ -458,6 +478,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     */
     public function getInboxAction(): ?int {
         return $this->inboxAction;
+    }
+
+    /**
+     * Gets the inboxActionAssignedAt property value. The inboxActionAssignedAt property
+     * @return DateTime|null
+    */
+    public function getInboxActionAssignedAt(): ?DateTime {
+        return $this->inboxActionAssignedAt;
     }
 
     /**
@@ -684,6 +712,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('activeOutboundPhoneNumberId', $this->getActiveOutboundPhoneNumberId());
         $writer->writeDateTimeValue('archivedAt', $this->getArchivedAt());
         $writer->writeIntegerValue('archiveReason', $this->getArchiveReason());
+        $writer->writeIntegerValue('assignedInboxAction', $this->getAssignedInboxAction());
         $writer->writeStringValue('assignedToUserId', $this->getAssignedToUserId());
         $writer->writeStringValue('avatarUrl', $this->getAvatarUrl());
         $writer->writeDateTimeValue('callRetryAt', $this->getCallRetryAt());
@@ -698,6 +727,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('firstName', $this->getFirstName());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeIntegerValue('inboxAction', $this->getInboxAction());
+        $writer->writeDateTimeValue('inboxActionAssignedAt', $this->getInboxActionAssignedAt());
         $writer->writeDateTimeValue('inboxActionAt', $this->getInboxActionAt());
         $writer->writeBooleanValue('isArchived', $this->getIsArchived());
         $writer->writeBooleanValue('isDemo', $this->getIsDemo());
@@ -758,6 +788,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     */
     public function setArchiveReason(?int $value): void {
         $this->archiveReason = $value;
+    }
+
+    /**
+     * Sets the assignedInboxAction property value. The reason a conversation appears in the priority inbox.
+     * @param int|null $value Value to set for the assignedInboxAction property.
+    */
+    public function setAssignedInboxAction(?int $value): void {
+        $this->assignedInboxAction = $value;
     }
 
     /**
@@ -870,6 +908,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     */
     public function setInboxAction(?int $value): void {
         $this->inboxAction = $value;
+    }
+
+    /**
+     * Sets the inboxActionAssignedAt property value. The inboxActionAssignedAt property
+     * @param DateTime|null $value Value to set for the inboxActionAssignedAt property.
+    */
+    public function setInboxActionAssignedAt(?DateTime $value): void {
+        $this->inboxActionAssignedAt = $value;
     }
 
     /**

@@ -34,6 +34,11 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     private ?AutomationRunRecord_automationLineage $automationLineage = null;
     
     /**
+     * @var bool|null $awaitingSmsReply The awaitingSmsReply property
+    */
+    private ?bool $awaitingSmsReply = null;
+    
+    /**
      * @var DateTime|null $completedAt UTC timestamp when processing completed for this automation run record.
     */
     private ?DateTime $completedAt = null;
@@ -77,6 +82,11 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
      * @var int|null $processingAttempts Number of processing attempts made for this workflow or delivery request.
     */
     private ?int $processingAttempts = null;
+    
+    /**
+     * @var string|null $replyConversationId The replyConversationId property
+    */
+    private ?string $replyConversationId = null;
     
     /**
      * @var string|null $replyEventId The replyEventId property
@@ -162,6 +172,14 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the awaitingSmsReply property value. The awaitingSmsReply property
+     * @return bool|null
+    */
+    public function getAwaitingSmsReply(): ?bool {
+        return $this->awaitingSmsReply;
+    }
+
+    /**
      * Gets the completedAt property value. UTC timestamp when processing completed for this automation run record.
      * @return DateTime|null
     */
@@ -203,6 +221,7 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
             'actions' => fn(ParseNode $n) => $o->setActions($n->getCollectionOfObjectValues([AutomationActionRunRecord::class, 'createFromDiscriminatorValue'])),
             'automationId' => fn(ParseNode $n) => $o->setAutomationId($n->getStringValue()),
             'automationLineage' => fn(ParseNode $n) => $o->setAutomationLineage($n->getObjectValue([AutomationRunRecord_automationLineage::class, 'createFromDiscriminatorValue'])),
+            'awaitingSmsReply' => fn(ParseNode $n) => $o->setAwaitingSmsReply($n->getBooleanValue()),
             'completedAt' => fn(ParseNode $n) => $o->setCompletedAt($n->getDateTimeValue()),
             'conditionResults' => fn(ParseNode $n) => $o->setConditionResults($n->getObjectValue([AutomationRunRecord_conditionResults::class, 'createFromDiscriminatorValue'])),
             'executionMode' => fn(ParseNode $n) => $o->setExecutionMode($n->getStringValue()),
@@ -212,6 +231,7 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
             'leadId' => fn(ParseNode $n) => $o->setLeadId($n->getStringValue()),
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
             'processingAttempts' => fn(ParseNode $n) => $o->setProcessingAttempts($n->getIntegerValue()),
+            'replyConversationId' => fn(ParseNode $n) => $o->setReplyConversationId($n->getStringValue()),
             'replyEventId' => fn(ParseNode $n) => $o->setReplyEventId($n->getStringValue()),
             'skippedReason' => fn(ParseNode $n) => $o->setSkippedReason($n->getStringValue()),
             'startedAt' => fn(ParseNode $n) => $o->setStartedAt($n->getDateTimeValue()),
@@ -260,6 +280,14 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     */
     public function getProcessingAttempts(): ?int {
         return $this->processingAttempts;
+    }
+
+    /**
+     * Gets the replyConversationId property value. The replyConversationId property
+     * @return string|null
+    */
+    public function getReplyConversationId(): ?string {
+        return $this->replyConversationId;
     }
 
     /**
@@ -326,6 +354,7 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
         $writer->writeCollectionOfObjectValues('actions', $this->getActions());
         $writer->writeStringValue('automationId', $this->getAutomationId());
         $writer->writeObjectValue('automationLineage', $this->getAutomationLineage());
+        $writer->writeBooleanValue('awaitingSmsReply', $this->getAwaitingSmsReply());
         $writer->writeDateTimeValue('completedAt', $this->getCompletedAt());
         $writer->writeObjectValue('conditionResults', $this->getConditionResults());
         $writer->writeStringValue('executionMode', $this->getExecutionMode());
@@ -335,6 +364,7 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('leadId', $this->getLeadId());
         $writer->writeStringValue('organizationId', $this->getOrganizationId());
         $writer->writeIntegerValue('processingAttempts', $this->getProcessingAttempts());
+        $writer->writeStringValue('replyConversationId', $this->getReplyConversationId());
         $writer->writeStringValue('replyEventId', $this->getReplyEventId());
         $writer->writeStringValue('skippedReason', $this->getSkippedReason());
         $writer->writeDateTimeValue('startedAt', $this->getStartedAt());
@@ -375,6 +405,14 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     */
     public function setAutomationLineage(?AutomationRunRecord_automationLineage $value): void {
         $this->automationLineage = $value;
+    }
+
+    /**
+     * Sets the awaitingSmsReply property value. The awaitingSmsReply property
+     * @param bool|null $value Value to set for the awaitingSmsReply property.
+    */
+    public function setAwaitingSmsReply(?bool $value): void {
+        $this->awaitingSmsReply = $value;
     }
 
     /**
@@ -447,6 +485,14 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     */
     public function setProcessingAttempts(?int $value): void {
         $this->processingAttempts = $value;
+    }
+
+    /**
+     * Sets the replyConversationId property value. The replyConversationId property
+     * @param string|null $value Value to set for the replyConversationId property.
+    */
+    public function setReplyConversationId(?string $value): void {
+        $this->replyConversationId = $value;
     }
 
     /**
