@@ -159,6 +159,11 @@ class EventTableRow implements AdditionalDataHolder, Parsable
     private ?string $id = null;
     
     /**
+     * @var bool|null $isAutomated Whether automation initiated this event.
+    */
+    private ?bool $isAutomated = null;
+    
+    /**
      * @var bool|null $isBudgetDelayed Whether the scheduled send is waiting for spending capacity to reset.
     */
     private ?bool $isBudgetDelayed = null;
@@ -562,6 +567,7 @@ class EventTableRow implements AdditionalDataHolder, Parsable
             'fromPhoneNumber' => fn(ParseNode $n) => $o->setFromPhoneNumber($n->getStringValue()),
             'fromPhoneNumberId' => fn(ParseNode $n) => $o->setFromPhoneNumberId($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+            'isAutomated' => fn(ParseNode $n) => $o->setIsAutomated($n->getBooleanValue()),
             'isBudgetDelayed' => fn(ParseNode $n) => $o->setIsBudgetDelayed($n->getBooleanValue()),
             'isDemo' => fn(ParseNode $n) => $o->setIsDemo($n->getBooleanValue()),
             'leadId' => fn(ParseNode $n) => $o->setLeadId($n->getStringValue()),
@@ -616,6 +622,14 @@ class EventTableRow implements AdditionalDataHolder, Parsable
     */
     public function getId(): ?string {
         return $this->id;
+    }
+
+    /**
+     * Gets the isAutomated property value. Whether automation initiated this event.
+     * @return bool|null
+    */
+    public function getIsAutomated(): ?bool {
+        return $this->isAutomated;
     }
 
     /**
@@ -883,6 +897,7 @@ class EventTableRow implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('fromPhoneNumber', $this->getFromPhoneNumber());
         $writer->writeStringValue('fromPhoneNumberId', $this->getFromPhoneNumberId());
         $writer->writeStringValue('id', $this->getId());
+        $writer->writeBooleanValue('isAutomated', $this->getIsAutomated());
         $writer->writeBooleanValue('isBudgetDelayed', $this->getIsBudgetDelayed());
         $writer->writeBooleanValue('isDemo', $this->getIsDemo());
         $writer->writeStringValue('leadId', $this->getLeadId());
@@ -1145,6 +1160,14 @@ class EventTableRow implements AdditionalDataHolder, Parsable
     */
     public function setId(?string $value): void {
         $this->id = $value;
+    }
+
+    /**
+     * Sets the isAutomated property value. Whether automation initiated this event.
+     * @param bool|null $value Value to set for the isAutomated property.
+    */
+    public function setIsAutomated(?bool $value): void {
+        $this->isAutomated = $value;
     }
 
     /**

@@ -49,6 +49,21 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
     private ?float $dailySpent = null;
     
     /**
+     * @var float|null $identityLookupLimit Optional phone identity lookup budget in USD.
+    */
+    private ?float $identityLookupLimit = null;
+    
+    /**
+     * @var SpendPeriod|null $identityLookupPeriod Calendar period for an organization channel budget, in UTC.
+    */
+    private ?SpendPeriod $identityLookupPeriod = null;
+    
+    /**
+     * @var float|null $identityLookupUsed Settled phone identity lookup charges this period plus pending lookup reservations.
+    */
+    private ?float $identityLookupUsed = null;
+    
+    /**
      * @var float|null $monthlyLimit Monthly usage budget in USD. Null means no monthly limit; zero stops new paid usage.
     */
     private ?float $monthlyLimit = null;
@@ -178,6 +193,9 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
             'dailyLimit' => fn(ParseNode $n) => $o->setDailyLimit($n->getFloatValue()),
             'dailyResetsAt' => fn(ParseNode $n) => $o->setDailyResetsAt($n->getDateTimeValue()),
             'dailySpent' => fn(ParseNode $n) => $o->setDailySpent($n->getFloatValue()),
+            'identityLookupLimit' => fn(ParseNode $n) => $o->setIdentityLookupLimit($n->getFloatValue()),
+            'identityLookupPeriod' => fn(ParseNode $n) => $o->setIdentityLookupPeriod($n->getEnumValue(SpendPeriod::class)),
+            'identityLookupUsed' => fn(ParseNode $n) => $o->setIdentityLookupUsed($n->getFloatValue()),
             'monthlyLimit' => fn(ParseNode $n) => $o->setMonthlyLimit($n->getFloatValue()),
             'monthlyResetsAt' => fn(ParseNode $n) => $o->setMonthlyResetsAt($n->getDateTimeValue()),
             'monthlySpent' => fn(ParseNode $n) => $o->setMonthlySpent($n->getFloatValue()),
@@ -188,6 +206,30 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
             'timeZoneId' => fn(ParseNode $n) => $o->setTimeZoneId($n->getStringValue()),
             'weeklyResetsAt' => fn(ParseNode $n) => $o->setWeeklyResetsAt($n->getDateTimeValue()),
         ];
+    }
+
+    /**
+     * Gets the identityLookupLimit property value. Optional phone identity lookup budget in USD.
+     * @return float|null
+    */
+    public function getIdentityLookupLimit(): ?float {
+        return $this->identityLookupLimit;
+    }
+
+    /**
+     * Gets the identityLookupPeriod property value. Calendar period for an organization channel budget, in UTC.
+     * @return SpendPeriod|null
+    */
+    public function getIdentityLookupPeriod(): ?SpendPeriod {
+        return $this->identityLookupPeriod;
+    }
+
+    /**
+     * Gets the identityLookupUsed property value. Settled phone identity lookup charges this period plus pending lookup reservations.
+     * @return float|null
+    */
+    public function getIdentityLookupUsed(): ?float {
+        return $this->identityLookupUsed;
     }
 
     /**
@@ -273,6 +315,9 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
         $writer->writeFloatValue('dailyLimit', $this->getDailyLimit());
         $writer->writeDateTimeValue('dailyResetsAt', $this->getDailyResetsAt());
         $writer->writeFloatValue('dailySpent', $this->getDailySpent());
+        $writer->writeFloatValue('identityLookupLimit', $this->getIdentityLookupLimit());
+        $writer->writeEnumValue('identityLookupPeriod', $this->getIdentityLookupPeriod());
+        $writer->writeFloatValue('identityLookupUsed', $this->getIdentityLookupUsed());
         $writer->writeFloatValue('monthlyLimit', $this->getMonthlyLimit());
         $writer->writeDateTimeValue('monthlyResetsAt', $this->getMonthlyResetsAt());
         $writer->writeFloatValue('monthlySpent', $this->getMonthlySpent());
@@ -339,6 +384,30 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
     */
     public function setDailySpent(?float $value): void {
         $this->dailySpent = $value;
+    }
+
+    /**
+     * Sets the identityLookupLimit property value. Optional phone identity lookup budget in USD.
+     * @param float|null $value Value to set for the identityLookupLimit property.
+    */
+    public function setIdentityLookupLimit(?float $value): void {
+        $this->identityLookupLimit = $value;
+    }
+
+    /**
+     * Sets the identityLookupPeriod property value. Calendar period for an organization channel budget, in UTC.
+     * @param SpendPeriod|null $value Value to set for the identityLookupPeriod property.
+    */
+    public function setIdentityLookupPeriod(?SpendPeriod $value): void {
+        $this->identityLookupPeriod = $value;
+    }
+
+    /**
+     * Sets the identityLookupUsed property value. Settled phone identity lookup charges this period plus pending lookup reservations.
+     * @param float|null $value Value to set for the identityLookupUsed property.
+    */
+    public function setIdentityLookupUsed(?float $value): void {
+        $this->identityLookupUsed = $value;
     }
 
     /**
