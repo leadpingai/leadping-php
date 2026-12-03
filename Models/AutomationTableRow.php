@@ -24,6 +24,11 @@ class AutomationTableRow implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
+     * @var bool|null $canManageEnrollments Whether the caller can manage this automation's enrollments.
+    */
+    private ?bool $canManageEnrollments = null;
+    
+    /**
      * @var bool|null $canRunForLead Whether the current user can start this automation for a selected inbox lead.
     */
     private ?bool $canRunForLead = null;
@@ -176,6 +181,14 @@ class AutomationTableRow implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the canManageEnrollments property value. Whether the caller can manage this automation's enrollments.
+     * @return bool|null
+    */
+    public function getCanManageEnrollments(): ?bool {
+        return $this->canManageEnrollments;
+    }
+
+    /**
      * Gets the canRunForLead property value. Whether the current user can start this automation for a selected inbox lead.
      * @return bool|null
     */
@@ -231,6 +244,7 @@ class AutomationTableRow implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'actionSummary' => fn(ParseNode $n) => $o->setActionSummary($n->getStringValue()),
+            'canManageEnrollments' => fn(ParseNode $n) => $o->setCanManageEnrollments($n->getBooleanValue()),
             'canRunForLead' => fn(ParseNode $n) => $o->setCanRunForLead($n->getBooleanValue()),
             'conditionSummary' => fn(ParseNode $n) => $o->setConditionSummary($n->getStringValue()),
             'createdByUserId' => fn(ParseNode $n) => $o->setCreatedByUserId($n->getStringValue()),
@@ -408,6 +422,7 @@ class AutomationTableRow implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('actionSummary', $this->getActionSummary());
+        $writer->writeBooleanValue('canManageEnrollments', $this->getCanManageEnrollments());
         $writer->writeBooleanValue('canRunForLead', $this->getCanRunForLead());
         $writer->writeStringValue('conditionSummary', $this->getConditionSummary());
         $writer->writeStringValue('createdByUserId', $this->getCreatedByUserId());
@@ -449,6 +464,14 @@ class AutomationTableRow implements AdditionalDataHolder, Parsable
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the canManageEnrollments property value. Whether the caller can manage this automation's enrollments.
+     * @param bool|null $value Value to set for the canManageEnrollments property.
+    */
+    public function setCanManageEnrollments(?bool $value): void {
+        $this->canManageEnrollments = $value;
     }
 
     /**
