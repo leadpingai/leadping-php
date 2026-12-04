@@ -45,6 +45,11 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     private ?string $assignedToUserId = null;
     
     /**
+     * @var array<string>|null $automationNames Names of the distinct automations in which this lead is currently enrolled.
+    */
+    private ?array $automationNames = null;
+    
+    /**
      * @var string|null $avatarUrl Optional profile image URL explicitly associated with the lead.
     */
     private ?string $avatarUrl = null;
@@ -314,6 +319,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the automationNames property value. Names of the distinct automations in which this lead is currently enrolled.
+     * @return array<string>|null
+    */
+    public function getAutomationNames(): ?array {
+        return $this->automationNames;
+    }
+
+    /**
      * Gets the avatarUrl property value. Optional profile image URL explicitly associated with the lead.
      * @return string|null
     */
@@ -405,6 +418,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
             'archiveReason' => fn(ParseNode $n) => $o->setArchiveReason($n->getIntegerValue()),
             'assignedInboxAction' => fn(ParseNode $n) => $o->setAssignedInboxAction($n->getIntegerValue()),
             'assignedToUserId' => fn(ParseNode $n) => $o->setAssignedToUserId($n->getStringValue()),
+            'automationNames' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setAutomationNames($val);
+            },
             'avatarUrl' => fn(ParseNode $n) => $o->setAvatarUrl($n->getStringValue()),
             'callRetryAt' => fn(ParseNode $n) => $o->setCallRetryAt($n->getDateTimeValue()),
             'canCallNow' => fn(ParseNode $n) => $o->setCanCallNow($n->getBooleanValue()),
@@ -714,6 +735,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
         $writer->writeIntegerValue('archiveReason', $this->getArchiveReason());
         $writer->writeIntegerValue('assignedInboxAction', $this->getAssignedInboxAction());
         $writer->writeStringValue('assignedToUserId', $this->getAssignedToUserId());
+        $writer->writeCollectionOfPrimitiveValues('automationNames', $this->getAutomationNames());
         $writer->writeStringValue('avatarUrl', $this->getAvatarUrl());
         $writer->writeDateTimeValue('callRetryAt', $this->getCallRetryAt());
         $writer->writeBooleanValue('canCallNow', $this->getCanCallNow());
@@ -804,6 +826,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     */
     public function setAssignedToUserId(?string $value): void {
         $this->assignedToUserId = $value;
+    }
+
+    /**
+     * Sets the automationNames property value. Names of the distinct automations in which this lead is currently enrolled.
+     * @param array<string>|null $value Value to set for the automationNames property.
+    */
+    public function setAutomationNames(?array $value): void {
+        $this->automationNames = $value;
     }
 
     /**

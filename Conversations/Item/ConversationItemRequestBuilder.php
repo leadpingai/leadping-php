@@ -4,6 +4,7 @@ namespace Leadping\OpenApiClient\Conversations\Item;
 
 use Exception;
 use Http\Promise\Promise;
+use Leadping\OpenApiClient\Conversations\Item\InboxAction\InboxActionRequestBuilder;
 use Leadping\OpenApiClient\Conversations\Item\MarkHandled\MarkHandledRequestBuilder;
 use Leadping\OpenApiClient\Conversations\Item\MarkRead\MarkReadRequestBuilder;
 use Leadping\OpenApiClient\Conversations\Item\MarkReplyNeeded\MarkReplyNeededRequestBuilder;
@@ -21,6 +22,13 @@ use Microsoft\Kiota\Abstractions\RequestInformation;
 */
 class ConversationItemRequestBuilder extends BaseRequestBuilder 
 {
+    /**
+     * The inboxAction property
+    */
+    public function inboxAction(): InboxActionRequestBuilder {
+        return new InboxActionRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
     /**
      * The markHandled property
     */

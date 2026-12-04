@@ -34,6 +34,11 @@ class OrganizationSwitchOption implements AdditionalDataHolder, Parsable
     private ?bool $hasPaymentMethod = null;
     
     /**
+     * @var bool|null $hasPhoneNumbers Whether this organization has an assigned phone number.
+    */
+    private ?bool $hasPhoneNumbers = null;
+    
+    /**
      * @var string|null $id Unique Leadping identifier for this organization switch option.
     */
     private ?string $id = null;
@@ -143,6 +148,7 @@ class OrganizationSwitchOption implements AdditionalDataHolder, Parsable
             'activationStatus' => fn(ParseNode $n) => $o->setActivationStatus($n->getEnumValue(OrganizationSwitchOption_activationStatus::class)),
             'activationSummary' => fn(ParseNode $n) => $o->setActivationSummary($n->getStringValue()),
             'hasPaymentMethod' => fn(ParseNode $n) => $o->setHasPaymentMethod($n->getBooleanValue()),
+            'hasPhoneNumbers' => fn(ParseNode $n) => $o->setHasPhoneNumbers($n->getBooleanValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'isCurrent' => fn(ParseNode $n) => $o->setIsCurrent($n->getBooleanValue()),
             'isDemo' => fn(ParseNode $n) => $o->setIsDemo($n->getBooleanValue()),
@@ -164,6 +170,14 @@ class OrganizationSwitchOption implements AdditionalDataHolder, Parsable
     */
     public function getHasPaymentMethod(): ?bool {
         return $this->hasPaymentMethod;
+    }
+
+    /**
+     * Gets the hasPhoneNumbers property value. Whether this organization has an assigned phone number.
+     * @return bool|null
+    */
+    public function getHasPhoneNumbers(): ?bool {
+        return $this->hasPhoneNumbers;
     }
 
     /**
@@ -270,6 +284,7 @@ class OrganizationSwitchOption implements AdditionalDataHolder, Parsable
         $writer->writeEnumValue('activationStatus', $this->getActivationStatus());
         $writer->writeStringValue('activationSummary', $this->getActivationSummary());
         $writer->writeBooleanValue('hasPaymentMethod', $this->getHasPaymentMethod());
+        $writer->writeBooleanValue('hasPhoneNumbers', $this->getHasPhoneNumbers());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeBooleanValue('isCurrent', $this->getIsCurrent());
         $writer->writeBooleanValue('isDemo', $this->getIsDemo());
@@ -315,6 +330,14 @@ class OrganizationSwitchOption implements AdditionalDataHolder, Parsable
     */
     public function setHasPaymentMethod(?bool $value): void {
         $this->hasPaymentMethod = $value;
+    }
+
+    /**
+     * Sets the hasPhoneNumbers property value. Whether this organization has an assigned phone number.
+     * @param bool|null $value Value to set for the hasPhoneNumbers property.
+    */
+    public function setHasPhoneNumbers(?bool $value): void {
+        $this->hasPhoneNumbers = $value;
     }
 
     /**
