@@ -84,6 +84,11 @@ class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
     private ?AutomationActionRunRecord_smsDelivery $smsDelivery = null;
     
     /**
+     * @var DateTime|null $smsReplyDeadline Last instant at which an SMS reply can resume this action.
+    */
+    private ?DateTime $smsReplyDeadline = null;
+    
+    /**
      * @var DateTime|null $startedAt UTC timestamp when processing started for this automation action run record.
     */
     private ?DateTime $startedAt = null;
@@ -185,6 +190,7 @@ class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
             'scheduledAt' => fn(ParseNode $n) => $o->setScheduledAt($n->getDateTimeValue()),
             'selectedConnectionId' => fn(ParseNode $n) => $o->setSelectedConnectionId($n->getStringValue()),
             'smsDelivery' => fn(ParseNode $n) => $o->setSmsDelivery($n->getObjectValue([AutomationActionRunRecord_smsDelivery::class, 'createFromDiscriminatorValue'])),
+            'smsReplyDeadline' => fn(ParseNode $n) => $o->setSmsReplyDeadline($n->getDateTimeValue()),
             'startedAt' => fn(ParseNode $n) => $o->setStartedAt($n->getDateTimeValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getStringValue()),
         ];
@@ -247,6 +253,14 @@ class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the smsReplyDeadline property value. Last instant at which an SMS reply can resume this action.
+     * @return DateTime|null
+    */
+    public function getSmsReplyDeadline(): ?DateTime {
+        return $this->smsReplyDeadline;
+    }
+
+    /**
      * Gets the startedAt property value. UTC timestamp when processing started for this automation action run record.
      * @return DateTime|null
     */
@@ -280,6 +294,7 @@ class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
         $writer->writeDateTimeValue('scheduledAt', $this->getScheduledAt());
         $writer->writeStringValue('selectedConnectionId', $this->getSelectedConnectionId());
         $writer->writeObjectValue('smsDelivery', $this->getSmsDelivery());
+        $writer->writeDateTimeValue('smsReplyDeadline', $this->getSmsReplyDeadline());
         $writer->writeDateTimeValue('startedAt', $this->getStartedAt());
         $writer->writeStringValue('status', $this->getStatus());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -395,6 +410,14 @@ class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
     */
     public function setSmsDelivery(?AutomationActionRunRecord_smsDelivery $value): void {
         $this->smsDelivery = $value;
+    }
+
+    /**
+     * Sets the smsReplyDeadline property value. Last instant at which an SMS reply can resume this action.
+     * @param DateTime|null $value Value to set for the smsReplyDeadline property.
+    */
+    public function setSmsReplyDeadline(?DateTime $value): void {
+        $this->smsReplyDeadline = $value;
     }
 
     /**

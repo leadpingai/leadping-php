@@ -24,6 +24,11 @@ class AppointmentRequest implements AdditionalDataHolder, Parsable
     private ?string $assignedToUserId = null;
     
     /**
+     * @var string|null $creationId Reuse this identifier when retrying the same booking. It applies only to creation.
+    */
+    private ?string $creationId = null;
+    
+    /**
      * @var DateTime|null $endAt The endAt property
     */
     private ?DateTime $endAt = null;
@@ -91,6 +96,14 @@ class AppointmentRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the creationId property value. Reuse this identifier when retrying the same booking. It applies only to creation.
+     * @return string|null
+    */
+    public function getCreationId(): ?string {
+        return $this->creationId;
+    }
+
+    /**
      * Gets the endAt property value. The endAt property
      * @return DateTime|null
     */
@@ -114,6 +127,7 @@ class AppointmentRequest implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'assignedToUserId' => fn(ParseNode $n) => $o->setAssignedToUserId($n->getStringValue()),
+            'creationId' => fn(ParseNode $n) => $o->setCreationId($n->getStringValue()),
             'endAt' => fn(ParseNode $n) => $o->setEndAt($n->getDateTimeValue()),
             'expectedRevision' => fn(ParseNode $n) => $o->setExpectedRevision($n->getIntegerValue()),
             'leadId' => fn(ParseNode $n) => $o->setLeadId($n->getStringValue()),
@@ -170,6 +184,7 @@ class AppointmentRequest implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('assignedToUserId', $this->getAssignedToUserId());
+        $writer->writeStringValue('creationId', $this->getCreationId());
         $writer->writeDateTimeValue('endAt', $this->getEndAt());
         $writer->writeIntegerValue('expectedRevision', $this->getExpectedRevision());
         $writer->writeStringValue('leadId', $this->getLeadId());
@@ -194,6 +209,14 @@ class AppointmentRequest implements AdditionalDataHolder, Parsable
     */
     public function setAssignedToUserId(?string $value): void {
         $this->assignedToUserId = $value;
+    }
+
+    /**
+     * Sets the creationId property value. Reuse this identifier when retrying the same booking. It applies only to creation.
+     * @param string|null $value Value to set for the creationId property.
+    */
+    public function setCreationId(?string $value): void {
+        $this->creationId = $value;
     }
 
     /**
