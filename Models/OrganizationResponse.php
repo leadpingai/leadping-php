@@ -145,6 +145,11 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
     private ?bool $enabled = null;
     
     /**
+     * @var array<string>|null $excludedStates Contact-address states excluded from new lead intake across this organization.
+    */
+    private ?array $excludedStates = null;
+    
+    /**
      * @var string|null $id Stable unique identifier of the resource.
     */
     private ?string $id = null;
@@ -474,6 +479,14 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the excludedStates property value. Contact-address states excluded from new lead intake across this organization.
+     * @return array<string>|null
+    */
+    public function getExcludedStates(): ?array {
+        return $this->excludedStates;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -505,6 +518,14 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
             'ein' => fn(ParseNode $n) => $o->setEin($n->getStringValue()),
             'einDocument' => fn(ParseNode $n) => $o->setEinDocument($n->getObjectValue([OrganizationResponse_einDocument::class, 'createFromDiscriminatorValue'])),
             'enabled' => fn(ParseNode $n) => $o->setEnabled($n->getBooleanValue()),
+            'excludedStates' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setExcludedStates($val);
+            },
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'isDemo' => fn(ParseNode $n) => $o->setIsDemo($n->getBooleanValue()),
             'lowBalanceWarningThreshold' => fn(ParseNode $n) => $o->setLowBalanceWarningThreshold($n->getFloatValue()),
@@ -748,6 +769,7 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('ein', $this->getEin());
         $writer->writeObjectValue('einDocument', $this->getEinDocument());
         $writer->writeBooleanValue('enabled', $this->getEnabled());
+        $writer->writeCollectionOfPrimitiveValues('excludedStates', $this->getExcludedStates());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeBooleanValue('isDemo', $this->getIsDemo());
         $writer->writeFloatValue('lowBalanceWarningThreshold', $this->getLowBalanceWarningThreshold());
@@ -978,6 +1000,14 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
     */
     public function setEnabled(?bool $value): void {
         $this->enabled = $value;
+    }
+
+    /**
+     * Sets the excludedStates property value. Contact-address states excluded from new lead intake across this organization.
+     * @param array<string>|null $value Value to set for the excludedStates property.
+    */
+    public function setExcludedStates(?array $value): void {
+        $this->excludedStates = $value;
     }
 
     /**

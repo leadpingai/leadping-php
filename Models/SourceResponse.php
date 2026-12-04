@@ -90,6 +90,11 @@ class SourceResponse implements AdditionalDataHolder, Parsable
     private ?bool $enabled = null;
     
     /**
+     * @var array<string>|null $excludedStates US contact-address states rejected during source intake.
+    */
+    private ?array $excludedStates = null;
+    
+    /**
      * @var DateTime|null $firstLeadReceivedAt UTC timestamp when this source first delivered a lead to Leadping.
     */
     private ?DateTime $firstLeadReceivedAt = null;
@@ -133,6 +138,11 @@ class SourceResponse implements AdditionalDataHolder, Parsable
      * @var SourceResponse_organization|null $organization Provides a compact API reference to another resource using its stable identifier and human-readable display name.
     */
     private ?SourceResponse_organization $organization = null;
+    
+    /**
+     * @var array<string>|null $organizationExcludedStates Read-only intake exclusions inherited from the organization that owns this source.
+    */
+    private ?array $organizationExcludedStates = null;
     
     /**
      * @var bool|null $requiresTrustedForm Indicates whether leads from this source must include a TrustedForm or Leadping Consent certificate for consent proof.
@@ -281,6 +291,14 @@ class SourceResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the excludedStates property value. US contact-address states rejected during source intake.
+     * @return array<string>|null
+    */
+    public function getExcludedStates(): ?array {
+        return $this->excludedStates;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -308,6 +326,14 @@ class SourceResponse implements AdditionalDataHolder, Parsable
             'defaultTags' => fn(ParseNode $n) => $o->setDefaultTags($n->getCollectionOfObjectValues([TagSummary::class, 'createFromDiscriminatorValue'])),
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'enabled' => fn(ParseNode $n) => $o->setEnabled($n->getBooleanValue()),
+            'excludedStates' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setExcludedStates($val);
+            },
             'firstLeadReceivedAt' => fn(ParseNode $n) => $o->setFirstLeadReceivedAt($n->getDateTimeValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'isDemo' => fn(ParseNode $n) => $o->setIsDemo($n->getBooleanValue()),
@@ -317,6 +343,14 @@ class SourceResponse implements AdditionalDataHolder, Parsable
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'normalizeIncomingData' => fn(ParseNode $n) => $o->setNormalizeIncomingData($n->getBooleanValue()),
             'organization' => fn(ParseNode $n) => $o->setOrganization($n->getObjectValue([SourceResponse_organization::class, 'createFromDiscriminatorValue'])),
+            'organizationExcludedStates' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setOrganizationExcludedStates($val);
+            },
             'requiresTrustedForm' => fn(ParseNode $n) => $o->setRequiresTrustedForm($n->getBooleanValue()),
             'user' => fn(ParseNode $n) => $o->setUser($n->getObjectValue([SourceResponse_user::class, 'createFromDiscriminatorValue'])),
         ];
@@ -395,6 +429,14 @@ class SourceResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the organizationExcludedStates property value. Read-only intake exclusions inherited from the organization that owns this source.
+     * @return array<string>|null
+    */
+    public function getOrganizationExcludedStates(): ?array {
+        return $this->organizationExcludedStates;
+    }
+
+    /**
      * Gets the requiresTrustedForm property value. Indicates whether leads from this source must include a TrustedForm or Leadping Consent certificate for consent proof.
      * @return bool|null
     */
@@ -429,6 +471,7 @@ class SourceResponse implements AdditionalDataHolder, Parsable
         $writer->writeCollectionOfObjectValues('defaultTags', $this->getDefaultTags());
         $writer->writeStringValue('description', $this->getDescription());
         $writer->writeBooleanValue('enabled', $this->getEnabled());
+        $writer->writeCollectionOfPrimitiveValues('excludedStates', $this->getExcludedStates());
         $writer->writeDateTimeValue('firstLeadReceivedAt', $this->getFirstLeadReceivedAt());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeBooleanValue('isDemo', $this->getIsDemo());
@@ -438,6 +481,7 @@ class SourceResponse implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('name', $this->getName());
         $writer->writeBooleanValue('normalizeIncomingData', $this->getNormalizeIncomingData());
         $writer->writeObjectValue('organization', $this->getOrganization());
+        $writer->writeCollectionOfPrimitiveValues('organizationExcludedStates', $this->getOrganizationExcludedStates());
         $writer->writeBooleanValue('requiresTrustedForm', $this->getRequiresTrustedForm());
         $writer->writeObjectValue('user', $this->getUser());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -564,6 +608,14 @@ class SourceResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the excludedStates property value. US contact-address states rejected during source intake.
+     * @param array<string>|null $value Value to set for the excludedStates property.
+    */
+    public function setExcludedStates(?array $value): void {
+        $this->excludedStates = $value;
+    }
+
+    /**
      * Sets the firstLeadReceivedAt property value. UTC timestamp when this source first delivered a lead to Leadping.
      * @param DateTime|null $value Value to set for the firstLeadReceivedAt property.
     */
@@ -633,6 +685,14 @@ class SourceResponse implements AdditionalDataHolder, Parsable
     */
     public function setOrganization(?SourceResponse_organization $value): void {
         $this->organization = $value;
+    }
+
+    /**
+     * Sets the organizationExcludedStates property value. Read-only intake exclusions inherited from the organization that owns this source.
+     * @param array<string>|null $value Value to set for the organizationExcludedStates property.
+    */
+    public function setOrganizationExcludedStates(?array $value): void {
+        $this->organizationExcludedStates = $value;
     }
 
     /**

@@ -49,6 +49,11 @@ class SourceRequest implements AdditionalDataHolder, Parsable
     private ?string $description = null;
     
     /**
+     * @var array<string>|null $excludedStates US contact-address states rejected during source intake.
+    */
+    private ?array $excludedStates = null;
+    
+    /**
      * @var string|null $name Human-readable source name.
     */
     private ?string $name = null;
@@ -136,6 +141,14 @@ class SourceRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the excludedStates property value. US contact-address states rejected during source intake.
+     * @return array<string>|null
+    */
+    public function getExcludedStates(): ?array {
+        return $this->excludedStates;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -162,6 +175,14 @@ class SourceRequest implements AdditionalDataHolder, Parsable
                 $this->setDefaultTagNames($val);
             },
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
+            'excludedStates' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setExcludedStates($val);
+            },
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'normalizeIncomingData' => fn(ParseNode $n) => $o->setNormalizeIncomingData($n->getBooleanValue()),
             'requiresTrustedForm' => fn(ParseNode $n) => $o->setRequiresTrustedForm($n->getBooleanValue()),
@@ -203,6 +224,7 @@ class SourceRequest implements AdditionalDataHolder, Parsable
         $writer->writeCollectionOfPrimitiveValues('defaultTagIds', $this->getDefaultTagIds());
         $writer->writeCollectionOfPrimitiveValues('defaultTagNames', $this->getDefaultTagNames());
         $writer->writeStringValue('description', $this->getDescription());
+        $writer->writeCollectionOfPrimitiveValues('excludedStates', $this->getExcludedStates());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeBooleanValue('normalizeIncomingData', $this->getNormalizeIncomingData());
         $writer->writeBooleanValue('requiresTrustedForm', $this->getRequiresTrustedForm());
@@ -263,6 +285,14 @@ class SourceRequest implements AdditionalDataHolder, Parsable
     */
     public function setDescription(?string $value): void {
         $this->description = $value;
+    }
+
+    /**
+     * Sets the excludedStates property value. US contact-address states rejected during source intake.
+     * @param array<string>|null $value Value to set for the excludedStates property.
+    */
+    public function setExcludedStates(?array $value): void {
+        $this->excludedStates = $value;
     }
 
     /**

@@ -64,6 +64,11 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
     private ?string $ein = null;
     
     /**
+     * @var array<string>|null $excludedStates Contact-address states excluded from new lead intake across this organization.
+    */
+    private ?array $excludedStates = null;
+    
+    /**
      * @var bool|null $isYoungerThan90 Whether the organization was formed less than 90 days ago.
     */
     private ?bool $isYoungerThan90 = null;
@@ -230,6 +235,14 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the excludedStates property value. Contact-address states excluded from new lead intake across this organization.
+     * @return array<string>|null
+    */
+    public function getExcludedStates(): ?array {
+        return $this->excludedStates;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -245,6 +258,14 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'duplicateLeadLookbackDays' => fn(ParseNode $n) => $o->setDuplicateLeadLookbackDays($n->getIntegerValue()),
             'ein' => fn(ParseNode $n) => $o->setEin($n->getStringValue()),
+            'excludedStates' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setExcludedStates($val);
+            },
             'isYoungerThan90' => fn(ParseNode $n) => $o->setIsYoungerThan90($n->getBooleanValue()),
             'lowBalanceWarningThreshold' => fn(ParseNode $n) => $o->setLowBalanceWarningThreshold($n->getFloatValue()),
             'messagedLeadStatusId' => fn(ParseNode $n) => $o->setMessagedLeadStatusId($n->getStringValue()),
@@ -409,6 +430,7 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('description', $this->getDescription());
         $writer->writeIntegerValue('duplicateLeadLookbackDays', $this->getDuplicateLeadLookbackDays());
         $writer->writeStringValue('ein', $this->getEin());
+        $writer->writeCollectionOfPrimitiveValues('excludedStates', $this->getExcludedStates());
         $writer->writeBooleanValue('isYoungerThan90', $this->getIsYoungerThan90());
         $writer->writeFloatValue('lowBalanceWarningThreshold', $this->getLowBalanceWarningThreshold());
         $writer->writeStringValue('messagedLeadStatusId', $this->getMessagedLeadStatusId());
@@ -504,6 +526,14 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
     */
     public function setEin(?string $value): void {
         $this->ein = $value;
+    }
+
+    /**
+     * Sets the excludedStates property value. Contact-address states excluded from new lead intake across this organization.
+     * @param array<string>|null $value Value to set for the excludedStates property.
+    */
+    public function setExcludedStates(?array $value): void {
+        $this->excludedStates = $value;
     }
 
     /**

@@ -29,6 +29,11 @@ class OrganizationMemberStateEligibility implements AdditionalDataHolder, Parsab
     private ?bool $allStates = null;
     
     /**
+     * @var array<string>|null $excludedStates Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+    */
+    private ?array $excludedStates = null;
+    
+    /**
      * Instantiates a new OrganizationMemberStateEligibility and sets the default values.
     */
     public function __construct() {
@@ -69,6 +74,14 @@ class OrganizationMemberStateEligibility implements AdditionalDataHolder, Parsab
     }
 
     /**
+     * Gets the excludedStates property value. Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+     * @return array<string>|null
+    */
+    public function getExcludedStates(): ?array {
+        return $this->excludedStates;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -84,6 +97,14 @@ class OrganizationMemberStateEligibility implements AdditionalDataHolder, Parsab
                 $this->setAllowedStates($val);
             },
             'allStates' => fn(ParseNode $n) => $o->setAllStates($n->getBooleanValue()),
+            'excludedStates' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setExcludedStates($val);
+            },
         ];
     }
 
@@ -94,6 +115,7 @@ class OrganizationMemberStateEligibility implements AdditionalDataHolder, Parsab
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfPrimitiveValues('allowedStates', $this->getAllowedStates());
         $writer->writeBooleanValue('allStates', $this->getAllStates());
+        $writer->writeCollectionOfPrimitiveValues('excludedStates', $this->getExcludedStates());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -119,6 +141,14 @@ class OrganizationMemberStateEligibility implements AdditionalDataHolder, Parsab
     */
     public function setAllStates(?bool $value): void {
         $this->allStates = $value;
+    }
+
+    /**
+     * Sets the excludedStates property value. Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+     * @param array<string>|null $value Value to set for the excludedStates property.
+    */
+    public function setExcludedStates(?array $value): void {
+        $this->excludedStates = $value;
     }
 
 }
