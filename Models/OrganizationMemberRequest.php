@@ -28,7 +28,7 @@ class OrganizationMemberRequest implements AdditionalDataHolder, Parsable
     private ?OrganizationMemberRole $role = null;
     
     /**
-     * @var OrganizationMemberRequest_stateEligibility|null $stateEligibility Defines the states an organization member can work; this is not verification of professional licensing.
+     * @var OrganizationMemberRequest_stateEligibility|null $stateEligibility Defines the contact-address states excluded for an organization member.
     */
     private ?OrganizationMemberRequest_stateEligibility $stateEligibility = null;
     
@@ -92,7 +92,7 @@ class OrganizationMemberRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the stateEligibility property value. Defines the states an organization member can work; this is not verification of professional licensing.
+     * Gets the stateEligibility property value. Defines the contact-address states excluded for an organization member.
      * @return OrganizationMemberRequest_stateEligibility|null
     */
     public function getStateEligibility(): ?OrganizationMemberRequest_stateEligibility {
@@ -144,7 +144,7 @@ class OrganizationMemberRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the stateEligibility property value. Defines the states an organization member can work; this is not verification of professional licensing.
+     * Sets the stateEligibility property value. Defines the contact-address states excluded for an organization member.
      * @param OrganizationMemberRequest_stateEligibility|null $value Value to set for the stateEligibility property.
     */
     public function setStateEligibility(?OrganizationMemberRequest_stateEligibility $value): void {

@@ -7,7 +7,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Defines the states an organization member can work; this is not verification of professional licensing.
+ * Defines the contact-address states excluded for an organization member.
 */
 class OrganizationMemberRequest_stateEligibility extends OrganizationMemberStateEligibility implements Parsable 
 {
