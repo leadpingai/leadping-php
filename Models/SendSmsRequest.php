@@ -35,7 +35,7 @@ class SendSmsRequest implements AdditionalDataHolder, Parsable
     private ?string $fromPhoneNumberId = null;
     
     /**
-     * @var array<string>|null $mediaUrls Public HTTPS media URLs to attach. Supplying at least one URL sends the message as MMS.
+     * @var array<string>|null $mediaUrls HTTPS media URLs to send. Single-page PDFs are delivered as JPEG attachments and multi-page PDFs as expiring links in the message body.
     */
     private ?array $mediaUrls = null;
     
@@ -151,7 +151,7 @@ class SendSmsRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the mediaUrls property value. Public HTTPS media URLs to attach. Supplying at least one URL sends the message as MMS.
+     * Gets the mediaUrls property value. HTTPS media URLs to send. Single-page PDFs are delivered as JPEG attachments and multi-page PDFs as expiring links in the message body.
      * @return array<string>|null
     */
     public function getMediaUrls(): ?array {
@@ -266,7 +266,7 @@ class SendSmsRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the mediaUrls property value. Public HTTPS media URLs to attach. Supplying at least one URL sends the message as MMS.
+     * Sets the mediaUrls property value. HTTPS media URLs to send. Single-page PDFs are delivered as JPEG attachments and multi-page PDFs as expiring links in the message body.
      * @param array<string>|null $value Value to set for the mediaUrls property.
     */
     public function setMediaUrls(?array $value): void {
