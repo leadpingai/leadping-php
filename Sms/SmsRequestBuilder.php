@@ -4,6 +4,7 @@ namespace Leadping\OpenApiClient\Sms;
 
 use Leadping\OpenApiClient\Sms\Files\FilesRequestBuilder;
 use Leadping\OpenApiClient\Sms\Item\WithSmsEventItemRequestBuilder;
+use Leadping\OpenApiClient\Sms\Organizations\OrganizationsRequestBuilder;
 use Leadping\OpenApiClient\Sms\Send\SendRequestBuilder;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
@@ -18,6 +19,13 @@ class SmsRequestBuilder extends BaseRequestBuilder
     */
     public function files(): FilesRequestBuilder {
         return new FilesRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The organizations property
+    */
+    public function organizations(): OrganizationsRequestBuilder {
+        return new OrganizationsRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**
