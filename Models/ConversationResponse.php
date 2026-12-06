@@ -160,6 +160,11 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     private ?DateTime $lastInboundAt = null;
     
     /**
+     * @var string|null $lastInboundEventId Identifier of the latest inbound activity when the source supplies one.
+    */
+    private ?string $lastInboundEventId = null;
+    
+    /**
      * @var string|null $lastInboundSnippet Preview of the latest inbound customer activity, preserved across outbound updates.
     */
     private ?string $lastInboundSnippet = null;
@@ -455,6 +460,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
             'lastEventAt' => fn(ParseNode $n) => $o->setLastEventAt($n->getDateTimeValue()),
             'lastEventIsInternalNote' => fn(ParseNode $n) => $o->setLastEventIsInternalNote($n->getBooleanValue()),
             'lastInboundAt' => fn(ParseNode $n) => $o->setLastInboundAt($n->getDateTimeValue()),
+            'lastInboundEventId' => fn(ParseNode $n) => $o->setLastInboundEventId($n->getStringValue()),
             'lastInboundSnippet' => fn(ParseNode $n) => $o->setLastInboundSnippet($n->getStringValue()),
             'lastName' => fn(ParseNode $n) => $o->setLastName($n->getStringValue()),
             'lastSnippet' => fn(ParseNode $n) => $o->setLastSnippet($n->getStringValue()),
@@ -571,6 +577,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     */
     public function getLastInboundAt(): ?DateTime {
         return $this->lastInboundAt;
+    }
+
+    /**
+     * Gets the lastInboundEventId property value. Identifier of the latest inbound activity when the source supplies one.
+     * @return string|null
+    */
+    public function getLastInboundEventId(): ?string {
+        return $this->lastInboundEventId;
     }
 
     /**
@@ -758,6 +772,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
         $writer->writeDateTimeValue('lastEventAt', $this->getLastEventAt());
         $writer->writeBooleanValue('lastEventIsInternalNote', $this->getLastEventIsInternalNote());
         $writer->writeDateTimeValue('lastInboundAt', $this->getLastInboundAt());
+        $writer->writeStringValue('lastInboundEventId', $this->getLastInboundEventId());
         $writer->writeStringValue('lastInboundSnippet', $this->getLastInboundSnippet());
         $writer->writeStringValue('lastName', $this->getLastName());
         $writer->writeStringValue('lastSnippet', $this->getLastSnippet());
@@ -1010,6 +1025,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     */
     public function setLastInboundAt(?DateTime $value): void {
         $this->lastInboundAt = $value;
+    }
+
+    /**
+     * Sets the lastInboundEventId property value. Identifier of the latest inbound activity when the source supplies one.
+     * @param string|null $value Value to set for the lastInboundEventId property.
+    */
+    public function setLastInboundEventId(?string $value): void {
+        $this->lastInboundEventId = $value;
     }
 
     /**

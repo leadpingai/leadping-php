@@ -154,6 +154,11 @@ class SmsEventTableRow implements AdditionalDataHolder, Parsable
     private ?array $media = null;
     
     /**
+     * @var DateTime|null $modifiedAt Last persisted revision of this message.
+    */
+    private ?DateTime $modifiedAt = null;
+    
+    /**
      * @var string|null $organization Organization summary connected to this SMS event table row.
     */
     private ?string $organization = null;
@@ -450,6 +455,7 @@ class SmsEventTableRow implements AdditionalDataHolder, Parsable
             'lead' => fn(ParseNode $n) => $o->setLead($n->getObjectValue([IdNamePair::class, 'createFromDiscriminatorValue'])),
             'leadAvatarUrl' => fn(ParseNode $n) => $o->setLeadAvatarUrl($n->getStringValue()),
             'media' => fn(ParseNode $n) => $o->setMedia($n->getCollectionOfObjectValues([MessageMediaAttachment::class, 'createFromDiscriminatorValue'])),
+            'modifiedAt' => fn(ParseNode $n) => $o->setModifiedAt($n->getDateTimeValue()),
             'organization' => fn(ParseNode $n) => $o->setOrganization($n->getStringValue()),
             'organizationName' => fn(ParseNode $n) => $o->setOrganizationName($n->getStringValue()),
             'outboundPhoneNumberId' => fn(ParseNode $n) => $o->setOutboundPhoneNumberId($n->getStringValue()),
@@ -542,6 +548,14 @@ class SmsEventTableRow implements AdditionalDataHolder, Parsable
     */
     public function getMedia(): ?array {
         return $this->media;
+    }
+
+    /**
+     * Gets the modifiedAt property value. Last persisted revision of this message.
+     * @return DateTime|null
+    */
+    public function getModifiedAt(): ?DateTime {
+        return $this->modifiedAt;
     }
 
     /**
@@ -728,6 +742,7 @@ class SmsEventTableRow implements AdditionalDataHolder, Parsable
         $writer->writeObjectValue('lead', $this->getLead());
         $writer->writeStringValue('leadAvatarUrl', $this->getLeadAvatarUrl());
         $writer->writeCollectionOfObjectValues('media', $this->getMedia());
+        $writer->writeDateTimeValue('modifiedAt', $this->getModifiedAt());
         $writer->writeStringValue('organization', $this->getOrganization());
         $writer->writeStringValue('organizationName', $this->getOrganizationName());
         $writer->writeStringValue('outboundPhoneNumberId', $this->getOutboundPhoneNumberId());
@@ -972,6 +987,14 @@ class SmsEventTableRow implements AdditionalDataHolder, Parsable
     */
     public function setMedia(?array $value): void {
         $this->media = $value;
+    }
+
+    /**
+     * Sets the modifiedAt property value. Last persisted revision of this message.
+     * @param DateTime|null $value Value to set for the modifiedAt property.
+    */
+    public function setModifiedAt(?DateTime $value): void {
+        $this->modifiedAt = $value;
     }
 
     /**
