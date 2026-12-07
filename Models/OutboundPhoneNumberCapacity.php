@@ -19,6 +19,11 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
+     * @var DateTime|null $calculatedAt Time at which the sender's usage and next slots were evaluated.
+    */
+    private ?DateTime $calculatedAt = null;
+    
+    /**
      * @var bool|null $capacityAvailable Indicates whether Leadping successfully calculated capacity for this phone number.
     */
     private ?bool $capacityAvailable = null;
@@ -228,6 +233,14 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the calculatedAt property value. Time at which the sender's usage and next slots were evaluated.
+     * @return DateTime|null
+    */
+    public function getCalculatedAt(): ?DateTime {
+        return $this->calculatedAt;
+    }
+
+    /**
      * Gets the capacityAvailable property value. Indicates whether Leadping successfully calculated capacity for this phone number.
      * @return bool|null
     */
@@ -242,6 +255,7 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'calculatedAt' => fn(ParseNode $n) => $o->setCalculatedAt($n->getDateTimeValue()),
             'capacityAvailable' => fn(ParseNode $n) => $o->setCapacityAvailable($n->getBooleanValue()),
             'healthReason' => fn(ParseNode $n) => $o->setHealthReason($n->getStringValue()),
             'healthStatus' => fn(ParseNode $n) => $o->setHealthStatus($n->getEnumValue(PhoneNumberOutboundHealthStatus::class)),
@@ -575,6 +589,7 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeDateTimeValue('calculatedAt', $this->getCalculatedAt());
         $writer->writeBooleanValue('capacityAvailable', $this->getCapacityAvailable());
         $writer->writeStringValue('healthReason', $this->getHealthReason());
         $writer->writeEnumValue('healthStatus', $this->getHealthStatus());
@@ -621,6 +636,14 @@ class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsable
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the calculatedAt property value. Time at which the sender's usage and next slots were evaluated.
+     * @param DateTime|null $value Value to set for the calculatedAt property.
+    */
+    public function setCalculatedAt(?DateTime $value): void {
+        $this->calculatedAt = $value;
     }
 
     /**
