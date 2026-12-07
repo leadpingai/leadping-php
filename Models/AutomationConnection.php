@@ -23,6 +23,11 @@ class AutomationConnection implements AdditionalDataHolder, Parsable
     private ?string $id = null;
     
     /**
+     * @var bool|null $onTimeout Follow this connection only when the source step's reply window expires.
+    */
+    private ?bool $onTimeout = null;
+    
+    /**
      * @var string|null $sourceNodeId Graph node identifier where the connection begins.
     */
     private ?string $sourceNodeId = null;
@@ -69,6 +74,7 @@ class AutomationConnection implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+            'onTimeout' => fn(ParseNode $n) => $o->setOnTimeout($n->getBooleanValue()),
             'sourceNodeId' => fn(ParseNode $n) => $o->setSourceNodeId($n->getStringValue()),
             'targetNodeId' => fn(ParseNode $n) => $o->setTargetNodeId($n->getStringValue()),
             'weight' => fn(ParseNode $n) => $o->setWeight($n->getIntegerValue()),
@@ -81,6 +87,14 @@ class AutomationConnection implements AdditionalDataHolder, Parsable
     */
     public function getId(): ?string {
         return $this->id;
+    }
+
+    /**
+     * Gets the onTimeout property value. Follow this connection only when the source step's reply window expires.
+     * @return bool|null
+    */
+    public function getOnTimeout(): ?bool {
+        return $this->onTimeout;
     }
 
     /**
@@ -113,6 +127,7 @@ class AutomationConnection implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('id', $this->getId());
+        $writer->writeBooleanValue('onTimeout', $this->getOnTimeout());
         $writer->writeStringValue('sourceNodeId', $this->getSourceNodeId());
         $writer->writeStringValue('targetNodeId', $this->getTargetNodeId());
         $writer->writeIntegerValue('weight', $this->getWeight());
@@ -133,6 +148,14 @@ class AutomationConnection implements AdditionalDataHolder, Parsable
     */
     public function setId(?string $value): void {
         $this->id = $value;
+    }
+
+    /**
+     * Sets the onTimeout property value. Follow this connection only when the source step's reply window expires.
+     * @param bool|null $value Value to set for the onTimeout property.
+    */
+    public function setOnTimeout(?bool $value): void {
+        $this->onTimeout = $value;
     }
 
     /**

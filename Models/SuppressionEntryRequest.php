@@ -43,6 +43,11 @@ class SuppressionEntryRequest implements AdditionalDataHolder, Parsable
     private ?string $recipientIdentifier = null;
     
     /**
+     * @var string|null $suppressionEntryId The specific suppression entry selected for administrative release.
+    */
+    private ?string $suppressionEntryId = null;
+    
+    /**
      * Instantiates a new SuppressionEntryRequest and sets the default values.
     */
     public function __construct() {
@@ -94,6 +99,7 @@ class SuppressionEntryRequest implements AdditionalDataHolder, Parsable
             'phoneNumber' => fn(ParseNode $n) => $o->setPhoneNumber($n->getStringValue()),
             'reason' => fn(ParseNode $n) => $o->setReason($n->getStringValue()),
             'recipientIdentifier' => fn(ParseNode $n) => $o->setRecipientIdentifier($n->getStringValue()),
+            'suppressionEntryId' => fn(ParseNode $n) => $o->setSuppressionEntryId($n->getStringValue()),
         ];
     }
 
@@ -122,6 +128,14 @@ class SuppressionEntryRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the suppressionEntryId property value. The specific suppression entry selected for administrative release.
+     * @return string|null
+    */
+    public function getSuppressionEntryId(): ?string {
+        return $this->suppressionEntryId;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -131,6 +145,7 @@ class SuppressionEntryRequest implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('phoneNumber', $this->getPhoneNumber());
         $writer->writeStringValue('reason', $this->getReason());
         $writer->writeStringValue('recipientIdentifier', $this->getRecipientIdentifier());
+        $writer->writeStringValue('suppressionEntryId', $this->getSuppressionEntryId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -180,6 +195,14 @@ class SuppressionEntryRequest implements AdditionalDataHolder, Parsable
     */
     public function setRecipientIdentifier(?string $value): void {
         $this->recipientIdentifier = $value;
+    }
+
+    /**
+     * Sets the suppressionEntryId property value. The specific suppression entry selected for administrative release.
+     * @param string|null $value Value to set for the suppressionEntryId property.
+    */
+    public function setSuppressionEntryId(?string $value): void {
+        $this->suppressionEntryId = $value;
     }
 
 }

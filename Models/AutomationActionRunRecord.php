@@ -69,6 +69,11 @@ class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
     private ?int $processingAttempts = null;
     
     /**
+     * @var bool|null $replyTimedOut The replyTimedOut property
+    */
+    private ?bool $replyTimedOut = null;
+    
+    /**
      * @var DateTime|null $scheduledAt UTC timestamp when this automation action run record was scheduled.
     */
     private ?DateTime $scheduledAt = null;
@@ -187,6 +192,7 @@ class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
             'nextRetryAt' => fn(ParseNode $n) => $o->setNextRetryAt($n->getDateTimeValue()),
             'order' => fn(ParseNode $n) => $o->setOrder($n->getIntegerValue()),
             'processingAttempts' => fn(ParseNode $n) => $o->setProcessingAttempts($n->getIntegerValue()),
+            'replyTimedOut' => fn(ParseNode $n) => $o->setReplyTimedOut($n->getBooleanValue()),
             'scheduledAt' => fn(ParseNode $n) => $o->setScheduledAt($n->getDateTimeValue()),
             'selectedConnectionId' => fn(ParseNode $n) => $o->setSelectedConnectionId($n->getStringValue()),
             'smsDelivery' => fn(ParseNode $n) => $o->setSmsDelivery($n->getObjectValue([AutomationActionRunRecord_smsDelivery::class, 'createFromDiscriminatorValue'])),
@@ -226,6 +232,14 @@ class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
     */
     public function getProcessingAttempts(): ?int {
         return $this->processingAttempts;
+    }
+
+    /**
+     * Gets the replyTimedOut property value. The replyTimedOut property
+     * @return bool|null
+    */
+    public function getReplyTimedOut(): ?bool {
+        return $this->replyTimedOut;
     }
 
     /**
@@ -291,6 +305,7 @@ class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
         $writer->writeDateTimeValue('nextRetryAt', $this->getNextRetryAt());
         $writer->writeIntegerValue('order', $this->getOrder());
         $writer->writeIntegerValue('processingAttempts', $this->getProcessingAttempts());
+        $writer->writeBooleanValue('replyTimedOut', $this->getReplyTimedOut());
         $writer->writeDateTimeValue('scheduledAt', $this->getScheduledAt());
         $writer->writeStringValue('selectedConnectionId', $this->getSelectedConnectionId());
         $writer->writeObjectValue('smsDelivery', $this->getSmsDelivery());
@@ -386,6 +401,14 @@ class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
     */
     public function setProcessingAttempts(?int $value): void {
         $this->processingAttempts = $value;
+    }
+
+    /**
+     * Sets the replyTimedOut property value. The replyTimedOut property
+     * @param bool|null $value Value to set for the replyTimedOut property.
+    */
+    public function setReplyTimedOut(?bool $value): void {
+        $this->replyTimedOut = $value;
     }
 
     /**

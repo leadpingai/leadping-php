@@ -74,6 +74,16 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
     private ?CustomerResponseMetrics $responseMetrics = null;
     
     /**
+     * @var array<SourceMetricsRow>|null $sourceMetrics Lead intake and conversions for each configured source.
+    */
+    private ?array $sourceMetrics = null;
+    
+    /**
+     * @var string|null $sourceName Name of the source when the report covers a single source.
+    */
+    private ?string $sourceName = null;
+    
+    /**
      * @var CustomerAnalyticsSummary|null $summary Summarizes an organization's primary lead, response, communication, and conversion KPIs for the selected period.
     */
     private ?CustomerAnalyticsSummary $summary = null;
@@ -144,6 +154,8 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
             'needsAttention' => fn(ParseNode $n) => $o->setNeedsAttention($n->getCollectionOfObjectValues([CustomerNeedsAttentionItem::class, 'createFromDiscriminatorValue'])),
             'range' => fn(ParseNode $n) => $o->setRange($n->getObjectValue([AnalyticsDateRange::class, 'createFromDiscriminatorValue'])),
             'responseMetrics' => fn(ParseNode $n) => $o->setResponseMetrics($n->getObjectValue([CustomerResponseMetrics::class, 'createFromDiscriminatorValue'])),
+            'sourceMetrics' => fn(ParseNode $n) => $o->setSourceMetrics($n->getCollectionOfObjectValues([SourceMetricsRow::class, 'createFromDiscriminatorValue'])),
+            'sourceName' => fn(ParseNode $n) => $o->setSourceName($n->getStringValue()),
             'summary' => fn(ParseNode $n) => $o->setSummary($n->getObjectValue([CustomerAnalyticsSummary::class, 'createFromDiscriminatorValue'])),
         ];
     }
@@ -213,6 +225,22 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the sourceMetrics property value. Lead intake and conversions for each configured source.
+     * @return array<SourceMetricsRow>|null
+    */
+    public function getSourceMetrics(): ?array {
+        return $this->sourceMetrics;
+    }
+
+    /**
+     * Gets the sourceName property value. Name of the source when the report covers a single source.
+     * @return string|null
+    */
+    public function getSourceName(): ?string {
+        return $this->sourceName;
+    }
+
+    /**
      * Gets the summary property value. Summarizes an organization's primary lead, response, communication, and conversion KPIs for the selected period.
      * @return CustomerAnalyticsSummary|null
     */
@@ -236,6 +264,8 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
         $writer->writeCollectionOfObjectValues('needsAttention', $this->getNeedsAttention());
         $writer->writeObjectValue('range', $this->getRange());
         $writer->writeObjectValue('responseMetrics', $this->getResponseMetrics());
+        $writer->writeCollectionOfObjectValues('sourceMetrics', $this->getSourceMetrics());
+        $writer->writeStringValue('sourceName', $this->getSourceName());
         $writer->writeObjectValue('summary', $this->getSummary());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -334,6 +364,22 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
     */
     public function setResponseMetrics(?CustomerResponseMetrics $value): void {
         $this->responseMetrics = $value;
+    }
+
+    /**
+     * Sets the sourceMetrics property value. Lead intake and conversions for each configured source.
+     * @param array<SourceMetricsRow>|null $value Value to set for the sourceMetrics property.
+    */
+    public function setSourceMetrics(?array $value): void {
+        $this->sourceMetrics = $value;
+    }
+
+    /**
+     * Sets the sourceName property value. Name of the source when the report covers a single source.
+     * @param string|null $value Value to set for the sourceName property.
+    */
+    public function setSourceName(?string $value): void {
+        $this->sourceName = $value;
     }
 
     /**
