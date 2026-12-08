@@ -18,22 +18,22 @@ class MessageTemplate implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $body The body property
+     * @var string|null $body Body for the message template.
     */
     private ?string $body = null;
     
     /**
-     * @var bool|null $enabled The enabled property
+     * @var bool|null $enabled Whether the message template is enabled.
     */
     private ?bool $enabled = null;
     
     /**
-     * @var string|null $id The id property
+     * @var string|null $id Identifier for the message template.
     */
     private ?string $id = null;
     
     /**
-     * @var string|null $name The name property
+     * @var string|null $name Name for the message template.
     */
     private ?string $name = null;
     
@@ -62,7 +62,7 @@ class MessageTemplate implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the body property value. The body property
+     * Gets the body property value. Body for the message template.
      * @return string|null
     */
     public function getBody(): ?string {
@@ -70,7 +70,7 @@ class MessageTemplate implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the enabled property value. The enabled property
+     * Gets the enabled property value. Whether the message template is enabled.
      * @return bool|null
     */
     public function getEnabled(): ?bool {
@@ -92,7 +92,7 @@ class MessageTemplate implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the id property value. The id property
+     * Gets the id property value. Identifier for the message template.
      * @return string|null
     */
     public function getId(): ?string {
@@ -100,7 +100,7 @@ class MessageTemplate implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the name property value. The name property
+     * Gets the name property value. Name for the message template.
      * @return string|null
     */
     public function getName(): ?string {
@@ -128,7 +128,7 @@ class MessageTemplate implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the body property value. The body property
+     * Sets the body property value. Body for the message template.
      * @param string|null $value Value to set for the body property.
     */
     public function setBody(?string $value): void {
@@ -136,7 +136,7 @@ class MessageTemplate implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the enabled property value. The enabled property
+     * Sets the enabled property value. Whether the message template is enabled.
      * @param bool|null $value Value to set for the enabled property.
     */
     public function setEnabled(?bool $value): void {
@@ -144,7 +144,7 @@ class MessageTemplate implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the id property value. The id property
+     * Sets the id property value. Identifier for the message template.
      * @param string|null $value Value to set for the id property.
     */
     public function setId(?string $value): void {
@@ -152,7 +152,7 @@ class MessageTemplate implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the name property value. The name property
+     * Sets the name property value. Name for the message template.
      * @param string|null $value Value to set for the name property.
     */
     public function setName(?string $value): void {

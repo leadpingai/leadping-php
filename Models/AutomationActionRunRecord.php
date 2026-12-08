@@ -69,7 +69,7 @@ class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
     private ?int $processingAttempts = null;
     
     /**
-     * @var bool|null $replyTimedOut The replyTimedOut property
+     * @var bool|null $replyTimedOut Indicates reply timed out for the automation action run record.
     */
     private ?bool $replyTimedOut = null;
     
@@ -235,7 +235,7 @@ class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the replyTimedOut property value. The replyTimedOut property
+     * Gets the replyTimedOut property value. Indicates reply timed out for the automation action run record.
      * @return bool|null
     */
     public function getReplyTimedOut(): ?bool {
@@ -404,7 +404,7 @@ class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the replyTimedOut property value. The replyTimedOut property
+     * Sets the replyTimedOut property value. Indicates reply timed out for the automation action run record.
      * @param bool|null $value Value to set for the replyTimedOut property.
     */
     public function setReplyTimedOut(?bool $value): void {

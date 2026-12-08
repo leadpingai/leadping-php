@@ -19,7 +19,7 @@ class AutomationSmsDeliveryRecord implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $conversationId The conversationId property
+     * @var string|null $conversationId Identifier of the conversation.
     */
     private ?string $conversationId = null;
     
@@ -83,7 +83,7 @@ class AutomationSmsDeliveryRecord implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the conversationId property value. The conversationId property
+     * Gets the conversationId property value. Identifier of the conversation.
      * @return string|null
     */
     public function getConversationId(): ?string {
@@ -189,7 +189,7 @@ class AutomationSmsDeliveryRecord implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the conversationId property value. The conversationId property
+     * Sets the conversationId property value. Identifier of the conversation.
      * @param string|null $value Value to set for the conversationId property.
     */
     public function setConversationId(?string $value): void {

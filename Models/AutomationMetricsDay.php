@@ -19,22 +19,22 @@ class AutomationMetricsDay implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var Date|null $date The date property
+     * @var Date|null $date Date.
     */
     private ?Date $date = null;
     
     /**
-     * @var int|null $measuredRuns The measuredRuns property
+     * @var int|null $measuredRuns Measured runs.
     */
     private ?int $measuredRuns = null;
     
     /**
-     * @var int|null $runs The runs property
+     * @var int|null $runs Runs.
     */
     private ?int $runs = null;
     
     /**
-     * @var float|null $totalSeconds The totalSeconds property
+     * @var float|null $totalSeconds Total seconds.
     */
     private ?float $totalSeconds = null;
     
@@ -63,7 +63,7 @@ class AutomationMetricsDay implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the date property value. The date property
+     * Gets the date property value. Date.
      * @return Date|null
     */
     public function getDate(): ?Date {
@@ -85,7 +85,7 @@ class AutomationMetricsDay implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the measuredRuns property value. The measuredRuns property
+     * Gets the measuredRuns property value. Measured runs.
      * @return int|null
     */
     public function getMeasuredRuns(): ?int {
@@ -93,7 +93,7 @@ class AutomationMetricsDay implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the runs property value. The runs property
+     * Gets the runs property value. Runs.
      * @return int|null
     */
     public function getRuns(): ?int {
@@ -101,7 +101,7 @@ class AutomationMetricsDay implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the totalSeconds property value. The totalSeconds property
+     * Gets the totalSeconds property value. Total seconds.
      * @return float|null
     */
     public function getTotalSeconds(): ?float {
@@ -129,7 +129,7 @@ class AutomationMetricsDay implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the date property value. The date property
+     * Sets the date property value. Date.
      * @param Date|null $value Value to set for the date property.
     */
     public function setDate(?Date $value): void {
@@ -137,7 +137,7 @@ class AutomationMetricsDay implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the measuredRuns property value. The measuredRuns property
+     * Sets the measuredRuns property value. Measured runs.
      * @param int|null $value Value to set for the measuredRuns property.
     */
     public function setMeasuredRuns(?int $value): void {
@@ -145,7 +145,7 @@ class AutomationMetricsDay implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the runs property value. The runs property
+     * Sets the runs property value. Runs.
      * @param int|null $value Value to set for the runs property.
     */
     public function setRuns(?int $value): void {
@@ -153,7 +153,7 @@ class AutomationMetricsDay implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the totalSeconds property value. The totalSeconds property
+     * Sets the totalSeconds property value. Total seconds.
      * @param float|null $value Value to set for the totalSeconds property.
     */
     public function setTotalSeconds(?float $value): void {

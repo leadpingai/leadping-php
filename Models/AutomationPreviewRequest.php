@@ -23,17 +23,17 @@ class AutomationPreviewRequest implements AdditionalDataHolder, Parsable
     private ?AutomationRequestSnapshot $automation = null;
     
     /**
-     * @var string|null $decisionActionId The decisionActionId property
+     * @var string|null $decisionActionId Identifier of the decision action.
     */
     private ?string $decisionActionId = null;
     
     /**
-     * @var string|null $exampleReply The exampleReply property
+     * @var string|null $exampleReply Example reply.
     */
     private ?string $exampleReply = null;
     
     /**
-     * @var string|null $previousMessage The previousMessage property
+     * @var string|null $previousMessage Previous message.
     */
     private ?string $previousMessage = null;
     
@@ -75,7 +75,7 @@ class AutomationPreviewRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the decisionActionId property value. The decisionActionId property
+     * Gets the decisionActionId property value. Identifier of the decision action.
      * @return string|null
     */
     public function getDecisionActionId(): ?string {
@@ -83,7 +83,7 @@ class AutomationPreviewRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the exampleReply property value. The exampleReply property
+     * Gets the exampleReply property value. Example reply.
      * @return string|null
     */
     public function getExampleReply(): ?string {
@@ -106,7 +106,7 @@ class AutomationPreviewRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the previousMessage property value. The previousMessage property
+     * Gets the previousMessage property value. Previous message.
      * @return string|null
     */
     public function getPreviousMessage(): ?string {
@@ -151,7 +151,7 @@ class AutomationPreviewRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the decisionActionId property value. The decisionActionId property
+     * Sets the decisionActionId property value. Identifier of the decision action.
      * @param string|null $value Value to set for the decisionActionId property.
     */
     public function setDecisionActionId(?string $value): void {
@@ -159,7 +159,7 @@ class AutomationPreviewRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the exampleReply property value. The exampleReply property
+     * Sets the exampleReply property value. Example reply.
      * @param string|null $value Value to set for the exampleReply property.
     */
     public function setExampleReply(?string $value): void {
@@ -167,7 +167,7 @@ class AutomationPreviewRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the previousMessage property value. The previousMessage property
+     * Sets the previousMessage property value. Previous message.
      * @param string|null $value Value to set for the previousMessage property.
     */
     public function setPreviousMessage(?string $value): void {

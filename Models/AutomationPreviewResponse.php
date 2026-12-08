@@ -34,7 +34,7 @@ class AutomationPreviewResponse implements AdditionalDataHolder, Parsable
     private ?AutomationPreviewResponse_samplePayload $samplePayload = null;
     
     /**
-     * @var string|null $selectedConnectionId The selectedConnectionId property
+     * @var string|null $selectedConnectionId Identifier of the selected connection.
     */
     private ?string $selectedConnectionId = null;
     
@@ -126,7 +126,7 @@ class AutomationPreviewResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the selectedConnectionId property value. The selectedConnectionId property
+     * Gets the selectedConnectionId property value. Identifier of the selected connection.
      * @return string|null
     */
     public function getSelectedConnectionId(): ?string {
@@ -205,7 +205,7 @@ class AutomationPreviewResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the selectedConnectionId property value. The selectedConnectionId property
+     * Sets the selectedConnectionId property value. Identifier of the selected connection.
      * @param string|null $value Value to set for the selectedConnectionId property.
     */
     public function setSelectedConnectionId(?string $value): void {

@@ -144,7 +144,7 @@ class SmsEventTableRow implements AdditionalDataHolder, Parsable
     private ?IdNamePair $lead = null;
     
     /**
-     * @var string|null $leadAvatarUrl The leadAvatarUrl property
+     * @var string|null $leadAvatarUrl Lead avatar URL.
     */
     private ?string $leadAvatarUrl = null;
     
@@ -535,7 +535,7 @@ class SmsEventTableRow implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the leadAvatarUrl property value. The leadAvatarUrl property
+     * Gets the leadAvatarUrl property value. Lead avatar URL.
      * @return string|null
     */
     public function getLeadAvatarUrl(): ?string {
@@ -974,7 +974,7 @@ class SmsEventTableRow implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the leadAvatarUrl property value. The leadAvatarUrl property
+     * Sets the leadAvatarUrl property value. Lead avatar URL.
      * @param string|null $value Value to set for the leadAvatarUrl property.
     */
     public function setLeadAvatarUrl(?string $value): void {

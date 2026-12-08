@@ -115,7 +115,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     private ?int $inboxAction = null;
     
     /**
-     * @var DateTime|null $inboxActionAssignedAt The inboxActionAssignedAt property
+     * @var DateTime|null $inboxActionAssignedAt Timestamp for inbox action assigned on the conversation.
     */
     private ?DateTime $inboxActionAssignedAt = null;
     
@@ -140,7 +140,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     private ?bool $isUnread = null;
     
     /**
-     * @var DateTime|null $lastAgentReplyAt The lastAgentReplyAt property
+     * @var DateTime|null $lastAgentReplyAt Timestamp for last agent reply on the conversation.
     */
     private ?DateTime $lastAgentReplyAt = null;
     
@@ -230,17 +230,17 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     private ?int $priorityCallAction = null;
     
     /**
-     * @var DateTime|null $priorityCallAt The priorityCallAt property
+     * @var DateTime|null $priorityCallAt Timestamp for priority call on the conversation.
     */
     private ?DateTime $priorityCallAt = null;
     
     /**
-     * @var string|null $priorityLabel The priorityLabel property
+     * @var string|null $priorityLabel Priority label.
     */
     private ?string $priorityLabel = null;
     
     /**
-     * @var string|null $priorityPreview The priorityPreview property
+     * @var string|null $priorityPreview Priority preview.
     */
     private ?string $priorityPreview = null;
     
@@ -508,7 +508,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the inboxActionAssignedAt property value. The inboxActionAssignedAt property
+     * Gets the inboxActionAssignedAt property value. Timestamp for inbox action assigned on the conversation.
      * @return DateTime|null
     */
     public function getInboxActionAssignedAt(): ?DateTime {
@@ -548,7 +548,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the lastAgentReplyAt property value. The lastAgentReplyAt property
+     * Gets the lastAgentReplyAt property value. Timestamp for last agent reply on the conversation.
      * @return DateTime|null
     */
     public function getLastAgentReplyAt(): ?DateTime {
@@ -692,7 +692,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the priorityCallAt property value. The priorityCallAt property
+     * Gets the priorityCallAt property value. Timestamp for priority call on the conversation.
      * @return DateTime|null
     */
     public function getPriorityCallAt(): ?DateTime {
@@ -700,7 +700,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the priorityLabel property value. The priorityLabel property
+     * Gets the priorityLabel property value. Priority label.
      * @return string|null
     */
     public function getPriorityLabel(): ?string {
@@ -708,7 +708,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the priorityPreview property value. The priorityPreview property
+     * Gets the priorityPreview property value. Priority preview.
      * @return string|null
     */
     public function getPriorityPreview(): ?string {
@@ -956,7 +956,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the inboxActionAssignedAt property value. The inboxActionAssignedAt property
+     * Sets the inboxActionAssignedAt property value. Timestamp for inbox action assigned on the conversation.
      * @param DateTime|null $value Value to set for the inboxActionAssignedAt property.
     */
     public function setInboxActionAssignedAt(?DateTime $value): void {
@@ -996,7 +996,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the lastAgentReplyAt property value. The lastAgentReplyAt property
+     * Sets the lastAgentReplyAt property value. Timestamp for last agent reply on the conversation.
      * @param DateTime|null $value Value to set for the lastAgentReplyAt property.
     */
     public function setLastAgentReplyAt(?DateTime $value): void {
@@ -1140,7 +1140,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the priorityCallAt property value. The priorityCallAt property
+     * Sets the priorityCallAt property value. Timestamp for priority call on the conversation.
      * @param DateTime|null $value Value to set for the priorityCallAt property.
     */
     public function setPriorityCallAt(?DateTime $value): void {
@@ -1148,7 +1148,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the priorityLabel property value. The priorityLabel property
+     * Sets the priorityLabel property value. Priority label.
      * @param string|null $value Value to set for the priorityLabel property.
     */
     public function setPriorityLabel(?string $value): void {
@@ -1156,7 +1156,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the priorityPreview property value. The priorityPreview property
+     * Sets the priorityPreview property value. Priority preview.
      * @param string|null $value Value to set for the priorityPreview property.
     */
     public function setPriorityPreview(?string $value): void {

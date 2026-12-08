@@ -124,27 +124,27 @@ class LeadMetadata implements AdditionalDataHolder, Parsable
     private ?DateTime $leadpingConsentCheckedAt = null;
     
     /**
-     * @var string|null $marketId The marketId property
+     * @var string|null $marketId Identifier of the market.
     */
     private ?string $marketId = null;
     
     /**
-     * @var string|null $marketIntakeId The marketIntakeId property
+     * @var string|null $marketIntakeId Identifier of the market intake.
     */
     private ?string $marketIntakeId = null;
     
     /**
-     * @var string|null $marketName The marketName property
+     * @var string|null $marketName Market name.
     */
     private ?string $marketName = null;
     
     /**
-     * @var string|null $marketPoolId The marketPoolId property
+     * @var string|null $marketPoolId Identifier of the market pool.
     */
     private ?string $marketPoolId = null;
     
     /**
-     * @var string|null $marketPoolName The marketPoolName property
+     * @var string|null $marketPoolName Market pool name.
     */
     private ?string $marketPoolName = null;
     
@@ -551,7 +551,7 @@ class LeadMetadata implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the marketId property value. The marketId property
+     * Gets the marketId property value. Identifier of the market.
      * @return string|null
     */
     public function getMarketId(): ?string {
@@ -559,7 +559,7 @@ class LeadMetadata implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the marketIntakeId property value. The marketIntakeId property
+     * Gets the marketIntakeId property value. Identifier of the market intake.
      * @return string|null
     */
     public function getMarketIntakeId(): ?string {
@@ -567,7 +567,7 @@ class LeadMetadata implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the marketName property value. The marketName property
+     * Gets the marketName property value. Market name.
      * @return string|null
     */
     public function getMarketName(): ?string {
@@ -575,7 +575,7 @@ class LeadMetadata implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the marketPoolId property value. The marketPoolId property
+     * Gets the marketPoolId property value. Identifier of the market pool.
      * @return string|null
     */
     public function getMarketPoolId(): ?string {
@@ -583,7 +583,7 @@ class LeadMetadata implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the marketPoolName property value. The marketPoolName property
+     * Gets the marketPoolName property value. Market pool name.
      * @return string|null
     */
     public function getMarketPoolName(): ?string {
@@ -1062,7 +1062,7 @@ class LeadMetadata implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the marketId property value. The marketId property
+     * Sets the marketId property value. Identifier of the market.
      * @param string|null $value Value to set for the marketId property.
     */
     public function setMarketId(?string $value): void {
@@ -1070,7 +1070,7 @@ class LeadMetadata implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the marketIntakeId property value. The marketIntakeId property
+     * Sets the marketIntakeId property value. Identifier of the market intake.
      * @param string|null $value Value to set for the marketIntakeId property.
     */
     public function setMarketIntakeId(?string $value): void {
@@ -1078,7 +1078,7 @@ class LeadMetadata implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the marketName property value. The marketName property
+     * Sets the marketName property value. Market name.
      * @param string|null $value Value to set for the marketName property.
     */
     public function setMarketName(?string $value): void {
@@ -1086,7 +1086,7 @@ class LeadMetadata implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the marketPoolId property value. The marketPoolId property
+     * Sets the marketPoolId property value. Identifier of the market pool.
      * @param string|null $value Value to set for the marketPoolId property.
     */
     public function setMarketPoolId(?string $value): void {
@@ -1094,7 +1094,7 @@ class LeadMetadata implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the marketPoolName property value. The marketPoolName property
+     * Sets the marketPoolName property value. Market pool name.
      * @param string|null $value Value to set for the marketPoolName property.
     */
     public function setMarketPoolName(?string $value): void {

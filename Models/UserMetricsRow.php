@@ -18,7 +18,7 @@ class UserMetricsRow implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $name The name property
+     * @var string|null $name Name for the lead metrics row.
     */
     private ?string $name = null;
     
@@ -33,7 +33,7 @@ class UserMetricsRow implements AdditionalDataHolder, Parsable
     private ?CommunicationPerformance $performance = null;
     
     /**
-     * @var string|null $userId The userId property
+     * @var string|null $userId Identifier of the user.
     */
     private ?string $userId = null;
     
@@ -76,7 +76,7 @@ class UserMetricsRow implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the name property value. The name property
+     * Gets the name property value. Name for the lead metrics row.
      * @return string|null
     */
     public function getName(): ?string {
@@ -100,7 +100,7 @@ class UserMetricsRow implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the userId property value. The userId property
+     * Gets the userId property value. Identifier of the user.
      * @return string|null
     */
     public function getUserId(): ?string {
@@ -128,7 +128,7 @@ class UserMetricsRow implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the name property value. The name property
+     * Sets the name property value. Name for the lead metrics row.
      * @param string|null $value Value to set for the name property.
     */
     public function setName(?string $value): void {
@@ -152,7 +152,7 @@ class UserMetricsRow implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the userId property value. The userId property
+     * Sets the userId property value. Identifier of the user.
      * @param string|null $value Value to set for the userId property.
     */
     public function setUserId(?string $value): void {

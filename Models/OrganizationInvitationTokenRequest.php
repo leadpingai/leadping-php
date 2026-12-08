@@ -18,7 +18,7 @@ class OrganizationInvitationTokenRequest implements AdditionalDataHolder, Parsab
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $token The token property
+     * @var string|null $token Token.
     */
     private ?string $token = null;
     
@@ -58,7 +58,7 @@ class OrganizationInvitationTokenRequest implements AdditionalDataHolder, Parsab
     }
 
     /**
-     * Gets the token property value. The token property
+     * Gets the token property value. Token.
      * @return string|null
     */
     public function getToken(): ?string {
@@ -83,7 +83,7 @@ class OrganizationInvitationTokenRequest implements AdditionalDataHolder, Parsab
     }
 
     /**
-     * Sets the token property value. The token property
+     * Sets the token property value. Token.
      * @param string|null $value Value to set for the token property.
     */
     public function setToken(?string $value): void {

@@ -19,12 +19,12 @@ class AppointmentInterval implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var DateTime|null $endAt The endAt property
+     * @var DateTime|null $endAt Timestamp for end on the appointment interval.
     */
     private ?DateTime $endAt = null;
     
     /**
-     * @var DateTime|null $startAt The startAt property
+     * @var DateTime|null $startAt Timestamp for start on the appointment interval.
     */
     private ?DateTime $startAt = null;
     
@@ -53,7 +53,7 @@ class AppointmentInterval implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the endAt property value. The endAt property
+     * Gets the endAt property value. Timestamp for end on the appointment interval.
      * @return DateTime|null
     */
     public function getEndAt(): ?DateTime {
@@ -73,7 +73,7 @@ class AppointmentInterval implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the startAt property value. The startAt property
+     * Gets the startAt property value. Timestamp for start on the appointment interval.
      * @return DateTime|null
     */
     public function getStartAt(): ?DateTime {
@@ -99,7 +99,7 @@ class AppointmentInterval implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the endAt property value. The endAt property
+     * Sets the endAt property value. Timestamp for end on the appointment interval.
      * @param DateTime|null $value Value to set for the endAt property.
     */
     public function setEndAt(?DateTime $value): void {
@@ -107,7 +107,7 @@ class AppointmentInterval implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the startAt property value. The startAt property
+     * Sets the startAt property value. Timestamp for start on the appointment interval.
      * @param DateTime|null $value Value to set for the startAt property.
     */
     public function setStartAt(?DateTime $value): void {

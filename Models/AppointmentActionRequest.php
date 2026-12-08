@@ -18,7 +18,7 @@ class AppointmentActionRequest implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var int|null $expectedRevision The expectedRevision property
+     * @var int|null $expectedRevision Revision the caller expects when applying this change.
     */
     private ?int $expectedRevision = null;
     
@@ -47,7 +47,7 @@ class AppointmentActionRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the expectedRevision property value. The expectedRevision property
+     * Gets the expectedRevision property value. Revision the caller expects when applying this change.
      * @return int|null
     */
     public function getExpectedRevision(): ?int {
@@ -83,7 +83,7 @@ class AppointmentActionRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the expectedRevision property value. The expectedRevision property
+     * Sets the expectedRevision property value. Revision the caller expects when applying this change.
      * @param int|null $value Value to set for the expectedRevision property.
     */
     public function setExpectedRevision(?int $value): void {

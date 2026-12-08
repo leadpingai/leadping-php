@@ -34,7 +34,7 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     private ?AutomationRunRecord_automationLineage $automationLineage = null;
     
     /**
-     * @var bool|null $awaitingSmsReply The awaitingSmsReply property
+     * @var bool|null $awaitingSmsReply Indicates awaiting SMS reply for the automation run record.
     */
     private ?bool $awaitingSmsReply = null;
     
@@ -84,12 +84,12 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     private ?int $processingAttempts = null;
     
     /**
-     * @var string|null $replyConversationId The replyConversationId property
+     * @var string|null $replyConversationId Identifier of the reply conversation.
     */
     private ?string $replyConversationId = null;
     
     /**
-     * @var string|null $replyEventId The replyEventId property
+     * @var string|null $replyEventId Identifier of the reply event.
     */
     private ?string $replyEventId = null;
     
@@ -109,7 +109,7 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     private ?string $status = null;
     
     /**
-     * @var bool|null $stopOnReply The stopOnReply property
+     * @var bool|null $stopOnReply Indicates stop on reply for the automation run record.
     */
     private ?bool $stopOnReply = null;
     
@@ -172,7 +172,7 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the awaitingSmsReply property value. The awaitingSmsReply property
+     * Gets the awaitingSmsReply property value. Indicates awaiting SMS reply for the automation run record.
      * @return bool|null
     */
     public function getAwaitingSmsReply(): ?bool {
@@ -283,7 +283,7 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the replyConversationId property value. The replyConversationId property
+     * Gets the replyConversationId property value. Identifier of the reply conversation.
      * @return string|null
     */
     public function getReplyConversationId(): ?string {
@@ -291,7 +291,7 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the replyEventId property value. The replyEventId property
+     * Gets the replyEventId property value. Identifier of the reply event.
      * @return string|null
     */
     public function getReplyEventId(): ?string {
@@ -323,7 +323,7 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the stopOnReply property value. The stopOnReply property
+     * Gets the stopOnReply property value. Indicates stop on reply for the automation run record.
      * @return bool|null
     */
     public function getStopOnReply(): ?bool {
@@ -408,7 +408,7 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the awaitingSmsReply property value. The awaitingSmsReply property
+     * Sets the awaitingSmsReply property value. Indicates awaiting SMS reply for the automation run record.
      * @param bool|null $value Value to set for the awaitingSmsReply property.
     */
     public function setAwaitingSmsReply(?bool $value): void {
@@ -488,7 +488,7 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the replyConversationId property value. The replyConversationId property
+     * Sets the replyConversationId property value. Identifier of the reply conversation.
      * @param string|null $value Value to set for the replyConversationId property.
     */
     public function setReplyConversationId(?string $value): void {
@@ -496,7 +496,7 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the replyEventId property value. The replyEventId property
+     * Sets the replyEventId property value. Identifier of the reply event.
      * @param string|null $value Value to set for the replyEventId property.
     */
     public function setReplyEventId(?string $value): void {
@@ -528,7 +528,7 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the stopOnReply property value. The stopOnReply property
+     * Sets the stopOnReply property value. Indicates stop on reply for the automation run record.
      * @param bool|null $value Value to set for the stopOnReply property.
     */
     public function setStopOnReply(?bool $value): void {

@@ -99,12 +99,12 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
     private ?float $textingUsed = null;
     
     /**
-     * @var string|null $timeZoneId The timeZoneId property
+     * @var string|null $timeZoneId Time zone identifier used to interpret local times.
     */
     private ?string $timeZoneId = null;
     
     /**
-     * @var DateTime|null $weeklyResetsAt The weeklyResetsAt property
+     * @var DateTime|null $weeklyResetsAt Timestamp for weekly resets on the spend limits.
     */
     private ?DateTime $weeklyResetsAt = null;
     
@@ -289,7 +289,7 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the timeZoneId property value. The timeZoneId property
+     * Gets the timeZoneId property value. Time zone identifier used to interpret local times.
      * @return string|null
     */
     public function getTimeZoneId(): ?string {
@@ -297,7 +297,7 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the weeklyResetsAt property value. The weeklyResetsAt property
+     * Gets the weeklyResetsAt property value. Timestamp for weekly resets on the spend limits.
      * @return DateTime|null
     */
     public function getWeeklyResetsAt(): ?DateTime {
@@ -467,7 +467,7 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the timeZoneId property value. The timeZoneId property
+     * Sets the timeZoneId property value. Time zone identifier used to interpret local times.
      * @param string|null $value Value to set for the timeZoneId property.
     */
     public function setTimeZoneId(?string $value): void {
@@ -475,7 +475,7 @@ class SpendLimitsResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the weeklyResetsAt property value. The weeklyResetsAt property
+     * Sets the weeklyResetsAt property value. Timestamp for weekly resets on the spend limits.
      * @param DateTime|null $value Value to set for the weeklyResetsAt property.
     */
     public function setWeeklyResetsAt(?DateTime $value): void {

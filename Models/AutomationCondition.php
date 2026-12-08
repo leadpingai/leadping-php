@@ -33,7 +33,7 @@ class AutomationCondition implements AdditionalDataHolder, Parsable
     private ?string $operator = null;
     
     /**
-     * @var int|null $priority The priority property
+     * @var int|null $priority Priority.
     */
     private ?int $priority = null;
     
@@ -112,7 +112,7 @@ class AutomationCondition implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the priority property value. The priority property
+     * Gets the priority property value. Priority.
      * @return int|null
     */
     public function getPriority(): ?int {
@@ -182,7 +182,7 @@ class AutomationCondition implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the priority property value. The priority property
+     * Sets the priority property value. Priority.
      * @param int|null $value Value to set for the priority property.
     */
     public function setPriority(?int $value): void {

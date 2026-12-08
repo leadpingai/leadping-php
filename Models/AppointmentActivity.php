@@ -14,12 +14,12 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class AppointmentActivity implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var string|null $actorId The actorId property
+     * @var string|null $actorId Identifier of the actor.
     */
     private ?string $actorId = null;
     
     /**
-     * @var string|null $actorName The actorName property
+     * @var string|null $actorName Actor name.
     */
     private ?string $actorName = null;
     
@@ -29,47 +29,47 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $assignedToName The assignedToName property
+     * @var string|null $assignedToName Assigned to name.
     */
     private ?string $assignedToName = null;
     
     /**
-     * @var DateTime|null $at The at property
+     * @var DateTime|null $at Timestamp for on the appointment activity.
     */
     private ?DateTime $at = null;
     
     /**
-     * @var DateTime|null $endAt The endAt property
+     * @var DateTime|null $endAt Timestamp for end on the appointment activity.
     */
     private ?DateTime $endAt = null;
     
     /**
-     * @var string|null $notes The notes property
+     * @var string|null $notes Notes.
     */
     private ?string $notes = null;
     
     /**
-     * @var DateTime|null $reminderAt The reminderAt property
+     * @var DateTime|null $reminderAt Timestamp for reminder on the appointment activity.
     */
     private ?DateTime $reminderAt = null;
     
     /**
-     * @var int|null $revision The revision property
+     * @var int|null $revision Revision.
     */
     private ?int $revision = null;
     
     /**
-     * @var DateTime|null $startAt The startAt property
+     * @var DateTime|null $startAt Timestamp for start on the appointment activity.
     */
     private ?DateTime $startAt = null;
     
     /**
-     * @var string|null $title The title property
+     * @var string|null $title Title for the appointment activity.
     */
     private ?string $title = null;
     
     /**
-     * @var string|null $type The type property
+     * @var string|null $type Type for the appointment activity.
     */
     private ?string $type = null;
     
@@ -90,7 +90,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the actorId property value. The actorId property
+     * Gets the actorId property value. Identifier of the actor.
      * @return string|null
     */
     public function getActorId(): ?string {
@@ -98,7 +98,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the actorName property value. The actorName property
+     * Gets the actorName property value. Actor name.
      * @return string|null
     */
     public function getActorName(): ?string {
@@ -114,7 +114,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the assignedToName property value. The assignedToName property
+     * Gets the assignedToName property value. Assigned to name.
      * @return string|null
     */
     public function getAssignedToName(): ?string {
@@ -122,7 +122,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the at property value. The at property
+     * Gets the at property value. Timestamp for on the appointment activity.
      * @return DateTime|null
     */
     public function getAt(): ?DateTime {
@@ -130,7 +130,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the endAt property value. The endAt property
+     * Gets the endAt property value. Timestamp for end on the appointment activity.
      * @return DateTime|null
     */
     public function getEndAt(): ?DateTime {
@@ -159,7 +159,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the notes property value. The notes property
+     * Gets the notes property value. Notes.
      * @return string|null
     */
     public function getNotes(): ?string {
@@ -167,7 +167,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the reminderAt property value. The reminderAt property
+     * Gets the reminderAt property value. Timestamp for reminder on the appointment activity.
      * @return DateTime|null
     */
     public function getReminderAt(): ?DateTime {
@@ -175,7 +175,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the revision property value. The revision property
+     * Gets the revision property value. Revision.
      * @return int|null
     */
     public function getRevision(): ?int {
@@ -183,7 +183,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the startAt property value. The startAt property
+     * Gets the startAt property value. Timestamp for start on the appointment activity.
      * @return DateTime|null
     */
     public function getStartAt(): ?DateTime {
@@ -191,7 +191,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the title property value. The title property
+     * Gets the title property value. Title for the appointment activity.
      * @return string|null
     */
     public function getTitle(): ?string {
@@ -199,7 +199,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the type property value. The type property
+     * Gets the type property value. Type for the appointment activity.
      * @return string|null
     */
     public function getType(): ?string {
@@ -226,7 +226,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the actorId property value. The actorId property
+     * Sets the actorId property value. Identifier of the actor.
      * @param string|null $value Value to set for the actorId property.
     */
     public function setActorId(?string $value): void {
@@ -234,7 +234,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the actorName property value. The actorName property
+     * Sets the actorName property value. Actor name.
      * @param string|null $value Value to set for the actorName property.
     */
     public function setActorName(?string $value): void {
@@ -250,7 +250,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the assignedToName property value. The assignedToName property
+     * Sets the assignedToName property value. Assigned to name.
      * @param string|null $value Value to set for the assignedToName property.
     */
     public function setAssignedToName(?string $value): void {
@@ -258,7 +258,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the at property value. The at property
+     * Sets the at property value. Timestamp for on the appointment activity.
      * @param DateTime|null $value Value to set for the at property.
     */
     public function setAt(?DateTime $value): void {
@@ -266,7 +266,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the endAt property value. The endAt property
+     * Sets the endAt property value. Timestamp for end on the appointment activity.
      * @param DateTime|null $value Value to set for the endAt property.
     */
     public function setEndAt(?DateTime $value): void {
@@ -274,7 +274,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the notes property value. The notes property
+     * Sets the notes property value. Notes.
      * @param string|null $value Value to set for the notes property.
     */
     public function setNotes(?string $value): void {
@@ -282,7 +282,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the reminderAt property value. The reminderAt property
+     * Sets the reminderAt property value. Timestamp for reminder on the appointment activity.
      * @param DateTime|null $value Value to set for the reminderAt property.
     */
     public function setReminderAt(?DateTime $value): void {
@@ -290,7 +290,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the revision property value. The revision property
+     * Sets the revision property value. Revision.
      * @param int|null $value Value to set for the revision property.
     */
     public function setRevision(?int $value): void {
@@ -298,7 +298,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the startAt property value. The startAt property
+     * Sets the startAt property value. Timestamp for start on the appointment activity.
      * @param DateTime|null $value Value to set for the startAt property.
     */
     public function setStartAt(?DateTime $value): void {
@@ -306,7 +306,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the title property value. The title property
+     * Sets the title property value. Title for the appointment activity.
      * @param string|null $value Value to set for the title property.
     */
     public function setTitle(?string $value): void {
@@ -314,7 +314,7 @@ class AppointmentActivity implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the type property value. The type property
+     * Sets the type property value. Type for the appointment activity.
      * @param string|null $value Value to set for the type property.
     */
     public function setType(?string $value): void {

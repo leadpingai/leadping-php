@@ -24,12 +24,12 @@ class AutomationAudienceRequest implements AdditionalDataHolder, Parsable
     private ?AutomationLeadAudience $audience = null;
     
     /**
-     * @var array<string>|null $excludedLeadIds The excludedLeadIds property
+     * @var array<string>|null $excludedLeadIds Identifiers of the associated excluded lead records.
     */
     private ?array $excludedLeadIds = null;
     
     /**
-     * @var string|null $requestId The requestId property
+     * @var string|null $requestId Identifier of the request.
     */
     private ?string $requestId = null;
     
@@ -66,7 +66,7 @@ class AutomationAudienceRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the excludedLeadIds property value. The excludedLeadIds property
+     * Gets the excludedLeadIds property value. Identifiers of the associated excluded lead records.
      * @return array<string>|null
     */
     public function getExcludedLeadIds(): ?array {
@@ -94,7 +94,7 @@ class AutomationAudienceRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the requestId property value. The requestId property
+     * Gets the requestId property value. Identifier of the request.
      * @return string|null
     */
     public function getRequestId(): ?string {
@@ -129,7 +129,7 @@ class AutomationAudienceRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the excludedLeadIds property value. The excludedLeadIds property
+     * Sets the excludedLeadIds property value. Identifiers of the associated excluded lead records.
      * @param array<string>|null $value Value to set for the excludedLeadIds property.
     */
     public function setExcludedLeadIds(?array $value): void {
@@ -137,7 +137,7 @@ class AutomationAudienceRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the requestId property value. The requestId property
+     * Sets the requestId property value. Identifier of the request.
      * @param string|null $value Value to set for the requestId property.
     */
     public function setRequestId(?string $value): void {

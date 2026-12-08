@@ -19,37 +19,37 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $assignedToName The assignedToName property
+     * @var string|null $assignedToName Assigned to name.
     */
     private ?string $assignedToName = null;
     
     /**
-     * @var string|null $assignedToUserId The assignedToUserId property
+     * @var string|null $assignedToUserId Identifier of the assigned to user.
     */
     private ?string $assignedToUserId = null;
     
     /**
-     * @var DateTime|null $createdAt The createdAt property
+     * @var DateTime|null $createdAt When the appointment was created.
     */
     private ?DateTime $createdAt = null;
     
     /**
-     * @var DateTime|null $dismissedAt The dismissedAt property
+     * @var DateTime|null $dismissedAt Timestamp for dismissed on the appointment.
     */
     private ?DateTime $dismissedAt = null;
     
     /**
-     * @var DateTime|null $endAt The endAt property
+     * @var DateTime|null $endAt Timestamp for end on the appointment.
     */
     private ?DateTime $endAt = null;
     
     /**
-     * @var array<AppointmentActivity>|null $history The history property
+     * @var array<AppointmentActivity>|null $history History.
     */
     private ?array $history = null;
     
     /**
-     * @var string|null $id The id property
+     * @var string|null $id Identifier for the appointment.
     */
     private ?string $id = null;
     
@@ -59,82 +59,82 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     private ?bool $isDemo = null;
     
     /**
-     * @var string|null $leadAvatarUrl The leadAvatarUrl property
+     * @var string|null $leadAvatarUrl Lead avatar URL.
     */
     private ?string $leadAvatarUrl = null;
     
     /**
-     * @var string|null $leadEmail The leadEmail property
+     * @var string|null $leadEmail Lead email.
     */
     private ?string $leadEmail = null;
     
     /**
-     * @var string|null $leadFirstName The leadFirstName property
+     * @var string|null $leadFirstName Lead first name.
     */
     private ?string $leadFirstName = null;
     
     /**
-     * @var string|null $leadId The leadId property
+     * @var string|null $leadId Identifier of the lead.
     */
     private ?string $leadId = null;
     
     /**
-     * @var string|null $leadLastName The leadLastName property
+     * @var string|null $leadLastName Lead last name.
     */
     private ?string $leadLastName = null;
     
     /**
-     * @var string|null $leadName The leadName property
+     * @var string|null $leadName Lead name.
     */
     private ?string $leadName = null;
     
     /**
-     * @var DateTime|null $modifiedAt The modifiedAt property
+     * @var DateTime|null $modifiedAt When the appointment was modified.
     */
     private ?DateTime $modifiedAt = null;
     
     /**
-     * @var string|null $notes The notes property
+     * @var string|null $notes Notes.
     */
     private ?string $notes = null;
     
     /**
-     * @var string|null $organizationId The organizationId property
+     * @var string|null $organizationId Identifier of the organization.
     */
     private ?string $organizationId = null;
     
     /**
-     * @var string|null $organizationName The organizationName property
+     * @var string|null $organizationName Organization name.
     */
     private ?string $organizationName = null;
     
     /**
-     * @var DateTime|null $reminderAt The reminderAt property
+     * @var DateTime|null $reminderAt Timestamp for reminder on the appointment.
     */
     private ?DateTime $reminderAt = null;
     
     /**
-     * @var int|null $revision The revision property
+     * @var int|null $revision Revision.
     */
     private ?int $revision = null;
     
     /**
-     * @var DateTime|null $startAt The startAt property
+     * @var DateTime|null $startAt Timestamp for start on the appointment.
     */
     private ?DateTime $startAt = null;
     
     /**
-     * @var string|null $status The status property
+     * @var string|null $status Status for the appointment.
     */
     private ?string $status = null;
     
     /**
-     * @var string|null $timeZoneId The timeZoneId property
+     * @var string|null $timeZoneId Time zone identifier used to interpret local times.
     */
     private ?string $timeZoneId = null;
     
     /**
-     * @var string|null $title The title property
+     * @var string|null $title Title for the appointment.
     */
     private ?string $title = null;
     
@@ -163,7 +163,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the assignedToName property value. The assignedToName property
+     * Gets the assignedToName property value. Assigned to name.
      * @return string|null
     */
     public function getAssignedToName(): ?string {
@@ -171,7 +171,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the assignedToUserId property value. The assignedToUserId property
+     * Gets the assignedToUserId property value. Identifier of the assigned to user.
      * @return string|null
     */
     public function getAssignedToUserId(): ?string {
@@ -179,7 +179,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the createdAt property value. The createdAt property
+     * Gets the createdAt property value. When the appointment was created.
      * @return DateTime|null
     */
     public function getCreatedAt(): ?DateTime {
@@ -187,7 +187,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the dismissedAt property value. The dismissedAt property
+     * Gets the dismissedAt property value. Timestamp for dismissed on the appointment.
      * @return DateTime|null
     */
     public function getDismissedAt(): ?DateTime {
@@ -195,7 +195,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the endAt property value. The endAt property
+     * Gets the endAt property value. Timestamp for end on the appointment.
      * @return DateTime|null
     */
     public function getEndAt(): ?DateTime {
@@ -237,7 +237,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the history property value. The history property
+     * Gets the history property value. History.
      * @return array<AppointmentActivity>|null
     */
     public function getHistory(): ?array {
@@ -245,7 +245,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the id property value. The id property
+     * Gets the id property value. Identifier for the appointment.
      * @return string|null
     */
     public function getId(): ?string {
@@ -261,7 +261,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the leadAvatarUrl property value. The leadAvatarUrl property
+     * Gets the leadAvatarUrl property value. Lead avatar URL.
      * @return string|null
     */
     public function getLeadAvatarUrl(): ?string {
@@ -269,7 +269,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the leadEmail property value. The leadEmail property
+     * Gets the leadEmail property value. Lead email.
      * @return string|null
     */
     public function getLeadEmail(): ?string {
@@ -277,7 +277,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the leadFirstName property value. The leadFirstName property
+     * Gets the leadFirstName property value. Lead first name.
      * @return string|null
     */
     public function getLeadFirstName(): ?string {
@@ -285,7 +285,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the leadId property value. The leadId property
+     * Gets the leadId property value. Identifier of the lead.
      * @return string|null
     */
     public function getLeadId(): ?string {
@@ -293,7 +293,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the leadLastName property value. The leadLastName property
+     * Gets the leadLastName property value. Lead last name.
      * @return string|null
     */
     public function getLeadLastName(): ?string {
@@ -301,7 +301,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the leadName property value. The leadName property
+     * Gets the leadName property value. Lead name.
      * @return string|null
     */
     public function getLeadName(): ?string {
@@ -309,7 +309,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the modifiedAt property value. The modifiedAt property
+     * Gets the modifiedAt property value. When the appointment was modified.
      * @return DateTime|null
     */
     public function getModifiedAt(): ?DateTime {
@@ -317,7 +317,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the notes property value. The notes property
+     * Gets the notes property value. Notes.
      * @return string|null
     */
     public function getNotes(): ?string {
@@ -325,7 +325,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the organizationId property value. The organizationId property
+     * Gets the organizationId property value. Identifier of the organization.
      * @return string|null
     */
     public function getOrganizationId(): ?string {
@@ -333,7 +333,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the organizationName property value. The organizationName property
+     * Gets the organizationName property value. Organization name.
      * @return string|null
     */
     public function getOrganizationName(): ?string {
@@ -341,7 +341,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the reminderAt property value. The reminderAt property
+     * Gets the reminderAt property value. Timestamp for reminder on the appointment.
      * @return DateTime|null
     */
     public function getReminderAt(): ?DateTime {
@@ -349,7 +349,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the revision property value. The revision property
+     * Gets the revision property value. Revision.
      * @return int|null
     */
     public function getRevision(): ?int {
@@ -357,7 +357,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the startAt property value. The startAt property
+     * Gets the startAt property value. Timestamp for start on the appointment.
      * @return DateTime|null
     */
     public function getStartAt(): ?DateTime {
@@ -365,7 +365,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the status property value. The status property
+     * Gets the status property value. Status for the appointment.
      * @return string|null
     */
     public function getStatus(): ?string {
@@ -373,7 +373,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the timeZoneId property value. The timeZoneId property
+     * Gets the timeZoneId property value. Time zone identifier used to interpret local times.
      * @return string|null
     */
     public function getTimeZoneId(): ?string {
@@ -381,7 +381,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the title property value. The title property
+     * Gets the title property value. Title for the appointment.
      * @return string|null
     */
     public function getTitle(): ?string {
@@ -429,7 +429,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the assignedToName property value. The assignedToName property
+     * Sets the assignedToName property value. Assigned to name.
      * @param string|null $value Value to set for the assignedToName property.
     */
     public function setAssignedToName(?string $value): void {
@@ -437,7 +437,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the assignedToUserId property value. The assignedToUserId property
+     * Sets the assignedToUserId property value. Identifier of the assigned to user.
      * @param string|null $value Value to set for the assignedToUserId property.
     */
     public function setAssignedToUserId(?string $value): void {
@@ -445,7 +445,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the createdAt property value. The createdAt property
+     * Sets the createdAt property value. When the appointment was created.
      * @param DateTime|null $value Value to set for the createdAt property.
     */
     public function setCreatedAt(?DateTime $value): void {
@@ -453,7 +453,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the dismissedAt property value. The dismissedAt property
+     * Sets the dismissedAt property value. Timestamp for dismissed on the appointment.
      * @param DateTime|null $value Value to set for the dismissedAt property.
     */
     public function setDismissedAt(?DateTime $value): void {
@@ -461,7 +461,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the endAt property value. The endAt property
+     * Sets the endAt property value. Timestamp for end on the appointment.
      * @param DateTime|null $value Value to set for the endAt property.
     */
     public function setEndAt(?DateTime $value): void {
@@ -469,7 +469,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the history property value. The history property
+     * Sets the history property value. History.
      * @param array<AppointmentActivity>|null $value Value to set for the history property.
     */
     public function setHistory(?array $value): void {
@@ -477,7 +477,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the id property value. The id property
+     * Sets the id property value. Identifier for the appointment.
      * @param string|null $value Value to set for the id property.
     */
     public function setId(?string $value): void {
@@ -493,7 +493,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the leadAvatarUrl property value. The leadAvatarUrl property
+     * Sets the leadAvatarUrl property value. Lead avatar URL.
      * @param string|null $value Value to set for the leadAvatarUrl property.
     */
     public function setLeadAvatarUrl(?string $value): void {
@@ -501,7 +501,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the leadEmail property value. The leadEmail property
+     * Sets the leadEmail property value. Lead email.
      * @param string|null $value Value to set for the leadEmail property.
     */
     public function setLeadEmail(?string $value): void {
@@ -509,7 +509,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the leadFirstName property value. The leadFirstName property
+     * Sets the leadFirstName property value. Lead first name.
      * @param string|null $value Value to set for the leadFirstName property.
     */
     public function setLeadFirstName(?string $value): void {
@@ -517,7 +517,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the leadId property value. The leadId property
+     * Sets the leadId property value. Identifier of the lead.
      * @param string|null $value Value to set for the leadId property.
     */
     public function setLeadId(?string $value): void {
@@ -525,7 +525,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the leadLastName property value. The leadLastName property
+     * Sets the leadLastName property value. Lead last name.
      * @param string|null $value Value to set for the leadLastName property.
     */
     public function setLeadLastName(?string $value): void {
@@ -533,7 +533,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the leadName property value. The leadName property
+     * Sets the leadName property value. Lead name.
      * @param string|null $value Value to set for the leadName property.
     */
     public function setLeadName(?string $value): void {
@@ -541,7 +541,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the modifiedAt property value. The modifiedAt property
+     * Sets the modifiedAt property value. When the appointment was modified.
      * @param DateTime|null $value Value to set for the modifiedAt property.
     */
     public function setModifiedAt(?DateTime $value): void {
@@ -549,7 +549,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the notes property value. The notes property
+     * Sets the notes property value. Notes.
      * @param string|null $value Value to set for the notes property.
     */
     public function setNotes(?string $value): void {
@@ -557,7 +557,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the organizationId property value. The organizationId property
+     * Sets the organizationId property value. Identifier of the organization.
      * @param string|null $value Value to set for the organizationId property.
     */
     public function setOrganizationId(?string $value): void {
@@ -565,7 +565,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the organizationName property value. The organizationName property
+     * Sets the organizationName property value. Organization name.
      * @param string|null $value Value to set for the organizationName property.
     */
     public function setOrganizationName(?string $value): void {
@@ -573,7 +573,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the reminderAt property value. The reminderAt property
+     * Sets the reminderAt property value. Timestamp for reminder on the appointment.
      * @param DateTime|null $value Value to set for the reminderAt property.
     */
     public function setReminderAt(?DateTime $value): void {
@@ -581,7 +581,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the revision property value. The revision property
+     * Sets the revision property value. Revision.
      * @param int|null $value Value to set for the revision property.
     */
     public function setRevision(?int $value): void {
@@ -589,7 +589,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the startAt property value. The startAt property
+     * Sets the startAt property value. Timestamp for start on the appointment.
      * @param DateTime|null $value Value to set for the startAt property.
     */
     public function setStartAt(?DateTime $value): void {
@@ -597,7 +597,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the status property value. The status property
+     * Sets the status property value. Status for the appointment.
      * @param string|null $value Value to set for the status property.
     */
     public function setStatus(?string $value): void {
@@ -605,7 +605,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the timeZoneId property value. The timeZoneId property
+     * Sets the timeZoneId property value. Time zone identifier used to interpret local times.
      * @param string|null $value Value to set for the timeZoneId property.
     */
     public function setTimeZoneId(?string $value): void {
@@ -613,7 +613,7 @@ class AppointmentResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the title property value. The title property
+     * Sets the title property value. Title for the appointment.
      * @param string|null $value Value to set for the title property.
     */
     public function setTitle(?string $value): void {

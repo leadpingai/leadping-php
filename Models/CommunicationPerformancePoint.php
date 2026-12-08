@@ -19,47 +19,47 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var int|null $answeredCalls The answeredCalls property
+     * @var int|null $answeredCalls Answered calls.
     */
     private ?int $answeredCalls = null;
     
     /**
-     * @var int|null $automatedOptOuts The automatedOptOuts property
+     * @var int|null $automatedOptOuts Automated opt outs.
     */
     private ?int $automatedOptOuts = null;
     
     /**
-     * @var float|null $averageCallSeconds The averageCallSeconds property
+     * @var float|null $averageCallSeconds Average call seconds.
     */
     private ?float $averageCallSeconds = null;
     
     /**
-     * @var float|null $averageResponseSeconds The averageResponseSeconds property
+     * @var float|null $averageResponseSeconds Average response seconds.
     */
     private ?float $averageResponseSeconds = null;
     
     /**
-     * @var int|null $optedOutLeads The optedOutLeads property
+     * @var int|null $optedOutLeads Opted out leads.
     */
     private ?int $optedOutLeads = null;
     
     /**
-     * @var float|null $optOutPercent The optOutPercent property
+     * @var float|null $optOutPercent Opt out percent.
     */
     private ?float $optOutPercent = null;
     
     /**
-     * @var int|null $replies The replies property
+     * @var int|null $replies Replies.
     */
     private ?int $replies = null;
     
     /**
-     * @var DateTime|null $startAt The startAt property
+     * @var DateTime|null $startAt Timestamp for start on the communication performance point.
     */
     private ?DateTime $startAt = null;
     
     /**
-     * @var int|null $textedLeads The textedLeads property
+     * @var int|null $textedLeads Texted leads.
     */
     private ?int $textedLeads = null;
     
@@ -88,7 +88,7 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the answeredCalls property value. The answeredCalls property
+     * Gets the answeredCalls property value. Answered calls.
      * @return int|null
     */
     public function getAnsweredCalls(): ?int {
@@ -96,7 +96,7 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the automatedOptOuts property value. The automatedOptOuts property
+     * Gets the automatedOptOuts property value. Automated opt outs.
      * @return int|null
     */
     public function getAutomatedOptOuts(): ?int {
@@ -104,7 +104,7 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the averageCallSeconds property value. The averageCallSeconds property
+     * Gets the averageCallSeconds property value. Average call seconds.
      * @return float|null
     */
     public function getAverageCallSeconds(): ?float {
@@ -112,7 +112,7 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the averageResponseSeconds property value. The averageResponseSeconds property
+     * Gets the averageResponseSeconds property value. Average response seconds.
      * @return float|null
     */
     public function getAverageResponseSeconds(): ?float {
@@ -139,7 +139,7 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the optedOutLeads property value. The optedOutLeads property
+     * Gets the optedOutLeads property value. Opted out leads.
      * @return int|null
     */
     public function getOptedOutLeads(): ?int {
@@ -147,7 +147,7 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the optOutPercent property value. The optOutPercent property
+     * Gets the optOutPercent property value. Opt out percent.
      * @return float|null
     */
     public function getOptOutPercent(): ?float {
@@ -155,7 +155,7 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the replies property value. The replies property
+     * Gets the replies property value. Replies.
      * @return int|null
     */
     public function getReplies(): ?int {
@@ -163,7 +163,7 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the startAt property value. The startAt property
+     * Gets the startAt property value. Timestamp for start on the communication performance point.
      * @return DateTime|null
     */
     public function getStartAt(): ?DateTime {
@@ -171,7 +171,7 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the textedLeads property value. The textedLeads property
+     * Gets the textedLeads property value. Texted leads.
      * @return int|null
     */
     public function getTextedLeads(): ?int {
@@ -204,7 +204,7 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the answeredCalls property value. The answeredCalls property
+     * Sets the answeredCalls property value. Answered calls.
      * @param int|null $value Value to set for the answeredCalls property.
     */
     public function setAnsweredCalls(?int $value): void {
@@ -212,7 +212,7 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the automatedOptOuts property value. The automatedOptOuts property
+     * Sets the automatedOptOuts property value. Automated opt outs.
      * @param int|null $value Value to set for the automatedOptOuts property.
     */
     public function setAutomatedOptOuts(?int $value): void {
@@ -220,7 +220,7 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the averageCallSeconds property value. The averageCallSeconds property
+     * Sets the averageCallSeconds property value. Average call seconds.
      * @param float|null $value Value to set for the averageCallSeconds property.
     */
     public function setAverageCallSeconds(?float $value): void {
@@ -228,7 +228,7 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the averageResponseSeconds property value. The averageResponseSeconds property
+     * Sets the averageResponseSeconds property value. Average response seconds.
      * @param float|null $value Value to set for the averageResponseSeconds property.
     */
     public function setAverageResponseSeconds(?float $value): void {
@@ -236,7 +236,7 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the optedOutLeads property value. The optedOutLeads property
+     * Sets the optedOutLeads property value. Opted out leads.
      * @param int|null $value Value to set for the optedOutLeads property.
     */
     public function setOptedOutLeads(?int $value): void {
@@ -244,7 +244,7 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the optOutPercent property value. The optOutPercent property
+     * Sets the optOutPercent property value. Opt out percent.
      * @param float|null $value Value to set for the optOutPercent property.
     */
     public function setOptOutPercent(?float $value): void {
@@ -252,7 +252,7 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the replies property value. The replies property
+     * Sets the replies property value. Replies.
      * @param int|null $value Value to set for the replies property.
     */
     public function setReplies(?int $value): void {
@@ -260,7 +260,7 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the startAt property value. The startAt property
+     * Sets the startAt property value. Timestamp for start on the communication performance point.
      * @param DateTime|null $value Value to set for the startAt property.
     */
     public function setStartAt(?DateTime $value): void {
@@ -268,7 +268,7 @@ class CommunicationPerformancePoint implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the textedLeads property value. The textedLeads property
+     * Sets the textedLeads property value. Texted leads.
      * @param int|null $value Value to set for the textedLeads property.
     */
     public function setTextedLeads(?int $value): void {

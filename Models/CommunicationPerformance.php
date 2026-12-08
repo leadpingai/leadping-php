@@ -23,7 +23,7 @@ class CommunicationPerformance implements AdditionalDataHolder, Parsable
     private ?CommunicationPerformancePoint $total = null;
     
     /**
-     * @var array<CommunicationPerformancePoint>|null $trend The trend property
+     * @var array<CommunicationPerformancePoint>|null $trend Trend.
     */
     private ?array $trend = null;
     
@@ -72,7 +72,7 @@ class CommunicationPerformance implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the trend property value. The trend property
+     * Gets the trend property value. Trend.
      * @return array<CommunicationPerformancePoint>|null
     */
     public function getTrend(): ?array {
@@ -106,7 +106,7 @@ class CommunicationPerformance implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the trend property value. The trend property
+     * Sets the trend property value. Trend.
      * @param array<CommunicationPerformancePoint>|null $value Value to set for the trend property.
     */
     public function setTrend(?array $value): void {

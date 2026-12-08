@@ -15,7 +15,7 @@ use Microsoft\Kiota\Abstractions\Types\Time;
 class UserNotificationPreferences implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var bool|null $accountSmsAlertsEnabled The accountSmsAlertsEnabled property
+     * @var bool|null $accountSmsAlertsEnabled Indicates account SMS alerts enabled for the user notification preferences.
     */
     private ?bool $accountSmsAlertsEnabled = null;
     
@@ -246,7 +246,7 @@ class UserNotificationPreferences implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the accountSmsAlertsEnabled property value. The accountSmsAlertsEnabled property
+     * Gets the accountSmsAlertsEnabled property value. Indicates account SMS alerts enabled for the user notification preferences.
      * @return bool|null
     */
     public function getAccountSmsAlertsEnabled(): ?bool {
@@ -692,7 +692,7 @@ class UserNotificationPreferences implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the accountSmsAlertsEnabled property value. The accountSmsAlertsEnabled property
+     * Sets the accountSmsAlertsEnabled property value. Indicates account SMS alerts enabled for the user notification preferences.
      * @param bool|null $value Value to set for the accountSmsAlertsEnabled property.
     */
     public function setAccountSmsAlertsEnabled(?bool $value): void {

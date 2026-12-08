@@ -19,27 +19,27 @@ class AutomationLeadAudience implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $assignedToUserId The assignedToUserId property
+     * @var string|null $assignedToUserId Identifier of the assigned to user.
     */
     private ?string $assignedToUserId = null;
     
     /**
-     * @var int|null $count The count property
+     * @var int|null $count Count.
     */
     private ?int $count = null;
     
     /**
-     * @var bool|null $includeDemo The includeDemo property
+     * @var bool|null $includeDemo Whether to include demo.
     */
     private ?bool $includeDemo = null;
     
     /**
-     * @var string|null $organizationId The organizationId property
+     * @var string|null $organizationId Identifier of the organization.
     */
     private ?string $organizationId = null;
     
     /**
-     * @var DateTime|null $selectedAt The selectedAt property
+     * @var DateTime|null $selectedAt Timestamp for selected on the automation lead audience.
     */
     private ?DateTime $selectedAt = null;
     
@@ -68,7 +68,7 @@ class AutomationLeadAudience implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the assignedToUserId property value. The assignedToUserId property
+     * Gets the assignedToUserId property value. Identifier of the assigned to user.
      * @return string|null
     */
     public function getAssignedToUserId(): ?string {
@@ -76,7 +76,7 @@ class AutomationLeadAudience implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the count property value. The count property
+     * Gets the count property value. Count.
      * @return int|null
     */
     public function getCount(): ?int {
@@ -99,7 +99,7 @@ class AutomationLeadAudience implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the includeDemo property value. The includeDemo property
+     * Gets the includeDemo property value. Whether to include demo.
      * @return bool|null
     */
     public function getIncludeDemo(): ?bool {
@@ -107,7 +107,7 @@ class AutomationLeadAudience implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the organizationId property value. The organizationId property
+     * Gets the organizationId property value. Identifier of the organization.
      * @return string|null
     */
     public function getOrganizationId(): ?string {
@@ -115,7 +115,7 @@ class AutomationLeadAudience implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the selectedAt property value. The selectedAt property
+     * Gets the selectedAt property value. Timestamp for selected on the automation lead audience.
      * @return DateTime|null
     */
     public function getSelectedAt(): ?DateTime {
@@ -144,7 +144,7 @@ class AutomationLeadAudience implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the assignedToUserId property value. The assignedToUserId property
+     * Sets the assignedToUserId property value. Identifier of the assigned to user.
      * @param string|null $value Value to set for the assignedToUserId property.
     */
     public function setAssignedToUserId(?string $value): void {
@@ -152,7 +152,7 @@ class AutomationLeadAudience implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the count property value. The count property
+     * Sets the count property value. Count.
      * @param int|null $value Value to set for the count property.
     */
     public function setCount(?int $value): void {
@@ -160,7 +160,7 @@ class AutomationLeadAudience implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the includeDemo property value. The includeDemo property
+     * Sets the includeDemo property value. Whether to include demo.
      * @param bool|null $value Value to set for the includeDemo property.
     */
     public function setIncludeDemo(?bool $value): void {
@@ -168,7 +168,7 @@ class AutomationLeadAudience implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the organizationId property value. The organizationId property
+     * Sets the organizationId property value. Identifier of the organization.
      * @param string|null $value Value to set for the organizationId property.
     */
     public function setOrganizationId(?string $value): void {
@@ -176,7 +176,7 @@ class AutomationLeadAudience implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the selectedAt property value. The selectedAt property
+     * Sets the selectedAt property value. Timestamp for selected on the automation lead audience.
      * @param DateTime|null $value Value to set for the selectedAt property.
     */
     public function setSelectedAt(?DateTime $value): void {

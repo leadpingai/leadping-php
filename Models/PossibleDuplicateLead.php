@@ -19,17 +19,17 @@ class PossibleDuplicateLead implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $leadId The leadId property
+     * @var string|null $leadId Identifier of the lead.
     */
     private ?string $leadId = null;
     
     /**
-     * @var DateTime|null $receivedAt The receivedAt property
+     * @var DateTime|null $receivedAt When the possible duplicate lead was received.
     */
     private ?DateTime $receivedAt = null;
     
     /**
-     * @var string|null $sourceName The sourceName property
+     * @var string|null $sourceName Source name.
     */
     private ?string $sourceName = null;
     
@@ -71,7 +71,7 @@ class PossibleDuplicateLead implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the leadId property value. The leadId property
+     * Gets the leadId property value. Identifier of the lead.
      * @return string|null
     */
     public function getLeadId(): ?string {
@@ -79,7 +79,7 @@ class PossibleDuplicateLead implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the receivedAt property value. The receivedAt property
+     * Gets the receivedAt property value. When the possible duplicate lead was received.
      * @return DateTime|null
     */
     public function getReceivedAt(): ?DateTime {
@@ -87,7 +87,7 @@ class PossibleDuplicateLead implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the sourceName property value. The sourceName property
+     * Gets the sourceName property value. Source name.
      * @return string|null
     */
     public function getSourceName(): ?string {
@@ -114,7 +114,7 @@ class PossibleDuplicateLead implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the leadId property value. The leadId property
+     * Sets the leadId property value. Identifier of the lead.
      * @param string|null $value Value to set for the leadId property.
     */
     public function setLeadId(?string $value): void {
@@ -122,7 +122,7 @@ class PossibleDuplicateLead implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the receivedAt property value. The receivedAt property
+     * Sets the receivedAt property value. When the possible duplicate lead was received.
      * @param DateTime|null $value Value to set for the receivedAt property.
     */
     public function setReceivedAt(?DateTime $value): void {
@@ -130,7 +130,7 @@ class PossibleDuplicateLead implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the sourceName property value. The sourceName property
+     * Sets the sourceName property value. Source name.
      * @param string|null $value Value to set for the sourceName property.
     */
     public function setSourceName(?string $value): void {

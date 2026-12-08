@@ -18,22 +18,22 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var int|null $converted The converted property
+     * @var int|null $converted Converted.
     */
     private ?int $converted = null;
     
     /**
-     * @var int|null $errors The errors property
+     * @var int|null $errors Errors.
     */
     private ?int $errors = null;
     
     /**
-     * @var int|null $leads The leads property
+     * @var int|null $leads Leads.
     */
     private ?int $leads = null;
     
     /**
-     * @var string|null $name The name property
+     * @var string|null $name Name for the lead metrics row.
     */
     private ?string $name = null;
     
@@ -43,7 +43,7 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
     private ?CustomerLeadOutcomes $outcomes = null;
     
     /**
-     * @var string|null $sourceId The sourceId property
+     * @var string|null $sourceId Identifier of the source.
     */
     private ?string $sourceId = null;
     
@@ -72,7 +72,7 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the converted property value. The converted property
+     * Gets the converted property value. Converted.
      * @return int|null
     */
     public function getConverted(): ?int {
@@ -80,7 +80,7 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the errors property value. The errors property
+     * Gets the errors property value. Errors.
      * @return int|null
     */
     public function getErrors(): ?int {
@@ -104,7 +104,7 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the leads property value. The leads property
+     * Gets the leads property value. Leads.
      * @return int|null
     */
     public function getLeads(): ?int {
@@ -112,7 +112,7 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the name property value. The name property
+     * Gets the name property value. Name for the lead metrics row.
      * @return string|null
     */
     public function getName(): ?string {
@@ -128,7 +128,7 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the sourceId property value. The sourceId property
+     * Gets the sourceId property value. Identifier of the source.
      * @return string|null
     */
     public function getSourceId(): ?string {
@@ -158,7 +158,7 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the converted property value. The converted property
+     * Sets the converted property value. Converted.
      * @param int|null $value Value to set for the converted property.
     */
     public function setConverted(?int $value): void {
@@ -166,7 +166,7 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the errors property value. The errors property
+     * Sets the errors property value. Errors.
      * @param int|null $value Value to set for the errors property.
     */
     public function setErrors(?int $value): void {
@@ -174,7 +174,7 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the leads property value. The leads property
+     * Sets the leads property value. Leads.
      * @param int|null $value Value to set for the leads property.
     */
     public function setLeads(?int $value): void {
@@ -182,7 +182,7 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the name property value. The name property
+     * Sets the name property value. Name for the lead metrics row.
      * @param string|null $value Value to set for the name property.
     */
     public function setName(?string $value): void {
@@ -198,7 +198,7 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the sourceId property value. The sourceId property
+     * Sets the sourceId property value. Identifier of the source.
      * @param string|null $value Value to set for the sourceId property.
     */
     public function setSourceId(?string $value): void {

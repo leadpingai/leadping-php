@@ -19,12 +19,12 @@ class CallBudgetResponse implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $reason The reason property
+     * @var string|null $reason Reason for the call budget.
     */
     private ?string $reason = null;
     
     /**
-     * @var DateTime|null $resetsAt The resetsAt property
+     * @var DateTime|null $resetsAt Timestamp for resets on the call budget.
     */
     private ?DateTime $resetsAt = null;
     
@@ -65,7 +65,7 @@ class CallBudgetResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the reason property value. The reason property
+     * Gets the reason property value. Reason for the call budget.
      * @return string|null
     */
     public function getReason(): ?string {
@@ -73,7 +73,7 @@ class CallBudgetResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the resetsAt property value. The resetsAt property
+     * Gets the resetsAt property value. Timestamp for resets on the call budget.
      * @return DateTime|null
     */
     public function getResetsAt(): ?DateTime {
@@ -99,7 +99,7 @@ class CallBudgetResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the reason property value. The reason property
+     * Sets the reason property value. Reason for the call budget.
      * @param string|null $value Value to set for the reason property.
     */
     public function setReason(?string $value): void {
@@ -107,7 +107,7 @@ class CallBudgetResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the resetsAt property value. The resetsAt property
+     * Sets the resetsAt property value. Timestamp for resets on the call budget.
      * @param DateTime|null $value Value to set for the resetsAt property.
     */
     public function setResetsAt(?DateTime $value): void {

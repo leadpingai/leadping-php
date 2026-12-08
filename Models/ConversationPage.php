@@ -19,7 +19,7 @@ class ConversationPage implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $continuationToken The continuationToken property
+     * @var string|null $continuationToken Continuation token.
     */
     private ?string $continuationToken = null;
     
@@ -29,7 +29,7 @@ class ConversationPage implements AdditionalDataHolder, Parsable
     private ?string $eligibilityRefreshAfter = null;
     
     /**
-     * @var array<ConversationResponse>|null $items The items property
+     * @var array<ConversationResponse>|null $items Items.
     */
     private ?array $items = null;
     
@@ -44,7 +44,7 @@ class ConversationPage implements AdditionalDataHolder, Parsable
     private ?array $needsReplyIds = null;
     
     /**
-     * @var int|null $pageSize The pageSize property
+     * @var int|null $pageSize Page size.
     */
     private ?int $pageSize = null;
     
@@ -59,7 +59,7 @@ class ConversationPage implements AdditionalDataHolder, Parsable
     private ?ConversationPage_selectedConversation $selectedConversation = null;
     
     /**
-     * @var int|null $totalCount The totalCount property
+     * @var int|null $totalCount Total count.
     */
     private ?int $totalCount = null;
     
@@ -88,7 +88,7 @@ class ConversationPage implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the continuationToken property value. The continuationToken property
+     * Gets the continuationToken property value. Continuation token.
      * @return string|null
     */
     public function getContinuationToken(): ?string {
@@ -130,7 +130,7 @@ class ConversationPage implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the items property value. The items property
+     * Gets the items property value. Items.
      * @return array<ConversationResponse>|null
     */
     public function getItems(): ?array {
@@ -154,7 +154,7 @@ class ConversationPage implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the pageSize property value. The pageSize property
+     * Gets the pageSize property value. Page size.
      * @return int|null
     */
     public function getPageSize(): ?int {
@@ -178,7 +178,7 @@ class ConversationPage implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the totalCount property value. The totalCount property
+     * Gets the totalCount property value. Total count.
      * @return int|null
     */
     public function getTotalCount(): ?int {
@@ -211,7 +211,7 @@ class ConversationPage implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the continuationToken property value. The continuationToken property
+     * Sets the continuationToken property value. Continuation token.
      * @param string|null $value Value to set for the continuationToken property.
     */
     public function setContinuationToken(?string $value): void {
@@ -227,7 +227,7 @@ class ConversationPage implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the items property value. The items property
+     * Sets the items property value. Items.
      * @param array<ConversationResponse>|null $value Value to set for the items property.
     */
     public function setItems(?array $value): void {
@@ -251,7 +251,7 @@ class ConversationPage implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the pageSize property value. The pageSize property
+     * Sets the pageSize property value. Page size.
      * @param int|null $value Value to set for the pageSize property.
     */
     public function setPageSize(?int $value): void {
@@ -275,7 +275,7 @@ class ConversationPage implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the totalCount property value. The totalCount property
+     * Sets the totalCount property value. Total count.
      * @param int|null $value Value to set for the totalCount property.
     */
     public function setTotalCount(?int $value): void {
