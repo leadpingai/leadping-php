@@ -8,7 +8,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Controls demo presentation for an individual platform admin.
+ * Controls display preferences for an individual platform admin.
 */
 class AdminDemoPreferences implements AdditionalDataHolder, Parsable 
 {
@@ -26,6 +26,11 @@ class AdminDemoPreferences implements AdditionalDataHolder, Parsable
      * @var bool|null $showDemoMarkers Whether demo records display a demo indicator.
     */
     private ?bool $showDemoMarkers = null;
+    
+    /**
+     * @var bool|null $showOrganizationAdminControls Whether platform admin controls appear when viewing an organization.
+    */
+    private ?bool $showOrganizationAdminControls = null;
     
     /**
      * Instantiates a new AdminDemoPreferences and sets the default values.
@@ -60,6 +65,7 @@ class AdminDemoPreferences implements AdditionalDataHolder, Parsable
         return  [
             'showDemoData' => fn(ParseNode $n) => $o->setShowDemoData($n->getBooleanValue()),
             'showDemoMarkers' => fn(ParseNode $n) => $o->setShowDemoMarkers($n->getBooleanValue()),
+            'showOrganizationAdminControls' => fn(ParseNode $n) => $o->setShowOrganizationAdminControls($n->getBooleanValue()),
         ];
     }
 
@@ -80,12 +86,21 @@ class AdminDemoPreferences implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the showOrganizationAdminControls property value. Whether platform admin controls appear when viewing an organization.
+     * @return bool|null
+    */
+    public function getShowOrganizationAdminControls(): ?bool {
+        return $this->showOrganizationAdminControls;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('showDemoData', $this->getShowDemoData());
         $writer->writeBooleanValue('showDemoMarkers', $this->getShowDemoMarkers());
+        $writer->writeBooleanValue('showOrganizationAdminControls', $this->getShowOrganizationAdminControls());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -111,6 +126,14 @@ class AdminDemoPreferences implements AdditionalDataHolder, Parsable
     */
     public function setShowDemoMarkers(?bool $value): void {
         $this->showDemoMarkers = $value;
+    }
+
+    /**
+     * Sets the showOrganizationAdminControls property value. Whether platform admin controls appear when viewing an organization.
+     * @param bool|null $value Value to set for the showOrganizationAdminControls property.
+    */
+    public function setShowOrganizationAdminControls(?bool $value): void {
+        $this->showOrganizationAdminControls = $value;
     }
 
 }

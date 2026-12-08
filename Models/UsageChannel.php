@@ -19,4 +19,5 @@ class UsageChannel extends Enum {
     public const PAYMENT = "payment";
     public const CONNECTION = "connection";
     public const AUTOMATION = "automation";
+    public const MARKETS = "markets";
 }

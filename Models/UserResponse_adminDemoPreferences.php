@@ -7,7 +7,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Controls demo presentation for an individual platform admin.
+ * Controls display preferences for an individual platform admin.
 */
 class UserResponse_adminDemoPreferences extends AdminDemoPreferences implements Parsable 
 {

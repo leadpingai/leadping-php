@@ -64,6 +64,11 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
     private ?array $needsAttention = null;
     
     /**
+     * @var CommunicationPerformance|null $performance Period totals and daily or weekly communication trends.
+    */
+    private ?CommunicationPerformance $performance = null;
+    
+    /**
      * @var AnalyticsDateRange|null $range Defines the inclusive reporting window and comparison window used to calculate Leadping analytics.
     */
     private ?AnalyticsDateRange $range = null;
@@ -87,6 +92,11 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
      * @var CustomerAnalyticsSummary|null $summary Summarizes an organization's primary lead, response, communication, and conversion KPIs for the selected period.
     */
     private ?CustomerAnalyticsSummary $summary = null;
+    
+    /**
+     * @var array<UserMetricsRow>|null $userMetrics Selected-period lead outcomes by current assignee for each organization user.
+    */
+    private ?array $userMetrics = null;
     
     /**
      * Instantiates a new CustomerAnalyticsResponse and sets the default values.
@@ -152,11 +162,13 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
             'leadSources' => fn(ParseNode $n) => $o->setLeadSources($n->getCollectionOfObjectValues([CustomerLeadSourceBreakdown::class, 'createFromDiscriminatorValue'])),
             'leadTrend' => fn(ParseNode $n) => $o->setLeadTrend($n->getObjectValue([CustomerLeadTrend::class, 'createFromDiscriminatorValue'])),
             'needsAttention' => fn(ParseNode $n) => $o->setNeedsAttention($n->getCollectionOfObjectValues([CustomerNeedsAttentionItem::class, 'createFromDiscriminatorValue'])),
+            'performance' => fn(ParseNode $n) => $o->setPerformance($n->getObjectValue([CommunicationPerformance::class, 'createFromDiscriminatorValue'])),
             'range' => fn(ParseNode $n) => $o->setRange($n->getObjectValue([AnalyticsDateRange::class, 'createFromDiscriminatorValue'])),
             'responseMetrics' => fn(ParseNode $n) => $o->setResponseMetrics($n->getObjectValue([CustomerResponseMetrics::class, 'createFromDiscriminatorValue'])),
             'sourceMetrics' => fn(ParseNode $n) => $o->setSourceMetrics($n->getCollectionOfObjectValues([SourceMetricsRow::class, 'createFromDiscriminatorValue'])),
             'sourceName' => fn(ParseNode $n) => $o->setSourceName($n->getStringValue()),
             'summary' => fn(ParseNode $n) => $o->setSummary($n->getObjectValue([CustomerAnalyticsSummary::class, 'createFromDiscriminatorValue'])),
+            'userMetrics' => fn(ParseNode $n) => $o->setUserMetrics($n->getCollectionOfObjectValues([UserMetricsRow::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
@@ -209,6 +221,14 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the performance property value. Period totals and daily or weekly communication trends.
+     * @return CommunicationPerformance|null
+    */
+    public function getPerformance(): ?CommunicationPerformance {
+        return $this->performance;
+    }
+
+    /**
      * Gets the range property value. Defines the inclusive reporting window and comparison window used to calculate Leadping analytics.
      * @return AnalyticsDateRange|null
     */
@@ -249,6 +269,14 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the userMetrics property value. Selected-period lead outcomes by current assignee for each organization user.
+     * @return array<UserMetricsRow>|null
+    */
+    public function getUserMetrics(): ?array {
+        return $this->userMetrics;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -262,11 +290,13 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
         $writer->writeCollectionOfObjectValues('leadSources', $this->getLeadSources());
         $writer->writeObjectValue('leadTrend', $this->getLeadTrend());
         $writer->writeCollectionOfObjectValues('needsAttention', $this->getNeedsAttention());
+        $writer->writeObjectValue('performance', $this->getPerformance());
         $writer->writeObjectValue('range', $this->getRange());
         $writer->writeObjectValue('responseMetrics', $this->getResponseMetrics());
         $writer->writeCollectionOfObjectValues('sourceMetrics', $this->getSourceMetrics());
         $writer->writeStringValue('sourceName', $this->getSourceName());
         $writer->writeObjectValue('summary', $this->getSummary());
+        $writer->writeCollectionOfObjectValues('userMetrics', $this->getUserMetrics());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -351,6 +381,14 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the performance property value. Period totals and daily or weekly communication trends.
+     * @param CommunicationPerformance|null $value Value to set for the performance property.
+    */
+    public function setPerformance(?CommunicationPerformance $value): void {
+        $this->performance = $value;
+    }
+
+    /**
      * Sets the range property value. Defines the inclusive reporting window and comparison window used to calculate Leadping analytics.
      * @param AnalyticsDateRange|null $value Value to set for the range property.
     */
@@ -388,6 +426,14 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
     */
     public function setSummary(?CustomerAnalyticsSummary $value): void {
         $this->summary = $value;
+    }
+
+    /**
+     * Sets the userMetrics property value. Selected-period lead outcomes by current assignee for each organization user.
+     * @param array<UserMetricsRow>|null $value Value to set for the userMetrics property.
+    */
+    public function setUserMetrics(?array $value): void {
+        $this->userMetrics = $value;
     }
 
 }

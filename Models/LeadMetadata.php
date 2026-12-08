@@ -124,6 +124,31 @@ class LeadMetadata implements AdditionalDataHolder, Parsable
     private ?DateTime $leadpingConsentCheckedAt = null;
     
     /**
+     * @var string|null $marketId The marketId property
+    */
+    private ?string $marketId = null;
+    
+    /**
+     * @var string|null $marketIntakeId The marketIntakeId property
+    */
+    private ?string $marketIntakeId = null;
+    
+    /**
+     * @var string|null $marketName The marketName property
+    */
+    private ?string $marketName = null;
+    
+    /**
+     * @var string|null $marketPoolId The marketPoolId property
+    */
+    private ?string $marketPoolId = null;
+    
+    /**
+     * @var string|null $marketPoolName The marketPoolName property
+    */
+    private ?string $marketPoolName = null;
+    
+    /**
      * @var string|null $organizationId Organization ID that owns this lead's attribution metadata.
     */
     private ?string $organizationId = null;
@@ -440,6 +465,11 @@ class LeadMetadata implements AdditionalDataHolder, Parsable
             'isImported' => fn(ParseNode $n) => $o->setIsImported($n->getBooleanValue()),
             'landingPage' => fn(ParseNode $n) => $o->setLandingPage($n->getStringValue()),
             'leadpingConsentCheckedAt' => fn(ParseNode $n) => $o->setLeadpingConsentCheckedAt($n->getDateTimeValue()),
+            'marketId' => fn(ParseNode $n) => $o->setMarketId($n->getStringValue()),
+            'marketIntakeId' => fn(ParseNode $n) => $o->setMarketIntakeId($n->getStringValue()),
+            'marketName' => fn(ParseNode $n) => $o->setMarketName($n->getStringValue()),
+            'marketPoolId' => fn(ParseNode $n) => $o->setMarketPoolId($n->getStringValue()),
+            'marketPoolName' => fn(ParseNode $n) => $o->setMarketPoolName($n->getStringValue()),
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
             'organizationName' => fn(ParseNode $n) => $o->setOrganizationName($n->getStringValue()),
             'origin' => fn(ParseNode $n) => $o->setOrigin($n->getStringValue()),
@@ -518,6 +548,46 @@ class LeadMetadata implements AdditionalDataHolder, Parsable
     */
     public function getLeadpingConsentCheckedAt(): ?DateTime {
         return $this->leadpingConsentCheckedAt;
+    }
+
+    /**
+     * Gets the marketId property value. The marketId property
+     * @return string|null
+    */
+    public function getMarketId(): ?string {
+        return $this->marketId;
+    }
+
+    /**
+     * Gets the marketIntakeId property value. The marketIntakeId property
+     * @return string|null
+    */
+    public function getMarketIntakeId(): ?string {
+        return $this->marketIntakeId;
+    }
+
+    /**
+     * Gets the marketName property value. The marketName property
+     * @return string|null
+    */
+    public function getMarketName(): ?string {
+        return $this->marketName;
+    }
+
+    /**
+     * Gets the marketPoolId property value. The marketPoolId property
+     * @return string|null
+    */
+    public function getMarketPoolId(): ?string {
+        return $this->marketPoolId;
+    }
+
+    /**
+     * Gets the marketPoolName property value. The marketPoolName property
+     * @return string|null
+    */
+    public function getMarketPoolName(): ?string {
+        return $this->marketPoolName;
     }
 
     /**
@@ -778,6 +848,11 @@ class LeadMetadata implements AdditionalDataHolder, Parsable
         $writer->writeBooleanValue('isImported', $this->getIsImported());
         $writer->writeStringValue('landingPage', $this->getLandingPage());
         $writer->writeDateTimeValue('leadpingConsentCheckedAt', $this->getLeadpingConsentCheckedAt());
+        $writer->writeStringValue('marketId', $this->getMarketId());
+        $writer->writeStringValue('marketIntakeId', $this->getMarketIntakeId());
+        $writer->writeStringValue('marketName', $this->getMarketName());
+        $writer->writeStringValue('marketPoolId', $this->getMarketPoolId());
+        $writer->writeStringValue('marketPoolName', $this->getMarketPoolName());
         $writer->writeStringValue('organizationId', $this->getOrganizationId());
         $writer->writeStringValue('organizationName', $this->getOrganizationName());
         $writer->writeStringValue('origin', $this->getOrigin());
@@ -984,6 +1059,46 @@ class LeadMetadata implements AdditionalDataHolder, Parsable
     */
     public function setLeadpingConsentCheckedAt(?DateTime $value): void {
         $this->leadpingConsentCheckedAt = $value;
+    }
+
+    /**
+     * Sets the marketId property value. The marketId property
+     * @param string|null $value Value to set for the marketId property.
+    */
+    public function setMarketId(?string $value): void {
+        $this->marketId = $value;
+    }
+
+    /**
+     * Sets the marketIntakeId property value. The marketIntakeId property
+     * @param string|null $value Value to set for the marketIntakeId property.
+    */
+    public function setMarketIntakeId(?string $value): void {
+        $this->marketIntakeId = $value;
+    }
+
+    /**
+     * Sets the marketName property value. The marketName property
+     * @param string|null $value Value to set for the marketName property.
+    */
+    public function setMarketName(?string $value): void {
+        $this->marketName = $value;
+    }
+
+    /**
+     * Sets the marketPoolId property value. The marketPoolId property
+     * @param string|null $value Value to set for the marketPoolId property.
+    */
+    public function setMarketPoolId(?string $value): void {
+        $this->marketPoolId = $value;
+    }
+
+    /**
+     * Sets the marketPoolName property value. The marketPoolName property
+     * @param string|null $value Value to set for the marketPoolName property.
+    */
+    public function setMarketPoolName(?string $value): void {
+        $this->marketPoolName = $value;
     }
 
     /**

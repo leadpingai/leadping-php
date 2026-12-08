@@ -54,7 +54,7 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
     private ?string $description = null;
     
     /**
-     * @var int|null $duplicateLeadLookbackDays Days to look back for possible duplicate leads across the organization. Zero disables detection.
+     * @var int|null $duplicateLeadLookbackDays Days to look back when rejecting duplicate submissions across the organization. Zero allows duplicates.
     */
     private ?int $duplicateLeadLookbackDays = null;
     
@@ -219,7 +219,7 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+     * Gets the duplicateLeadLookbackDays property value. Days to look back when rejecting duplicate submissions across the organization. Zero allows duplicates.
      * @return int|null
     */
     public function getDuplicateLeadLookbackDays(): ?int {
@@ -513,7 +513,7 @@ class OrganizationRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+     * Sets the duplicateLeadLookbackDays property value. Days to look back when rejecting duplicate submissions across the organization. Zero allows duplicates.
      * @param int|null $value Value to set for the duplicateLeadLookbackDays property.
     */
     public function setDuplicateLeadLookbackDays(?int $value): void {

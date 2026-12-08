@@ -20,7 +20,7 @@ class UserResponse implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var UserResponse_adminDemoPreferences|null $adminDemoPreferences Controls demo presentation for an individual platform admin.
+     * @var UserResponse_adminDemoPreferences|null $adminDemoPreferences Controls display preferences for an individual platform admin.
     */
     private ?UserResponse_adminDemoPreferences $adminDemoPreferences = null;
     
@@ -169,7 +169,7 @@ class UserResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the adminDemoPreferences property value. Controls demo presentation for an individual platform admin.
+     * Gets the adminDemoPreferences property value. Controls display preferences for an individual platform admin.
      * @return UserResponse_adminDemoPreferences|null
     */
     public function getAdminDemoPreferences(): ?UserResponse_adminDemoPreferences {
@@ -452,7 +452,7 @@ class UserResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the adminDemoPreferences property value. Controls demo presentation for an individual platform admin.
+     * Sets the adminDemoPreferences property value. Controls display preferences for an individual platform admin.
      * @param UserResponse_adminDemoPreferences|null $value Value to set for the adminDemoPreferences property.
     */
     public function setAdminDemoPreferences(?UserResponse_adminDemoPreferences $value): void {

@@ -23,5 +23,6 @@ class TransactionTableRow_billableUnit extends Enum {
     public const PAYMENT_PROCESSING_FEE = "payment_processing_fee";
     public const CONNECTION_ACTION = "connection_action";
     public const AUTOMATION_RUN = "automation_run";
+    public const MARKET_LEAD = "market_lead";
     public const AI_CREDIT = "ai_credit";
 }

@@ -38,6 +38,11 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
     private ?string $name = null;
     
     /**
+     * @var CustomerLeadOutcomes|null $outcomes Current outcomes for non-deleted, non-demo leads created in the selected period.
+    */
+    private ?CustomerLeadOutcomes $outcomes = null;
+    
+    /**
      * @var string|null $sourceId The sourceId property
     */
     private ?string $sourceId = null;
@@ -93,6 +98,7 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
             'errors' => fn(ParseNode $n) => $o->setErrors($n->getIntegerValue()),
             'leads' => fn(ParseNode $n) => $o->setLeads($n->getIntegerValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
+            'outcomes' => fn(ParseNode $n) => $o->setOutcomes($n->getObjectValue([CustomerLeadOutcomes::class, 'createFromDiscriminatorValue'])),
             'sourceId' => fn(ParseNode $n) => $o->setSourceId($n->getStringValue()),
         ];
     }
@@ -114,6 +120,14 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the outcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+     * @return CustomerLeadOutcomes|null
+    */
+    public function getOutcomes(): ?CustomerLeadOutcomes {
+        return $this->outcomes;
+    }
+
+    /**
      * Gets the sourceId property value. The sourceId property
      * @return string|null
     */
@@ -130,6 +144,7 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
         $writer->writeIntegerValue('errors', $this->getErrors());
         $writer->writeIntegerValue('leads', $this->getLeads());
         $writer->writeStringValue('name', $this->getName());
+        $writer->writeObjectValue('outcomes', $this->getOutcomes());
         $writer->writeStringValue('sourceId', $this->getSourceId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -172,6 +187,14 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
     */
     public function setName(?string $value): void {
         $this->name = $value;
+    }
+
+    /**
+     * Sets the outcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+     * @param CustomerLeadOutcomes|null $value Value to set for the outcomes property.
+    */
+    public function setOutcomes(?CustomerLeadOutcomes $value): void {
+        $this->outcomes = $value;
     }
 
     /**
