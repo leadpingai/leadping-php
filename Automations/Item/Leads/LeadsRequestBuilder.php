@@ -19,7 +19,7 @@ class LeadsRequestBuilder extends BaseRequestBuilder
 {
     /**
      * Gets an item from the Leadping/OpenApiClient.automations.item.leads.item collection
-     * @param string $leadId The lead identifier.
+     * @param string $leadId Unique identifier of the item
      * @return WithLeadItemRequestBuilder
     */
     public function byLeadId(string $leadId): WithLeadItemRequestBuilder {

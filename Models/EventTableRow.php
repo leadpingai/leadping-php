@@ -49,6 +49,11 @@ class EventTableRow implements AdditionalDataHolder, Parsable
     private ?string $automationRunId = null;
     
     /**
+     * @var string|null $automationTextFailure Customer-visible reason a text step failed in the associated automation run.
+    */
+    private ?string $automationTextFailure = null;
+    
+    /**
      * @var float|null $billableAmount Monetary amount billed for this Leadping communication or transaction.
     */
     private ?float $billableAmount = null;
@@ -381,6 +386,14 @@ class EventTableRow implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the automationTextFailure property value. Customer-visible reason a text step failed in the associated automation run.
+     * @return string|null
+    */
+    public function getAutomationTextFailure(): ?string {
+        return $this->automationTextFailure;
+    }
+
+    /**
      * Gets the billableAmount property value. Monetary amount billed for this Leadping communication or transaction.
      * @return float|null
     */
@@ -545,6 +558,7 @@ class EventTableRow implements AdditionalDataHolder, Parsable
             'actorUserId' => fn(ParseNode $n) => $o->setActorUserId($n->getStringValue()),
             'automationName' => fn(ParseNode $n) => $o->setAutomationName($n->getStringValue()),
             'automationRunId' => fn(ParseNode $n) => $o->setAutomationRunId($n->getStringValue()),
+            'automationTextFailure' => fn(ParseNode $n) => $o->setAutomationTextFailure($n->getStringValue()),
             'billableAmount' => fn(ParseNode $n) => $o->setBillableAmount($n->getFloatValue()),
             'billingStatus' => fn(ParseNode $n) => $o->setBillingStatus($n->getStringValue()),
             'blockedAt' => fn(ParseNode $n) => $o->setBlockedAt($n->getDateTimeValue()),
@@ -875,6 +889,7 @@ class EventTableRow implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('actorUserId', $this->getActorUserId());
         $writer->writeStringValue('automationName', $this->getAutomationName());
         $writer->writeStringValue('automationRunId', $this->getAutomationRunId());
+        $writer->writeStringValue('automationTextFailure', $this->getAutomationTextFailure());
         $writer->writeFloatValue('billableAmount', $this->getBillableAmount());
         $writer->writeStringValue('billingStatus', $this->getBillingStatus());
         $writer->writeDateTimeValue('blockedAt', $this->getBlockedAt());
@@ -984,6 +999,14 @@ class EventTableRow implements AdditionalDataHolder, Parsable
     */
     public function setAutomationRunId(?string $value): void {
         $this->automationRunId = $value;
+    }
+
+    /**
+     * Sets the automationTextFailure property value. Customer-visible reason a text step failed in the associated automation run.
+     * @param string|null $value Value to set for the automationTextFailure property.
+    */
+    public function setAutomationTextFailure(?string $value): void {
+        $this->automationTextFailure = $value;
     }
 
     /**

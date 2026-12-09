@@ -7,6 +7,7 @@ use Http\Promise\Promise;
 use Leadping\OpenApiClient\Automations\Item\EscapedClone\CloneRequestBuilder;
 use Leadping\OpenApiClient\Automations\Item\Leads\LeadsRequestBuilder;
 use Leadping\OpenApiClient\Automations\Item\Metrics\MetricsRequestBuilder;
+use Leadping\OpenApiClient\Automations\Item\RemoveAudience\RemoveAudienceRequestBuilder;
 use Leadping\OpenApiClient\Automations\Item\Run\RunRequestBuilder;
 use Leadping\OpenApiClient\Automations\Item\RunForAudience\RunForAudienceRequestBuilder;
 use Leadping\OpenApiClient\Automations\Item\Runs\RunsRequestBuilder;
@@ -42,6 +43,13 @@ class AutomationsItemRequestBuilder extends BaseRequestBuilder
     */
     public function metrics(): MetricsRequestBuilder {
         return new MetricsRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The removeAudience property
+    */
+    public function removeAudience(): RemoveAudienceRequestBuilder {
+        return new RemoveAudienceRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**
