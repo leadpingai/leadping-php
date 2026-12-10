@@ -28,8 +28,8 @@ class InboxActionRequestBuilderPostRequestConfiguration extends BaseRequestConfi
 
     /**
      * Instantiates a new InboxActionRequestBuilderPostQueryParameters.
-     * @param string|null $action 
-     * @param int|null $replyVersion 
+     * @param string|null $action The inbox action to assign.
+     * @param int|null $replyVersion The reply version observed when the action was selected.
      * @return InboxActionRequestBuilderPostQueryParameters
     */
     public static function createQueryParameters(?string $action = null, ?int $replyVersion = null): InboxActionRequestBuilderPostQueryParameters {

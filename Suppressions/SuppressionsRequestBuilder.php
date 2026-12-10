@@ -6,7 +6,7 @@ use Exception;
 use Http\Promise\Promise;
 use Leadping\OpenApiClient\Models\ProblemDetails;
 use Leadping\OpenApiClient\Models\SuppressionEntryRequest;
-use Leadping\OpenApiClient\Models\SuppressionEntryResponse;
+use Leadping\OpenApiClient\Models\SuppressionUpsertResponse;
 use Leadping\OpenApiClient\Suppressions\Admin\AdminRequestBuilder;
 use Leadping\OpenApiClient\Suppressions\All\AllRequestBuilder;
 use Leadping\OpenApiClient\Suppressions\Check\CheckRequestBuilder;
@@ -76,10 +76,10 @@ class SuppressionsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * The result reflects the effective compliance state after normalization, organization scoping, and suppression-history checks.
+     * Creates the suppression if it does not exist. Matches within the current organization by channel, normalizedrecipient and suppression source. A matching entry keeps its ID and is updated or reactivated according tothe suppression history. The created field reports whether this request inserted the entry.
      * @param SuppressionEntryRequest $body Defines a recipient and communication channel to suppress, release, or check before Leadping sends outreach.
      * @param SuppressionsRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<SuppressionEntryResponse|null>
+     * @return Promise<SuppressionUpsertResponse|null>
      * @throws Exception
     */
     public function post(SuppressionEntryRequest $body, ?SuppressionsRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
@@ -93,11 +93,11 @@ class SuppressionsRequestBuilder extends BaseRequestBuilder
                 '429' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '500' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendAsync($requestInfo, [SuppressionEntryResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [SuppressionUpsertResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**
-     * The result reflects the effective compliance state after normalization, organization scoping, and suppression-history checks.
+     * Creates the suppression if it does not exist. Matches within the current organization by channel, normalizedrecipient and suppression source. A matching entry keeps its ID and is updated or reactivated according tothe suppression history. The created field reports whether this request inserted the entry.
      * @param SuppressionEntryRequest $body Defines a recipient and communication channel to suppress, release, or check before Leadping sends outreach.
      * @param SuppressionsRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

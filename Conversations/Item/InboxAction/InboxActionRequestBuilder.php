@@ -30,7 +30,7 @@ class InboxActionRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Assign an inbox action at the observed conversation reply version.
+     * Returns false if the conversation's reply version has changed since the caller read it.
      * @param InboxActionRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<bool|null>
      * @throws Exception
@@ -48,7 +48,7 @@ class InboxActionRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Assign an inbox action at the observed conversation reply version.
+     * Returns false if the conversation's reply version has changed since the caller read it.
      * @param InboxActionRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

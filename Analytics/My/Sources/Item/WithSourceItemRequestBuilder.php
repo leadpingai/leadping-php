@@ -31,7 +31,7 @@ class WithSourceItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get dashboard metrics for one source in the current organization.
+     * Returns the organization's dashboard metrics filtered to the selected lead source and date range.
      * @param WithSourceItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<MetricsDashboardResponse|null>
      * @throws Exception
@@ -47,7 +47,7 @@ class WithSourceItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get dashboard metrics for one source in the current organization.
+     * Returns the organization's dashboard metrics filtered to the selected lead source and date range.
      * @param WithSourceItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

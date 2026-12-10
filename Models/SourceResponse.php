@@ -115,6 +115,11 @@ class SourceResponse implements AdditionalDataHolder, Parsable
     private ?DateTime $lastLeadReceivedAt = null;
     
     /**
+     * @var string|null $marketId Destination market for new submissions when attached.
+    */
+    private ?string $marketId = null;
+    
+    /**
      * @var DateTime|null $modifiedAt UTC timestamp when the resource was last modified, or null when it has not been updated.
     */
     private ?DateTime $modifiedAt = null;
@@ -338,6 +343,7 @@ class SourceResponse implements AdditionalDataHolder, Parsable
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'isDemo' => fn(ParseNode $n) => $o->setIsDemo($n->getBooleanValue()),
             'lastLeadReceivedAt' => fn(ParseNode $n) => $o->setLastLeadReceivedAt($n->getDateTimeValue()),
+            'marketId' => fn(ParseNode $n) => $o->setMarketId($n->getStringValue()),
             'modifiedAt' => fn(ParseNode $n) => $o->setModifiedAt($n->getDateTimeValue()),
             'modifiedByUser' => fn(ParseNode $n) => $o->setModifiedByUser($n->getObjectValue([SourceResponse_modifiedByUser::class, 'createFromDiscriminatorValue'])),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
@@ -386,6 +392,14 @@ class SourceResponse implements AdditionalDataHolder, Parsable
     */
     public function getLastLeadReceivedAt(): ?DateTime {
         return $this->lastLeadReceivedAt;
+    }
+
+    /**
+     * Gets the marketId property value. Destination market for new submissions when attached.
+     * @return string|null
+    */
+    public function getMarketId(): ?string {
+        return $this->marketId;
     }
 
     /**
@@ -476,6 +490,7 @@ class SourceResponse implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('id', $this->getId());
         $writer->writeBooleanValue('isDemo', $this->getIsDemo());
         $writer->writeDateTimeValue('lastLeadReceivedAt', $this->getLastLeadReceivedAt());
+        $writer->writeStringValue('marketId', $this->getMarketId());
         $writer->writeDateTimeValue('modifiedAt', $this->getModifiedAt());
         $writer->writeObjectValue('modifiedByUser', $this->getModifiedByUser());
         $writer->writeStringValue('name', $this->getName());
@@ -645,6 +660,14 @@ class SourceResponse implements AdditionalDataHolder, Parsable
     */
     public function setLastLeadReceivedAt(?DateTime $value): void {
         $this->lastLeadReceivedAt = $value;
+    }
+
+    /**
+     * Sets the marketId property value. Destination market for new submissions when attached.
+     * @param string|null $value Value to set for the marketId property.
+    */
+    public function setMarketId(?string $value): void {
+        $this->marketId = $value;
     }
 
     /**

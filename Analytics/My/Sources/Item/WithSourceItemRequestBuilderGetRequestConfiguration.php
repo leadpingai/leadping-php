@@ -29,8 +29,8 @@ class WithSourceItemRequestBuilderGetRequestConfiguration extends BaseRequestCon
 
     /**
      * Instantiates a new WithSourceItemRequestBuilderGetQueryParameters.
-     * @param DateTime|null $endAt 
-     * @param DateTime|null $startAt 
+     * @param DateTime|null $endAt Optional end of the reporting period.
+     * @param DateTime|null $startAt Optional start of the reporting period.
      * @return WithSourceItemRequestBuilderGetQueryParameters
     */
     public static function createQueryParameters(?DateTime $endAt = null, ?DateTime $startAt = null): WithSourceItemRequestBuilderGetQueryParameters {

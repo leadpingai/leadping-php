@@ -31,7 +31,7 @@ class RemoveAudienceRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Queues removal of a selected audience from this automation.
+     * Returns 202 when the removal is queued. The background job cancels open runs for the selected leads.
      * @param AutomationAudienceRequest $body Runs an automation for a server-resolved audience, omitting leads the user unchecked.
      * @param RemoveAudienceRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<bool|null>
@@ -50,7 +50,7 @@ class RemoveAudienceRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Queues removal of a selected audience from this automation.
+     * Returns 202 when the removal is queued. The background job cancels open runs for the selected leads.
      * @param AutomationAudienceRequest $body Runs an automation for a server-resolved audience, omitting leads the user unchecked.
      * @param RemoveAudienceRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

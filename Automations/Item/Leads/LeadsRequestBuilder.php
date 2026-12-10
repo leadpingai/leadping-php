@@ -19,7 +19,7 @@ class LeadsRequestBuilder extends BaseRequestBuilder
 {
     /**
      * Gets an item from the Leadping/OpenApiClient.automations.item.leads.item collection
-     * @param string $leadId Unique identifier of the item
+     * @param string $leadId The enrolled lead identifier.
      * @return WithLeadItemRequestBuilder
     */
     public function byLeadId(string $leadId): WithLeadItemRequestBuilder {
@@ -43,7 +43,7 @@ class LeadsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Removes all enrolled leads from this automation by cancelling their open runs.
+     * Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
      * @param LeadsRequestBuilderDeleteRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<bool|null>
      * @throws Exception
@@ -79,7 +79,7 @@ class LeadsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Removes all enrolled leads from this automation by cancelling their open runs.
+     * Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
      * @param LeadsRequestBuilderDeleteRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

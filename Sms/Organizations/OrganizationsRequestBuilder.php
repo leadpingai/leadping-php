@@ -13,7 +13,7 @@ class OrganizationsRequestBuilder extends BaseRequestBuilder
 {
     /**
      * Gets an item from the Leadping/OpenApiClient.sms.organizations.item collection
-     * @param string $organizationId Unique identifier of the item
+     * @param string $organizationId The organization whose scheduled messages should be cancelled.
      * @return WithOrganizationItemRequestBuilder
     */
     public function byOrganizationId(string $organizationId): WithOrganizationItemRequestBuilder {

@@ -13,7 +13,7 @@ class SourcesRequestBuilder extends BaseRequestBuilder
 {
     /**
      * Gets an item from the Leadping/OpenApiClient.analytics.my.sources.item collection
-     * @param string $sourceId Unique identifier of the item
+     * @param string $sourceId The lead source to report on.
      * @return WithSourceItemRequestBuilder
     */
     public function bySourceId(string $sourceId): WithSourceItemRequestBuilder {
