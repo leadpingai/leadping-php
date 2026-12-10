@@ -18,6 +18,11 @@ class MessageTemplateMetricsRow implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
+     * @var float|null $medianReplyMinutes Median minutes from an accepted send to its first attributed reply, or null for no replies.
+    */
+    private ?float $medianReplyMinutes = null;
+    
+    /**
      * @var string|null $name The current template name or its recorded name for a deleted template.
     */
     private ?string $name = null;
@@ -68,11 +73,20 @@ class MessageTemplateMetricsRow implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'medianReplyMinutes' => fn(ParseNode $n) => $o->setMedianReplyMinutes($n->getFloatValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'replied' => fn(ParseNode $n) => $o->setReplied($n->getIntegerValue()),
             'sent' => fn(ParseNode $n) => $o->setSent($n->getIntegerValue()),
             'templateId' => fn(ParseNode $n) => $o->setTemplateId($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the medianReplyMinutes property value. Median minutes from an accepted send to its first attributed reply, or null for no replies.
+     * @return float|null
+    */
+    public function getMedianReplyMinutes(): ?float {
+        return $this->medianReplyMinutes;
     }
 
     /**
@@ -112,6 +126,7 @@ class MessageTemplateMetricsRow implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeFloatValue('medianReplyMinutes', $this->getMedianReplyMinutes());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeIntegerValue('replied', $this->getReplied());
         $writer->writeIntegerValue('sent', $this->getSent());
@@ -125,6 +140,14 @@ class MessageTemplateMetricsRow implements AdditionalDataHolder, Parsable
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the medianReplyMinutes property value. Median minutes from an accepted send to its first attributed reply, or null for no replies.
+     * @param float|null $value Value to set for the medianReplyMinutes property.
+    */
+    public function setMedianReplyMinutes(?float $value): void {
+        $this->medianReplyMinutes = $value;
     }
 
     /**
