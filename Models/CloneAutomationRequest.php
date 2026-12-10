@@ -7,6 +7,9 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
+/**
+ * Supplies the name of the new, disabled copy of an automation.
+*/
 class CloneAutomationRequest implements AdditionalDataHolder, Parsable 
 {
     /**

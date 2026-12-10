@@ -5,6 +5,7 @@ namespace Leadping\OpenApiClient\Analytics\My;
 use Exception;
 use Http\Promise\Promise;
 use Leadping\OpenApiClient\Analytics\My\Export\ExportRequestBuilder;
+use Leadping\OpenApiClient\Analytics\My\MessageTemplates\MessageTemplatesRequestBuilder;
 use Leadping\OpenApiClient\Analytics\My\Sources\SourcesRequestBuilder;
 use Leadping\OpenApiClient\Models\CustomerAnalyticsResponse;
 use Leadping\OpenApiClient\Models\ProblemDetails;
@@ -23,6 +24,13 @@ class MyRequestBuilder extends BaseRequestBuilder
     */
     public function export(): ExportRequestBuilder {
         return new ExportRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The messageTemplates property
+    */
+    public function messageTemplates(): MessageTemplatesRequestBuilder {
+        return new MessageTemplatesRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

@@ -55,6 +55,7 @@ class LeadsRequestBuilder extends BaseRequestBuilder
                 '403' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '404' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '429' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
+                '500' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
         ];
         /** @var Promise<bool|null> $result */
         $result = $this->requestAdapter->sendPrimitiveAsync($requestInfo, 'bool', $errorMappings);
@@ -74,6 +75,7 @@ class LeadsRequestBuilder extends BaseRequestBuilder
                 '403' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '404' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '429' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
+                '500' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendCollectionAsync($requestInfo, [IdNamePair::class, 'createFromDiscriminatorValue'], $errorMappings);
     }

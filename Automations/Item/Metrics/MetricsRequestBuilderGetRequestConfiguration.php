@@ -29,9 +29,9 @@ class MetricsRequestBuilderGetRequestConfiguration extends BaseRequestConfigurat
 
     /**
      * Instantiates a new MetricsRequestBuilderGetQueryParameters.
-     * @param Date|null $end 
-     * @param Date|null $start 
-     * @param string|null $timeZoneId 
+     * @param Date|null $end The last local reporting date.
+     * @param Date|null $start The first local reporting date.
+     * @param string|null $timeZoneId The time zone used to group runs into calendar days.
      * @return MetricsRequestBuilderGetQueryParameters
     */
     public static function createQueryParameters(?Date $end = null, ?Date $start = null, ?string $timeZoneId = null): MetricsRequestBuilderGetQueryParameters {

@@ -32,8 +32,8 @@ class CloneRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * The newly created, disabled copy of the automation.
-     * @param CloneAutomationRequest $body The request body
+     * The Location header identifies the new workflow. Enable it separately when it is ready to run.
+     * @param CloneAutomationRequest $body Supplies the name of the new, disabled copy of an automation.
      * @param CloneRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<AutomationResponse|null>
      * @throws Exception
@@ -41,16 +41,20 @@ class CloneRequestBuilder extends BaseRequestBuilder
     public function post(CloneAutomationRequest $body, ?CloneRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
         $errorMappings = [
+                '400' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '401' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '403' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
+                '404' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
+                '415' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '429' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
+                '500' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [AutomationResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**
-     * The newly created, disabled copy of the automation.
-     * @param CloneAutomationRequest $body The request body
+     * The Location header identifies the new workflow. Enable it separately when it is ready to run.
+     * @param CloneAutomationRequest $body Supplies the name of the new, disabled copy of an automation.
      * @param CloneRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
@@ -63,7 +67,7 @@ class CloneRequestBuilder extends BaseRequestBuilder
             $requestInfo->addHeaders($requestConfiguration->headers);
             $requestInfo->addRequestOptions(...$requestConfiguration->options);
         }
-        $requestInfo->tryAddHeader('Accept', "text/plain;q=0.9");
+        $requestInfo->tryAddHeader('Accept', "application/json");
         $requestInfo->setContentFromParsable($this->requestAdapter, "application/json", $body);
         return $requestInfo;
     }

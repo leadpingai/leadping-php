@@ -54,6 +54,11 @@ class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
     private ?string $id = null;
     
     /**
+     * @var string|null $messageTemplateId Organization message template used for this SMS.
+    */
+    private ?string $messageTemplateId = null;
+    
+    /**
      * @var DateTime|null $nextRetryAt UTC timestamp when Leadping will retry this automation action run record.
     */
     private ?DateTime $nextRetryAt = null;
@@ -189,6 +194,7 @@ class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
             'failedAt' => fn(ParseNode $n) => $o->setFailedAt($n->getDateTimeValue()),
             'failureCode' => fn(ParseNode $n) => $o->setFailureCode($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+            'messageTemplateId' => fn(ParseNode $n) => $o->setMessageTemplateId($n->getStringValue()),
             'nextRetryAt' => fn(ParseNode $n) => $o->setNextRetryAt($n->getDateTimeValue()),
             'order' => fn(ParseNode $n) => $o->setOrder($n->getIntegerValue()),
             'processingAttempts' => fn(ParseNode $n) => $o->setProcessingAttempts($n->getIntegerValue()),
@@ -208,6 +214,14 @@ class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
     */
     public function getId(): ?string {
         return $this->id;
+    }
+
+    /**
+     * Gets the messageTemplateId property value. Organization message template used for this SMS.
+     * @return string|null
+    */
+    public function getMessageTemplateId(): ?string {
+        return $this->messageTemplateId;
     }
 
     /**
@@ -302,6 +316,7 @@ class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
         $writer->writeDateTimeValue('failedAt', $this->getFailedAt());
         $writer->writeStringValue('failureCode', $this->getFailureCode());
         $writer->writeStringValue('id', $this->getId());
+        $writer->writeStringValue('messageTemplateId', $this->getMessageTemplateId());
         $writer->writeDateTimeValue('nextRetryAt', $this->getNextRetryAt());
         $writer->writeIntegerValue('order', $this->getOrder());
         $writer->writeIntegerValue('processingAttempts', $this->getProcessingAttempts());
@@ -377,6 +392,14 @@ class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
     */
     public function setId(?string $value): void {
         $this->id = $value;
+    }
+
+    /**
+     * Sets the messageTemplateId property value. Organization message template used for this SMS.
+     * @param string|null $value Value to set for the messageTemplateId property.
+    */
+    public function setMessageTemplateId(?string $value): void {
+        $this->messageTemplateId = $value;
     }
 
     /**

@@ -40,6 +40,11 @@ class SendSmsRequest implements AdditionalDataHolder, Parsable
     private ?array $mediaUrls = null;
     
     /**
+     * @var string|null $messageTemplateId Last message template inserted into the outgoing draft.
+    */
+    private ?string $messageTemplateId = null;
+    
+    /**
      * @var string|null $outboundIdempotencyKey Idempotency key used to prevent duplicate outbound delivery.
     */
     private ?string $outboundIdempotencyKey = null;
@@ -132,6 +137,7 @@ class SendSmsRequest implements AdditionalDataHolder, Parsable
                 /** @var array<string>|null $val */
                 $this->setMediaUrls($val);
             },
+            'messageTemplateId' => fn(ParseNode $n) => $o->setMessageTemplateId($n->getStringValue()),
             'outboundIdempotencyKey' => fn(ParseNode $n) => $o->setOutboundIdempotencyKey($n->getStringValue()),
             'replyVersion' => fn(ParseNode $n) => $o->setReplyVersion($n->getIntegerValue()),
             'scheduledFor' => fn(ParseNode $n) => $o->setScheduledFor($n->getDateTimeValue()),
@@ -156,6 +162,14 @@ class SendSmsRequest implements AdditionalDataHolder, Parsable
     */
     public function getMediaUrls(): ?array {
         return $this->mediaUrls;
+    }
+
+    /**
+     * Gets the messageTemplateId property value. Last message template inserted into the outgoing draft.
+     * @return string|null
+    */
+    public function getMessageTemplateId(): ?string {
+        return $this->messageTemplateId;
     }
 
     /**
@@ -223,6 +237,7 @@ class SendSmsRequest implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('conversationId', $this->getConversationId());
         $writer->writeStringValue('fromPhoneNumberId', $this->getFromPhoneNumberId());
         $writer->writeCollectionOfPrimitiveValues('mediaUrls', $this->getMediaUrls());
+        $writer->writeStringValue('messageTemplateId', $this->getMessageTemplateId());
         $writer->writeStringValue('outboundIdempotencyKey', $this->getOutboundIdempotencyKey());
         $writer->writeIntegerValue('replyVersion', $this->getReplyVersion());
         $writer->writeDateTimeValue('scheduledFor', $this->getScheduledFor());
@@ -271,6 +286,14 @@ class SendSmsRequest implements AdditionalDataHolder, Parsable
     */
     public function setMediaUrls(?array $value): void {
         $this->mediaUrls = $value;
+    }
+
+    /**
+     * Sets the messageTemplateId property value. Last message template inserted into the outgoing draft.
+     * @param string|null $value Value to set for the messageTemplateId property.
+    */
+    public function setMessageTemplateId(?string $value): void {
+        $this->messageTemplateId = $value;
     }
 
     /**

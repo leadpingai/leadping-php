@@ -46,6 +46,7 @@ class DeclineRequestBuilder extends BaseRequestBuilder
                 '409' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '415' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '429' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
+                '500' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '503' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
         ];
         /** @var Promise<StreamInterface|null> $result */

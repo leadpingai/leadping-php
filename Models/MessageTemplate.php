@@ -2,6 +2,7 @@
 
 namespace Leadping\OpenApiClient\Models;
 
+use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
@@ -23,6 +24,11 @@ class MessageTemplate implements AdditionalDataHolder, Parsable
     private ?string $body = null;
     
     /**
+     * @var DateTime|null $createdAt UTC time when this template was created.
+    */
+    private ?DateTime $createdAt = null;
+    
+    /**
      * @var bool|null $enabled Whether the message template is enabled.
     */
     private ?bool $enabled = null;
@@ -36,6 +42,11 @@ class MessageTemplate implements AdditionalDataHolder, Parsable
      * @var string|null $name Name for the message template.
     */
     private ?string $name = null;
+    
+    /**
+     * @var DateTime|null $updatedAt UTC time of the most recent change to the name, message, or enabled state.
+    */
+    private ?DateTime $updatedAt = null;
     
     /**
      * Instantiates a new MessageTemplate and sets the default values.
@@ -70,6 +81,14 @@ class MessageTemplate implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the createdAt property value. UTC time when this template was created.
+     * @return DateTime|null
+    */
+    public function getCreatedAt(): ?DateTime {
+        return $this->createdAt;
+    }
+
+    /**
      * Gets the enabled property value. Whether the message template is enabled.
      * @return bool|null
     */
@@ -85,9 +104,11 @@ class MessageTemplate implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'body' => fn(ParseNode $n) => $o->setBody($n->getStringValue()),
+            'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
             'enabled' => fn(ParseNode $n) => $o->setEnabled($n->getBooleanValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
+            'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
         ];
     }
 
@@ -108,14 +129,24 @@ class MessageTemplate implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the updatedAt property value. UTC time of the most recent change to the name, message, or enabled state.
+     * @return DateTime|null
+    */
+    public function getUpdatedAt(): ?DateTime {
+        return $this->updatedAt;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('body', $this->getBody());
+        $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
         $writer->writeBooleanValue('enabled', $this->getEnabled());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('name', $this->getName());
+        $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -133,6 +164,14 @@ class MessageTemplate implements AdditionalDataHolder, Parsable
     */
     public function setBody(?string $value): void {
         $this->body = $value;
+    }
+
+    /**
+     * Sets the createdAt property value. UTC time when this template was created.
+     * @param DateTime|null $value Value to set for the createdAt property.
+    */
+    public function setCreatedAt(?DateTime $value): void {
+        $this->createdAt = $value;
     }
 
     /**
@@ -157,6 +196,14 @@ class MessageTemplate implements AdditionalDataHolder, Parsable
     */
     public function setName(?string $value): void {
         $this->name = $value;
+    }
+
+    /**
+     * Sets the updatedAt property value. UTC time of the most recent change to the name, message, or enabled state.
+     * @param DateTime|null $value Value to set for the updatedAt property.
+    */
+    public function setUpdatedAt(?DateTime $value): void {
+        $this->updatedAt = $value;
     }
 
 }

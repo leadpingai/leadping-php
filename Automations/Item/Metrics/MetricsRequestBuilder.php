@@ -31,7 +31,7 @@ class MetricsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Daily execution metrics grouped by date in the requested time zone.
+     * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
      * @param MetricsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<array<AutomationMetricsDay>|null>
      * @throws Exception
@@ -39,15 +39,18 @@ class MetricsRequestBuilder extends BaseRequestBuilder
     public function get(?MetricsRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
         $errorMappings = [
+                '400' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '401' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '403' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
+                '404' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '429' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
+                '500' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendCollectionAsync($requestInfo, [AutomationMetricsDay::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**
-     * Daily execution metrics grouped by date in the requested time zone.
+     * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
      * @param MetricsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
@@ -63,7 +66,7 @@ class MetricsRequestBuilder extends BaseRequestBuilder
             }
             $requestInfo->addRequestOptions(...$requestConfiguration->options);
         }
-        $requestInfo->tryAddHeader('Accept', "text/plain;q=0.9");
+        $requestInfo->tryAddHeader('Accept', "application/json");
         return $requestInfo;
     }
 

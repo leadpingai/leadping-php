@@ -8,6 +8,9 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
+/**
+ * Schedules or clears a call retry for a conversation.
+*/
 class CallRetryRequest implements AdditionalDataHolder, Parsable 
 {
     /**

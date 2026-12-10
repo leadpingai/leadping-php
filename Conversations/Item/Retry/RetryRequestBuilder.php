@@ -32,7 +32,7 @@ class RetryRequestBuilder extends BaseRequestBuilder
 
     /**
      * Set the next manual call time for a Leadping conversation. The update applies only if the retry time still matches the one you last saw.
-     * @param CallRetryRequest $body The request body
+     * @param CallRetryRequest $body Schedules or clears a call retry for a conversation.
      * @param RetryRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<bool|null>
      * @throws Exception
@@ -46,6 +46,7 @@ class RetryRequestBuilder extends BaseRequestBuilder
                 '409' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '415' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
                 '429' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
+                '500' => [ProblemDetails::class, 'createFromDiscriminatorValue'],
         ];
         /** @var Promise<bool|null> $result */
         $result = $this->requestAdapter->sendPrimitiveAsync($requestInfo, 'bool', $errorMappings);
@@ -54,7 +55,7 @@ class RetryRequestBuilder extends BaseRequestBuilder
 
     /**
      * Set the next manual call time for a Leadping conversation. The update applies only if the retry time still matches the one you last saw.
-     * @param CallRetryRequest $body The request body
+     * @param CallRetryRequest $body Schedules or clears a call retry for a conversation.
      * @param RetryRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
