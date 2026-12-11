@@ -37,7 +37,7 @@ class SmsRequestBuilder extends BaseRequestBuilder
     
     /**
      * Gets an item from the Leadping/OpenApiClient.sms.item collection
-     * @param string $smsEventId The SMS event identifier.
+     * @param string $smsEventId Unique identifier of the item
      * @return WithSmsEventItemRequestBuilder
     */
     public function bySmsEventId(string $smsEventId): WithSmsEventItemRequestBuilder {

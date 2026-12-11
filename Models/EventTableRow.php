@@ -69,6 +69,11 @@ class EventTableRow implements AdditionalDataHolder, Parsable
     private ?DateTime $blockedAt = null;
     
     /**
+     * @var string|null $callRecordingFileId Archived conversation audio available through the protected files endpoint.
+    */
+    private ?string $callRecordingFileId = null;
+    
+    /**
      * @var string|null $campaignId Messaging campaign identifier associated with this event timeline table row.
     */
     private ?string $campaignId = null;
@@ -418,6 +423,14 @@ class EventTableRow implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the callRecordingFileId property value. Archived conversation audio available through the protected files endpoint.
+     * @return string|null
+    */
+    public function getCallRecordingFileId(): ?string {
+        return $this->callRecordingFileId;
+    }
+
+    /**
      * Gets the campaignId property value. Messaging campaign identifier associated with this event timeline table row.
      * @return string|null
     */
@@ -562,6 +575,7 @@ class EventTableRow implements AdditionalDataHolder, Parsable
             'billableAmount' => fn(ParseNode $n) => $o->setBillableAmount($n->getFloatValue()),
             'billingStatus' => fn(ParseNode $n) => $o->setBillingStatus($n->getStringValue()),
             'blockedAt' => fn(ParseNode $n) => $o->setBlockedAt($n->getDateTimeValue()),
+            'callRecordingFileId' => fn(ParseNode $n) => $o->setCallRecordingFileId($n->getStringValue()),
             'campaignId' => fn(ParseNode $n) => $o->setCampaignId($n->getStringValue()),
             'canceledAt' => fn(ParseNode $n) => $o->setCanceledAt($n->getDateTimeValue()),
             'cancelReason' => fn(ParseNode $n) => $o->setCancelReason($n->getStringValue()),
@@ -893,6 +907,7 @@ class EventTableRow implements AdditionalDataHolder, Parsable
         $writer->writeFloatValue('billableAmount', $this->getBillableAmount());
         $writer->writeStringValue('billingStatus', $this->getBillingStatus());
         $writer->writeDateTimeValue('blockedAt', $this->getBlockedAt());
+        $writer->writeStringValue('callRecordingFileId', $this->getCallRecordingFileId());
         $writer->writeStringValue('campaignId', $this->getCampaignId());
         $writer->writeDateTimeValue('canceledAt', $this->getCanceledAt());
         $writer->writeStringValue('cancelReason', $this->getCancelReason());
@@ -1031,6 +1046,14 @@ class EventTableRow implements AdditionalDataHolder, Parsable
     */
     public function setBlockedAt(?DateTime $value): void {
         $this->blockedAt = $value;
+    }
+
+    /**
+     * Sets the callRecordingFileId property value. Archived conversation audio available through the protected files endpoint.
+     * @param string|null $value Value to set for the callRecordingFileId property.
+    */
+    public function setCallRecordingFileId(?string $value): void {
+        $this->callRecordingFileId = $value;
     }
 
     /**

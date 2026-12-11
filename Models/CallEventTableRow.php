@@ -49,9 +49,24 @@ class CallEventTableRow implements AdditionalDataHolder, Parsable
     private ?string $billingStatus = null;
     
     /**
+     * @var string|null $callAnalysis The callAnalysis property
+    */
+    private ?string $callAnalysis = null;
+    
+    /**
      * @var string|null $callerId Caller ID phone number presented during the outbound call.
     */
     private ?string $callerId = null;
+    
+    /**
+     * @var string|null $callRecordingFileId The callRecordingFileId property
+    */
+    private ?string $callRecordingFileId = null;
+    
+    /**
+     * @var bool|null $callTranscriptionEnabled The callTranscriptionEnabled property
+    */
+    private ?bool $callTranscriptionEnabled = null;
     
     /**
      * @var array<CommunicationConsoleEntry>|null $consoleEntries Ordered diagnostic entries recorded while Leadping processed this call.
@@ -159,6 +174,21 @@ class CallEventTableRow implements AdditionalDataHolder, Parsable
     private ?string $toPhoneNumber = null;
     
     /**
+     * @var string|null $transcript The transcript property
+    */
+    private ?string $transcript = null;
+    
+    /**
+     * @var array<CallTranscriptTurn>|null $transcriptTurns The transcriptTurns property
+    */
+    private ?array $transcriptTurns = null;
+    
+    /**
+     * @var bool|null $transcriptUnavailable The transcriptUnavailable property
+    */
+    private ?bool $transcriptUnavailable = null;
+    
+    /**
      * @var string|null $user User summary connected to this call event table row.
     */
     private ?string $user = null;
@@ -256,11 +286,35 @@ class CallEventTableRow implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the callAnalysis property value. The callAnalysis property
+     * @return string|null
+    */
+    public function getCallAnalysis(): ?string {
+        return $this->callAnalysis;
+    }
+
+    /**
      * Gets the callerId property value. Caller ID phone number presented during the outbound call.
      * @return string|null
     */
     public function getCallerId(): ?string {
         return $this->callerId;
+    }
+
+    /**
+     * Gets the callRecordingFileId property value. The callRecordingFileId property
+     * @return string|null
+    */
+    public function getCallRecordingFileId(): ?string {
+        return $this->callRecordingFileId;
+    }
+
+    /**
+     * Gets the callTranscriptionEnabled property value. The callTranscriptionEnabled property
+     * @return bool|null
+    */
+    public function getCallTranscriptionEnabled(): ?bool {
+        return $this->callTranscriptionEnabled;
     }
 
     /**
@@ -332,7 +386,10 @@ class CallEventTableRow implements AdditionalDataHolder, Parsable
             'billableAmount' => fn(ParseNode $n) => $o->setBillableAmount($n->getFloatValue()),
             'billableSeconds' => fn(ParseNode $n) => $o->setBillableSeconds($n->getIntegerValue()),
             'billingStatus' => fn(ParseNode $n) => $o->setBillingStatus($n->getStringValue()),
+            'callAnalysis' => fn(ParseNode $n) => $o->setCallAnalysis($n->getStringValue()),
             'callerId' => fn(ParseNode $n) => $o->setCallerId($n->getStringValue()),
+            'callRecordingFileId' => fn(ParseNode $n) => $o->setCallRecordingFileId($n->getStringValue()),
+            'callTranscriptionEnabled' => fn(ParseNode $n) => $o->setCallTranscriptionEnabled($n->getBooleanValue()),
             'consoleEntries' => fn(ParseNode $n) => $o->setConsoleEntries($n->getCollectionOfObjectValues([CommunicationConsoleEntry::class, 'createFromDiscriminatorValue'])),
             'conversationId' => fn(ParseNode $n) => $o->setConversationId($n->getStringValue()),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
@@ -354,6 +411,9 @@ class CallEventTableRow implements AdditionalDataHolder, Parsable
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(CallEventTableRow_status::class)),
             'statusReason' => fn(ParseNode $n) => $o->setStatusReason($n->getStringValue()),
             'toPhoneNumber' => fn(ParseNode $n) => $o->setToPhoneNumber($n->getStringValue()),
+            'transcript' => fn(ParseNode $n) => $o->setTranscript($n->getStringValue()),
+            'transcriptTurns' => fn(ParseNode $n) => $o->setTranscriptTurns($n->getCollectionOfObjectValues([CallTranscriptTurn::class, 'createFromDiscriminatorValue'])),
+            'transcriptUnavailable' => fn(ParseNode $n) => $o->setTranscriptUnavailable($n->getBooleanValue()),
             'user' => fn(ParseNode $n) => $o->setUser($n->getStringValue()),
             'userEmail' => fn(ParseNode $n) => $o->setUserEmail($n->getStringValue()),
             'userId' => fn(ParseNode $n) => $o->setUserId($n->getStringValue()),
@@ -475,6 +535,30 @@ class CallEventTableRow implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the transcript property value. The transcript property
+     * @return string|null
+    */
+    public function getTranscript(): ?string {
+        return $this->transcript;
+    }
+
+    /**
+     * Gets the transcriptTurns property value. The transcriptTurns property
+     * @return array<CallTranscriptTurn>|null
+    */
+    public function getTranscriptTurns(): ?array {
+        return $this->transcriptTurns;
+    }
+
+    /**
+     * Gets the transcriptUnavailable property value. The transcriptUnavailable property
+     * @return bool|null
+    */
+    public function getTranscriptUnavailable(): ?bool {
+        return $this->transcriptUnavailable;
+    }
+
+    /**
      * Gets the user property value. User summary connected to this call event table row.
      * @return string|null
     */
@@ -525,7 +609,10 @@ class CallEventTableRow implements AdditionalDataHolder, Parsable
         $writer->writeFloatValue('billableAmount', $this->getBillableAmount());
         $writer->writeIntegerValue('billableSeconds', $this->getBillableSeconds());
         $writer->writeStringValue('billingStatus', $this->getBillingStatus());
+        $writer->writeStringValue('callAnalysis', $this->getCallAnalysis());
         $writer->writeStringValue('callerId', $this->getCallerId());
+        $writer->writeStringValue('callRecordingFileId', $this->getCallRecordingFileId());
+        $writer->writeBooleanValue('callTranscriptionEnabled', $this->getCallTranscriptionEnabled());
         $writer->writeCollectionOfObjectValues('consoleEntries', $this->getConsoleEntries());
         $writer->writeStringValue('conversationId', $this->getConversationId());
         $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
@@ -547,6 +634,9 @@ class CallEventTableRow implements AdditionalDataHolder, Parsable
         $writer->writeEnumValue('status', $this->getStatus());
         $writer->writeStringValue('statusReason', $this->getStatusReason());
         $writer->writeStringValue('toPhoneNumber', $this->getToPhoneNumber());
+        $writer->writeStringValue('transcript', $this->getTranscript());
+        $writer->writeCollectionOfObjectValues('transcriptTurns', $this->getTranscriptTurns());
+        $writer->writeBooleanValue('transcriptUnavailable', $this->getTranscriptUnavailable());
         $writer->writeStringValue('user', $this->getUser());
         $writer->writeStringValue('userEmail', $this->getUserEmail());
         $writer->writeStringValue('userId', $this->getUserId());
@@ -612,11 +702,35 @@ class CallEventTableRow implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the callAnalysis property value. The callAnalysis property
+     * @param string|null $value Value to set for the callAnalysis property.
+    */
+    public function setCallAnalysis(?string $value): void {
+        $this->callAnalysis = $value;
+    }
+
+    /**
      * Sets the callerId property value. Caller ID phone number presented during the outbound call.
      * @param string|null $value Value to set for the callerId property.
     */
     public function setCallerId(?string $value): void {
         $this->callerId = $value;
+    }
+
+    /**
+     * Sets the callRecordingFileId property value. The callRecordingFileId property
+     * @param string|null $value Value to set for the callRecordingFileId property.
+    */
+    public function setCallRecordingFileId(?string $value): void {
+        $this->callRecordingFileId = $value;
+    }
+
+    /**
+     * Sets the callTranscriptionEnabled property value. The callTranscriptionEnabled property
+     * @param bool|null $value Value to set for the callTranscriptionEnabled property.
+    */
+    public function setCallTranscriptionEnabled(?bool $value): void {
+        $this->callTranscriptionEnabled = $value;
     }
 
     /**
@@ -785,6 +899,30 @@ class CallEventTableRow implements AdditionalDataHolder, Parsable
     */
     public function setToPhoneNumber(?string $value): void {
         $this->toPhoneNumber = $value;
+    }
+
+    /**
+     * Sets the transcript property value. The transcript property
+     * @param string|null $value Value to set for the transcript property.
+    */
+    public function setTranscript(?string $value): void {
+        $this->transcript = $value;
+    }
+
+    /**
+     * Sets the transcriptTurns property value. The transcriptTurns property
+     * @param array<CallTranscriptTurn>|null $value Value to set for the transcriptTurns property.
+    */
+    public function setTranscriptTurns(?array $value): void {
+        $this->transcriptTurns = $value;
+    }
+
+    /**
+     * Sets the transcriptUnavailable property value. The transcriptUnavailable property
+     * @param bool|null $value Value to set for the transcriptUnavailable property.
+    */
+    public function setTranscriptUnavailable(?bool $value): void {
+        $this->transcriptUnavailable = $value;
     }
 
     /**

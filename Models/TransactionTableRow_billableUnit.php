@@ -11,6 +11,9 @@ class TransactionTableRow_billableUnit extends Enum {
     public const MMS_MESSAGE = "mms_message";
     public const EMAIL_MESSAGE = "email_message";
     public const VOICE_MINUTE = "voice_minute";
+    public const CALL_ANALYSIS = "call_analysis";
+    public const CALL_RECORDING_MINUTE = "call_recording_minute";
+    public const CALL_TRANSCRIPTION_MINUTE = "call_transcription_minute";
     public const CALL_ATTEMPT = "call_attempt";
     public const PHONE_NUMBER_MONTH = "phone_number_month";
     public const WARMUP_SMS_SEGMENT = "warmup_sms_segment";

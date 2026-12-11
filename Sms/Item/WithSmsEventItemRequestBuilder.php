@@ -3,6 +3,7 @@
 namespace Leadping\OpenApiClient\Sms\Item;
 
 use Leadping\OpenApiClient\Sms\Item\Cancel\CancelRequestBuilder;
+use Leadping\OpenApiClient\Sms\Item\Rewrite\RewriteRequestBuilder;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 
@@ -16,6 +17,13 @@ class WithSmsEventItemRequestBuilder extends BaseRequestBuilder
     */
     public function cancel(): CancelRequestBuilder {
         return new CancelRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The rewrite property
+    */
+    public function rewrite(): RewriteRequestBuilder {
+        return new RewriteRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

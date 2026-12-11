@@ -105,6 +105,11 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
     private ?string $calledLeadStatusId = null;
     
     /**
+     * @var OrganizationCallingSettings|null $callingSettings Organization preferences for call processing.
+    */
+    private ?OrganizationCallingSettings $callingSettings = null;
+    
+    /**
      * @var OrganizationResponse_compliancePolicy|null $compliancePolicy Describes organization compliance policy data used in Leadping API requests and responses.
     */
     private ?OrganizationResponse_compliancePolicy $compliancePolicy = null;
@@ -415,6 +420,14 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the callingSettings property value. Organization preferences for call processing.
+     * @return OrganizationCallingSettings|null
+    */
+    public function getCallingSettings(): ?OrganizationCallingSettings {
+        return $this->callingSettings;
+    }
+
+    /**
      * Gets the compliancePolicy property value. Describes organization compliance policy data used in Leadping API requests and responses.
      * @return OrganizationResponse_compliancePolicy|null
     */
@@ -510,6 +523,7 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
             'billingState' => fn(ParseNode $n) => $o->setBillingState($n->getObjectValue([OrganizationResponse_billingState::class, 'createFromDiscriminatorValue'])),
             'billingTaxId' => fn(ParseNode $n) => $o->setBillingTaxId($n->getStringValue()),
             'calledLeadStatusId' => fn(ParseNode $n) => $o->setCalledLeadStatusId($n->getStringValue()),
+            'callingSettings' => fn(ParseNode $n) => $o->setCallingSettings($n->getObjectValue([OrganizationCallingSettings::class, 'createFromDiscriminatorValue'])),
             'compliancePolicy' => fn(ParseNode $n) => $o->setCompliancePolicy($n->getObjectValue([OrganizationResponse_compliancePolicy::class, 'createFromDiscriminatorValue'])),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
@@ -761,6 +775,7 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
         $writer->writeObjectValue('billingState', $this->getBillingState());
         $writer->writeStringValue('billingTaxId', $this->getBillingTaxId());
         $writer->writeStringValue('calledLeadStatusId', $this->getCalledLeadStatusId());
+        $writer->writeObjectValue('callingSettings', $this->getCallingSettings());
         $writer->writeObjectValue('compliancePolicy', $this->getCompliancePolicy());
         $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('description', $this->getDescription());
@@ -936,6 +951,14 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
     */
     public function setCalledLeadStatusId(?string $value): void {
         $this->calledLeadStatusId = $value;
+    }
+
+    /**
+     * Sets the callingSettings property value. Organization preferences for call processing.
+     * @param OrganizationCallingSettings|null $value Value to set for the callingSettings property.
+    */
+    public function setCallingSettings(?OrganizationCallingSettings $value): void {
+        $this->callingSettings = $value;
     }
 
     /**

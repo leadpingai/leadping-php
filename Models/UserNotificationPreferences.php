@@ -170,6 +170,11 @@ class UserNotificationPreferences implements AdditionalDataHolder, Parsable
     private ?string $quietHoursTimeZoneId = null;
     
     /**
+     * @var bool|null $showLiveCaptions Show live captions by default when this user views a transcribed call.
+    */
+    private ?bool $showLiveCaptions = null;
+    
+    /**
      * @var UserNotificationPreferences_smsConsentCertificate|null $smsConsentCertificate Describes Leadping Consent certificate data used in Leadping API requests and responses.
     */
     private ?UserNotificationPreferences_smsConsentCertificate $smsConsentCertificate = null;
@@ -370,6 +375,7 @@ class UserNotificationPreferences implements AdditionalDataHolder, Parsable
             'quietHoursQueueEnabled' => fn(ParseNode $n) => $o->setQuietHoursQueueEnabled($n->getBooleanValue()),
             'quietHoursStart' => fn(ParseNode $n) => $o->setQuietHoursStart($n->getTimeValue()),
             'quietHoursTimeZoneId' => fn(ParseNode $n) => $o->setQuietHoursTimeZoneId($n->getStringValue()),
+            'showLiveCaptions' => fn(ParseNode $n) => $o->setShowLiveCaptions($n->getBooleanValue()),
             'smsConsentCertificate' => fn(ParseNode $n) => $o->setSmsConsentCertificate($n->getObjectValue([UserNotificationPreferences_smsConsentCertificate::class, 'createFromDiscriminatorValue'])),
             'smsConsentOptedIn' => fn(ParseNode $n) => $o->setSmsConsentOptedIn($n->getBooleanValue()),
             'smsConsentUpdatedAt' => fn(ParseNode $n) => $o->setSmsConsentUpdatedAt($n->getDateTimeValue()),
@@ -546,6 +552,14 @@ class UserNotificationPreferences implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the showLiveCaptions property value. Show live captions by default when this user views a transcribed call.
+     * @return bool|null
+    */
+    public function getShowLiveCaptions(): ?bool {
+        return $this->showLiveCaptions;
+    }
+
+    /**
      * Gets the smsConsentCertificate property value. Describes Leadping Consent certificate data used in Leadping API requests and responses.
      * @return UserNotificationPreferences_smsConsentCertificate|null
     */
@@ -676,6 +690,7 @@ class UserNotificationPreferences implements AdditionalDataHolder, Parsable
         $writer->writeBooleanValue('quietHoursQueueEnabled', $this->getQuietHoursQueueEnabled());
         $writer->writeTimeValue('quietHoursStart', $this->getQuietHoursStart());
         $writer->writeStringValue('quietHoursTimeZoneId', $this->getQuietHoursTimeZoneId());
+        $writer->writeBooleanValue('showLiveCaptions', $this->getShowLiveCaptions());
         $writer->writeObjectValue('smsConsentCertificate', $this->getSmsConsentCertificate());
         $writer->writeBooleanValue('smsConsentOptedIn', $this->getSmsConsentOptedIn());
         $writer->writeDateTimeValue('smsConsentUpdatedAt', $this->getSmsConsentUpdatedAt());
@@ -937,6 +952,14 @@ class UserNotificationPreferences implements AdditionalDataHolder, Parsable
     */
     public function setQuietHoursTimeZoneId(?string $value): void {
         $this->quietHoursTimeZoneId = $value;
+    }
+
+    /**
+     * Sets the showLiveCaptions property value. Show live captions by default when this user views a transcribed call.
+     * @param bool|null $value Value to set for the showLiveCaptions property.
+    */
+    public function setShowLiveCaptions(?bool $value): void {
+        $this->showLiveCaptions = $value;
     }
 
     /**
