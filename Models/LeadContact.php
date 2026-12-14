@@ -53,7 +53,7 @@ class LeadContact implements AdditionalDataHolder, Parsable
     private ?LeadContact_streetAddress $streetAddress = null;
     
     /**
-     * @var string|null $timeZoneId IANA or Windows time zone identifier used for local scheduling and reporting.
+     * @var string|null $timeZoneId IANA time zone identifier used for local scheduling and reporting.
     */
     private ?string $timeZoneId = null;
     
@@ -156,7 +156,7 @@ class LeadContact implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the timeZoneId property value. IANA or Windows time zone identifier used for local scheduling and reporting.
+     * Gets the timeZoneId property value. IANA time zone identifier used for local scheduling and reporting.
      * @return string|null
     */
     public function getTimeZoneId(): ?string {
@@ -244,7 +244,7 @@ class LeadContact implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the timeZoneId property value. IANA or Windows time zone identifier used for local scheduling and reporting.
+     * Sets the timeZoneId property value. IANA time zone identifier used for local scheduling and reporting.
      * @param string|null $value Value to set for the timeZoneId property.
     */
     public function setTimeZoneId(?string $value): void {

@@ -44,6 +44,11 @@ class EventTableRow implements AdditionalDataHolder, Parsable
     private ?string $automationName = null;
     
     /**
+     * @var string|null $automationOutcome Customer-visible outcome of the associated automation run.
+    */
+    private ?string $automationOutcome = null;
+    
+    /**
      * @var string|null $automationRunId Automation run ID opened from this automation event.
     */
     private ?string $automationRunId = null;
@@ -182,6 +187,11 @@ class EventTableRow implements AdditionalDataHolder, Parsable
      * @var bool|null $isDemo Whether this record belongs to demo data.
     */
     private ?bool $isDemo = null;
+    
+    /**
+     * @var bool|null $isDuplicateSubmission Whether another submission matched this existing lead.
+    */
+    private ?bool $isDuplicateSubmission = null;
     
     /**
      * @var string|null $leadId Lead ID associated with this timeline event.
@@ -383,6 +393,14 @@ class EventTableRow implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the automationOutcome property value. Customer-visible outcome of the associated automation run.
+     * @return string|null
+    */
+    public function getAutomationOutcome(): ?string {
+        return $this->automationOutcome;
+    }
+
+    /**
      * Gets the automationRunId property value. Automation run ID opened from this automation event.
      * @return string|null
     */
@@ -570,6 +588,7 @@ class EventTableRow implements AdditionalDataHolder, Parsable
             'actorLeadId' => fn(ParseNode $n) => $o->setActorLeadId($n->getStringValue()),
             'actorUserId' => fn(ParseNode $n) => $o->setActorUserId($n->getStringValue()),
             'automationName' => fn(ParseNode $n) => $o->setAutomationName($n->getStringValue()),
+            'automationOutcome' => fn(ParseNode $n) => $o->setAutomationOutcome($n->getStringValue()),
             'automationRunId' => fn(ParseNode $n) => $o->setAutomationRunId($n->getStringValue()),
             'automationTextFailure' => fn(ParseNode $n) => $o->setAutomationTextFailure($n->getStringValue()),
             'billableAmount' => fn(ParseNode $n) => $o->setBillableAmount($n->getFloatValue()),
@@ -598,6 +617,7 @@ class EventTableRow implements AdditionalDataHolder, Parsable
             'isAutomated' => fn(ParseNode $n) => $o->setIsAutomated($n->getBooleanValue()),
             'isBudgetDelayed' => fn(ParseNode $n) => $o->setIsBudgetDelayed($n->getBooleanValue()),
             'isDemo' => fn(ParseNode $n) => $o->setIsDemo($n->getBooleanValue()),
+            'isDuplicateSubmission' => fn(ParseNode $n) => $o->setIsDuplicateSubmission($n->getBooleanValue()),
             'leadId' => fn(ParseNode $n) => $o->setLeadId($n->getStringValue()),
             'media' => fn(ParseNode $n) => $o->setMedia($n->getCollectionOfObjectValues([MessageMediaAttachment::class, 'createFromDiscriminatorValue'])),
             'nextRetryAt' => fn(ParseNode $n) => $o->setNextRetryAt($n->getDateTimeValue()),
@@ -674,6 +694,14 @@ class EventTableRow implements AdditionalDataHolder, Parsable
     */
     public function getIsDemo(): ?bool {
         return $this->isDemo;
+    }
+
+    /**
+     * Gets the isDuplicateSubmission property value. Whether another submission matched this existing lead.
+     * @return bool|null
+    */
+    public function getIsDuplicateSubmission(): ?bool {
+        return $this->isDuplicateSubmission;
     }
 
     /**
@@ -902,6 +930,7 @@ class EventTableRow implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('actorLeadId', $this->getActorLeadId());
         $writer->writeStringValue('actorUserId', $this->getActorUserId());
         $writer->writeStringValue('automationName', $this->getAutomationName());
+        $writer->writeStringValue('automationOutcome', $this->getAutomationOutcome());
         $writer->writeStringValue('automationRunId', $this->getAutomationRunId());
         $writer->writeStringValue('automationTextFailure', $this->getAutomationTextFailure());
         $writer->writeFloatValue('billableAmount', $this->getBillableAmount());
@@ -930,6 +959,7 @@ class EventTableRow implements AdditionalDataHolder, Parsable
         $writer->writeBooleanValue('isAutomated', $this->getIsAutomated());
         $writer->writeBooleanValue('isBudgetDelayed', $this->getIsBudgetDelayed());
         $writer->writeBooleanValue('isDemo', $this->getIsDemo());
+        $writer->writeBooleanValue('isDuplicateSubmission', $this->getIsDuplicateSubmission());
         $writer->writeStringValue('leadId', $this->getLeadId());
         $writer->writeCollectionOfObjectValues('media', $this->getMedia());
         $writer->writeDateTimeValue('nextRetryAt', $this->getNextRetryAt());
@@ -1006,6 +1036,14 @@ class EventTableRow implements AdditionalDataHolder, Parsable
     */
     public function setAutomationName(?string $value): void {
         $this->automationName = $value;
+    }
+
+    /**
+     * Sets the automationOutcome property value. Customer-visible outcome of the associated automation run.
+     * @param string|null $value Value to set for the automationOutcome property.
+    */
+    public function setAutomationOutcome(?string $value): void {
+        $this->automationOutcome = $value;
     }
 
     /**
@@ -1230,6 +1268,14 @@ class EventTableRow implements AdditionalDataHolder, Parsable
     */
     public function setIsDemo(?bool $value): void {
         $this->isDemo = $value;
+    }
+
+    /**
+     * Sets the isDuplicateSubmission property value. Whether another submission matched this existing lead.
+     * @param bool|null $value Value to set for the isDuplicateSubmission property.
+    */
+    public function setIsDuplicateSubmission(?bool $value): void {
+        $this->isDuplicateSubmission = $value;
     }
 
     /**
