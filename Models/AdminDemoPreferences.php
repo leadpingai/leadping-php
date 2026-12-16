@@ -33,6 +33,11 @@ class AdminDemoPreferences implements AdditionalDataHolder, Parsable
     private ?bool $showOrganizationAdminControls = null;
     
     /**
+     * @var bool|null $showOverviewFinancials Whether financial metrics appear on the platform overview.
+    */
+    private ?bool $showOverviewFinancials = null;
+    
+    /**
      * Instantiates a new AdminDemoPreferences and sets the default values.
     */
     public function __construct() {
@@ -66,6 +71,7 @@ class AdminDemoPreferences implements AdditionalDataHolder, Parsable
             'showDemoData' => fn(ParseNode $n) => $o->setShowDemoData($n->getBooleanValue()),
             'showDemoMarkers' => fn(ParseNode $n) => $o->setShowDemoMarkers($n->getBooleanValue()),
             'showOrganizationAdminControls' => fn(ParseNode $n) => $o->setShowOrganizationAdminControls($n->getBooleanValue()),
+            'showOverviewFinancials' => fn(ParseNode $n) => $o->setShowOverviewFinancials($n->getBooleanValue()),
         ];
     }
 
@@ -94,6 +100,14 @@ class AdminDemoPreferences implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the showOverviewFinancials property value. Whether financial metrics appear on the platform overview.
+     * @return bool|null
+    */
+    public function getShowOverviewFinancials(): ?bool {
+        return $this->showOverviewFinancials;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -101,6 +115,7 @@ class AdminDemoPreferences implements AdditionalDataHolder, Parsable
         $writer->writeBooleanValue('showDemoData', $this->getShowDemoData());
         $writer->writeBooleanValue('showDemoMarkers', $this->getShowDemoMarkers());
         $writer->writeBooleanValue('showOrganizationAdminControls', $this->getShowOrganizationAdminControls());
+        $writer->writeBooleanValue('showOverviewFinancials', $this->getShowOverviewFinancials());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -134,6 +149,14 @@ class AdminDemoPreferences implements AdditionalDataHolder, Parsable
     */
     public function setShowOrganizationAdminControls(?bool $value): void {
         $this->showOrganizationAdminControls = $value;
+    }
+
+    /**
+     * Sets the showOverviewFinancials property value. Whether financial metrics appear on the platform overview.
+     * @param bool|null $value Value to set for the showOverviewFinancials property.
+    */
+    public function setShowOverviewFinancials(?bool $value): void {
+        $this->showOverviewFinancials = $value;
     }
 
 }
