@@ -100,6 +100,11 @@ class LeadResponse implements AdditionalDataHolder, Parsable
     private ?bool $enabled = null;
     
     /**
+     * @var bool|null $hasAdminSourceConsent Whether a platform admin approved source consent specifically for this lead and phone.
+    */
+    private ?bool $hasAdminSourceConsent = null;
+    
+    /**
      * @var bool|null $hasFileAttestation Whether the uploader attested to automated quote texts for this phone.
     */
     private ?bool $hasFileAttestation = null;
@@ -361,6 +366,7 @@ class LeadResponse implements AdditionalDataHolder, Parsable
             'deletedAt' => fn(ParseNode $n) => $o->setDeletedAt($n->getDateTimeValue()),
             'deletedByUserId' => fn(ParseNode $n) => $o->setDeletedByUserId($n->getStringValue()),
             'enabled' => fn(ParseNode $n) => $o->setEnabled($n->getBooleanValue()),
+            'hasAdminSourceConsent' => fn(ParseNode $n) => $o->setHasAdminSourceConsent($n->getBooleanValue()),
             'hasFileAttestation' => fn(ParseNode $n) => $o->setHasFileAttestation($n->getBooleanValue()),
             'hasSourceSmsConsent' => fn(ParseNode $n) => $o->setHasSourceSmsConsent($n->getBooleanValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
@@ -378,6 +384,14 @@ class LeadResponse implements AdditionalDataHolder, Parsable
             'serviceAddress' => fn(ParseNode $n) => $o->setServiceAddress($n->getObjectValue([LeadResponse_serviceAddress::class, 'createFromDiscriminatorValue'])),
             'tags' => fn(ParseNode $n) => $o->setTags($n->getCollectionOfObjectValues([TagSummary::class, 'createFromDiscriminatorValue'])),
         ];
+    }
+
+    /**
+     * Gets the hasAdminSourceConsent property value. Whether a platform admin approved source consent specifically for this lead and phone.
+     * @return bool|null
+    */
+    public function getHasAdminSourceConsent(): ?bool {
+        return $this->hasAdminSourceConsent;
     }
 
     /**
@@ -529,6 +543,7 @@ class LeadResponse implements AdditionalDataHolder, Parsable
         $writer->writeDateTimeValue('deletedAt', $this->getDeletedAt());
         $writer->writeStringValue('deletedByUserId', $this->getDeletedByUserId());
         $writer->writeBooleanValue('enabled', $this->getEnabled());
+        $writer->writeBooleanValue('hasAdminSourceConsent', $this->getHasAdminSourceConsent());
         $writer->writeBooleanValue('hasFileAttestation', $this->getHasFileAttestation());
         $writer->writeBooleanValue('hasSourceSmsConsent', $this->getHasSourceSmsConsent());
         $writer->writeStringValue('id', $this->getId());
@@ -682,6 +697,14 @@ class LeadResponse implements AdditionalDataHolder, Parsable
     */
     public function setEnabled(?bool $value): void {
         $this->enabled = $value;
+    }
+
+    /**
+     * Sets the hasAdminSourceConsent property value. Whether a platform admin approved source consent specifically for this lead and phone.
+     * @param bool|null $value Value to set for the hasAdminSourceConsent property.
+    */
+    public function setHasAdminSourceConsent(?bool $value): void {
+        $this->hasAdminSourceConsent = $value;
     }
 
     /**
