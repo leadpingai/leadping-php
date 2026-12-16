@@ -8,7 +8,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Defines the input used for change billing plan.
+ * Identifies the billing plan to apply to the organization.
 */
 class ChangeBillingPlanRequest implements AdditionalDataHolder, Parsable 
 {

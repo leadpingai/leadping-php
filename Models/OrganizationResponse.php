@@ -105,7 +105,7 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
     private ?string $calledLeadStatusId = null;
     
     /**
-     * @var OrganizationCallingSettings|null $callingSettings Organization preferences for call processing.
+     * @var OrganizationCallingSettings|null $callingSettings Organization preferences for call recording, transcription and AI summaries.
     */
     private ?OrganizationCallingSettings $callingSettings = null;
     
@@ -420,7 +420,7 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the callingSettings property value. Organization preferences for call processing.
+     * Gets the callingSettings property value. Organization preferences for call recording, transcription and AI summaries.
      * @return OrganizationCallingSettings|null
     */
     public function getCallingSettings(): ?OrganizationCallingSettings {
@@ -954,7 +954,7 @@ class OrganizationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the callingSettings property value. Organization preferences for call processing.
+     * Sets the callingSettings property value. Organization preferences for call recording, transcription and AI summaries.
      * @param OrganizationCallingSettings|null $value Value to set for the callingSettings property.
     */
     public function setCallingSettings(?OrganizationCallingSettings $value): void {

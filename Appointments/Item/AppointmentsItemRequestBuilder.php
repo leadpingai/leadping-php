@@ -7,6 +7,7 @@ use Http\Promise\Promise;
 use Leadping\OpenApiClient\Appointments\Item\Cancel\CancelRequestBuilder;
 use Leadping\OpenApiClient\Appointments\Item\Complete\CompleteRequestBuilder;
 use Leadping\OpenApiClient\Appointments\Item\Dismiss\DismissRequestBuilder;
+use Leadping\OpenApiClient\Appointments\Item\NoShow\NoShowRequestBuilder;
 use Leadping\OpenApiClient\Appointments\Item\Snooze\SnoozeRequestBuilder;
 use Leadping\OpenApiClient\Models\AppointmentRequest;
 use Leadping\OpenApiClient\Models\AppointmentResponse;
@@ -40,6 +41,13 @@ class AppointmentsItemRequestBuilder extends BaseRequestBuilder
     */
     public function dismiss(): DismissRequestBuilder {
         return new DismissRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The noShow property
+    */
+    public function noShow(): NoShowRequestBuilder {
+        return new NoShowRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

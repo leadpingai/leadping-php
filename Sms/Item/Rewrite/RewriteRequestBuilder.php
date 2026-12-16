@@ -30,7 +30,7 @@ class RewriteRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Draft a revision of a carrier-filtered outbound message.
+     * Get a suggested rewrite of an outbound SMS that the carrier filtered. Review and edit the draft before sending a new message.
      * @param RewriteRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<string|null>
      * @throws Exception
@@ -48,7 +48,7 @@ class RewriteRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Draft a revision of a carrier-filtered outbound message.
+     * Get a suggested rewrite of an outbound SMS that the carrier filtered. Review and edit the draft before sending a new message.
      * @param RewriteRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

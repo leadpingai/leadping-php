@@ -32,7 +32,7 @@ class StatusRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Sets the lead's current structured status and records the change for audit, automation, and reporting.
+     * Sets the lead's current structured status and records the status change for audit history, automation triggers and reporting.
      * @param LeadStatusChangeRequest $body Defines a lead status transition or correction, including its target status, effective time, source, and explanatory context.
      * @param StatusRequestBuilderPutRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<LeadStatusChangeResponse|null>
@@ -54,7 +54,7 @@ class StatusRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Sets the lead's current structured status and records the change for audit, automation, and reporting.
+     * Sets the lead's current structured status and records the status change for audit history, automation triggers and reporting.
      * @param LeadStatusChangeRequest $body Defines a lead status transition or correction, including its target status, effective time, source, and explanatory context.
      * @param StatusRequestBuilderPutRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

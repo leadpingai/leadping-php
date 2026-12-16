@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Describes lead data returned by Leadping.
+ * Lead contact details, source attribution and current workflow status.
 */
 class LeadResponse implements AdditionalDataHolder, Parsable 
 {
@@ -49,7 +49,7 @@ class LeadResponse implements AdditionalDataHolder, Parsable
     private ?string $assignedToUserId = null;
     
     /**
-     * @var LeadResponse_company|null $company Business represented by a lead contact.
+     * @var LeadResponse_company|null $company Business information for the company represented by a lead contact.
     */
     private ?LeadResponse_company $company = null;
     
@@ -104,7 +104,7 @@ class LeadResponse implements AdditionalDataHolder, Parsable
     private ?string $id = null;
     
     /**
-     * @var LeadResponse_inquiry|null $inquiry The service or purchase requested by a lead.
+     * @var LeadResponse_inquiry|null $inquiry Details of the service or purchase requested by a lead.
     */
     private ?LeadResponse_inquiry $inquiry = null;
     
@@ -241,7 +241,7 @@ class LeadResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the company property value. Business represented by a lead contact.
+     * Gets the company property value. Business information for the company represented by a lead contact.
      * @return LeadResponse_company|null
     */
     public function getCompany(): ?LeadResponse_company {
@@ -369,7 +369,7 @@ class LeadResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the inquiry property value. The service or purchase requested by a lead.
+     * Gets the inquiry property value. Details of the service or purchase requested by a lead.
      * @return LeadResponse_inquiry|null
     */
     public function getInquiry(): ?LeadResponse_inquiry {
@@ -567,7 +567,7 @@ class LeadResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the company property value. Business represented by a lead contact.
+     * Sets the company property value. Business information for the company represented by a lead contact.
      * @param LeadResponse_company|null $value Value to set for the company property.
     */
     public function setCompany(?LeadResponse_company $value): void {
@@ -655,7 +655,7 @@ class LeadResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the inquiry property value. The service or purchase requested by a lead.
+     * Sets the inquiry property value. Details of the service or purchase requested by a lead.
      * @param LeadResponse_inquiry|null $value Value to set for the inquiry property.
     */
     public function setInquiry(?LeadResponse_inquiry $value): void {

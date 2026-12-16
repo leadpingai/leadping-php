@@ -29,6 +29,11 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
     private ?CustomerAutomationHealth $automationHealth = null;
     
     /**
+     * @var array<AutomationMetricsRow>|null $automationMetrics Lead cohorts grouped by automation run during each intake period.
+    */
+    private ?array $automationMetrics = null;
+    
+    /**
      * @var CustomerCommunicationUsage|null $communicationUsage Aggregates an organization's SMS, MMS, and calling activity, delivery outcomes, and billable usage over time.
     */
     private ?CustomerCommunicationUsage $communicationUsage = null;
@@ -67,6 +72,11 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
      * @var CommunicationPerformance|null $performance Period totals and daily or weekly communication trends.
     */
     private ?CommunicationPerformance $performance = null;
+    
+    /**
+     * @var CustomerLeadOutcomes|null $previousOutcomes Current outcomes for non-deleted, non-demo leads created in the selected period.
+    */
+    private ?CustomerLeadOutcomes $previousOutcomes = null;
     
     /**
      * @var AnalyticsDateRange|null $range Defines the inclusive reporting window and comparison window used to calculate Leadping analytics.
@@ -139,6 +149,14 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the automationMetrics property value. Lead cohorts grouped by automation run during each intake period.
+     * @return array<AutomationMetricsRow>|null
+    */
+    public function getAutomationMetrics(): ?array {
+        return $this->automationMetrics;
+    }
+
+    /**
      * Gets the communicationUsage property value. Aggregates an organization's SMS, MMS, and calling activity, delivery outcomes, and billable usage over time.
      * @return CustomerCommunicationUsage|null
     */
@@ -155,6 +173,7 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
         return  [
             'activationHealth' => fn(ParseNode $n) => $o->setActivationHealth($n->getObjectValue([CustomerActivationHealth::class, 'createFromDiscriminatorValue'])),
             'automationHealth' => fn(ParseNode $n) => $o->setAutomationHealth($n->getObjectValue([CustomerAutomationHealth::class, 'createFromDiscriminatorValue'])),
+            'automationMetrics' => fn(ParseNode $n) => $o->setAutomationMetrics($n->getCollectionOfObjectValues([AutomationMetricsRow::class, 'createFromDiscriminatorValue'])),
             'communicationUsage' => fn(ParseNode $n) => $o->setCommunicationUsage($n->getObjectValue([CustomerCommunicationUsage::class, 'createFromDiscriminatorValue'])),
             'generatedAt' => fn(ParseNode $n) => $o->setGeneratedAt($n->getDateTimeValue()),
             'includesDemoData' => fn(ParseNode $n) => $o->setIncludesDemoData($n->getBooleanValue()),
@@ -163,6 +182,7 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
             'leadTrend' => fn(ParseNode $n) => $o->setLeadTrend($n->getObjectValue([CustomerLeadTrend::class, 'createFromDiscriminatorValue'])),
             'needsAttention' => fn(ParseNode $n) => $o->setNeedsAttention($n->getCollectionOfObjectValues([CustomerNeedsAttentionItem::class, 'createFromDiscriminatorValue'])),
             'performance' => fn(ParseNode $n) => $o->setPerformance($n->getObjectValue([CommunicationPerformance::class, 'createFromDiscriminatorValue'])),
+            'previousOutcomes' => fn(ParseNode $n) => $o->setPreviousOutcomes($n->getObjectValue([CustomerLeadOutcomes::class, 'createFromDiscriminatorValue'])),
             'range' => fn(ParseNode $n) => $o->setRange($n->getObjectValue([AnalyticsDateRange::class, 'createFromDiscriminatorValue'])),
             'responseMetrics' => fn(ParseNode $n) => $o->setResponseMetrics($n->getObjectValue([CustomerResponseMetrics::class, 'createFromDiscriminatorValue'])),
             'sourceMetrics' => fn(ParseNode $n) => $o->setSourceMetrics($n->getCollectionOfObjectValues([SourceMetricsRow::class, 'createFromDiscriminatorValue'])),
@@ -229,6 +249,14 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the previousOutcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+     * @return CustomerLeadOutcomes|null
+    */
+    public function getPreviousOutcomes(): ?CustomerLeadOutcomes {
+        return $this->previousOutcomes;
+    }
+
+    /**
      * Gets the range property value. Defines the inclusive reporting window and comparison window used to calculate Leadping analytics.
      * @return AnalyticsDateRange|null
     */
@@ -283,6 +311,7 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeObjectValue('activationHealth', $this->getActivationHealth());
         $writer->writeObjectValue('automationHealth', $this->getAutomationHealth());
+        $writer->writeCollectionOfObjectValues('automationMetrics', $this->getAutomationMetrics());
         $writer->writeObjectValue('communicationUsage', $this->getCommunicationUsage());
         $writer->writeDateTimeValue('generatedAt', $this->getGeneratedAt());
         $writer->writeBooleanValue('includesDemoData', $this->getIncludesDemoData());
@@ -291,6 +320,7 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
         $writer->writeObjectValue('leadTrend', $this->getLeadTrend());
         $writer->writeCollectionOfObjectValues('needsAttention', $this->getNeedsAttention());
         $writer->writeObjectValue('performance', $this->getPerformance());
+        $writer->writeObjectValue('previousOutcomes', $this->getPreviousOutcomes());
         $writer->writeObjectValue('range', $this->getRange());
         $writer->writeObjectValue('responseMetrics', $this->getResponseMetrics());
         $writer->writeCollectionOfObjectValues('sourceMetrics', $this->getSourceMetrics());
@@ -322,6 +352,14 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
     */
     public function setAutomationHealth(?CustomerAutomationHealth $value): void {
         $this->automationHealth = $value;
+    }
+
+    /**
+     * Sets the automationMetrics property value. Lead cohorts grouped by automation run during each intake period.
+     * @param array<AutomationMetricsRow>|null $value Value to set for the automationMetrics property.
+    */
+    public function setAutomationMetrics(?array $value): void {
+        $this->automationMetrics = $value;
     }
 
     /**
@@ -386,6 +424,14 @@ class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
     */
     public function setPerformance(?CommunicationPerformance $value): void {
         $this->performance = $value;
+    }
+
+    /**
+     * Sets the previousOutcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+     * @param CustomerLeadOutcomes|null $value Value to set for the previousOutcomes property.
+    */
+    public function setPreviousOutcomes(?CustomerLeadOutcomes $value): void {
+        $this->previousOutcomes = $value;
     }
 
     /**

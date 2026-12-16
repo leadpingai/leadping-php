@@ -5,17 +5,17 @@ namespace Leadping\OpenApiClient\PhoneNumbers\Item\Warmup;
 use Microsoft\Kiota\Abstractions\Types\Date;
 
 /**
- * Returns warmup status for a phone number, including limits and recent events used for delivery pacing.
+ * Returns warmup status for the selected phone number, including sending limits and recent events used to pace delivery.
 */
 class WarmupRequestBuilderGetQueryParameters 
 {
     /**
-     * @var Date|null $endDate The end date.
+     * @var Date|null $endDate End date of the reporting period.
     */
     public ?Date $endDate = null;
     
     /**
-     * @var Date|null $startDate The start date.
+     * @var Date|null $startDate Start date of the reporting period.
     */
     public ?Date $startDate = null;
     
@@ -26,8 +26,8 @@ class WarmupRequestBuilderGetQueryParameters
     
     /**
      * Instantiates a new WarmupRequestBuilderGetQueryParameters and sets the default values.
-     * @param Date|null $endDate The end date.
-     * @param Date|null $startDate The start date.
+     * @param Date|null $endDate End date of the reporting period.
+     * @param Date|null $startDate Start date of the reporting period.
      * @param int|null $windowDays The window days.
     */
     public function __construct(?Date $endDate = null, ?Date $startDate = null, ?int $windowDays = null) {

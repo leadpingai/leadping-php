@@ -29,7 +29,7 @@ class OrganizationsRequestBuilder extends BaseRequestBuilder
     
     /**
      * Gets an item from the Leadping/OpenApiClient.organizations.item collection
-     * @param string $id Unique identifier of the item
+     * @param string $id Identifier of the organization whose calling preferences will change.
      * @return OrganizationsItemRequestBuilder
     */
     public function byId(string $id): OrganizationsItemRequestBuilder {

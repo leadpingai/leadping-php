@@ -52,7 +52,7 @@ class MessageTemplatesItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Use the template identifier returned by the organization’s template list.
+     * Retrieve one reusable message draft using the template identifier returned by the organization’s template list.
      * @param MessageTemplatesItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<MessageTemplate|null>
      * @throws Exception
@@ -109,7 +109,7 @@ class MessageTemplatesItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Use the template identifier returned by the organization’s template list.
+     * Retrieve one reusable message draft using the template identifier returned by the organization’s template list.
      * @param MessageTemplatesItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

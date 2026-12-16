@@ -39,7 +39,7 @@ class StatusHistoryRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Lists lead status change outcome history for one lead, including prior outcomes, notes, follow-up context, timestamps, and actor details used for audit review.
+     * Review status changes for one lead, including previous outcomes, notes, follow-up details, timestamps and the person who made each change.
      * @param StatusHistoryRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<array<LeadStatusChangeResponse>|null>
      * @throws Exception
@@ -58,7 +58,7 @@ class StatusHistoryRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Lists lead status change outcome history for one lead, including prior outcomes, notes, follow-up context, timestamps, and actor details used for audit review.
+     * Review status changes for one lead, including previous outcomes, notes, follow-up details, timestamps and the person who made each change.
      * @param StatusHistoryRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

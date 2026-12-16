@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Types\Date;
 
 /**
- * The service or purchase requested by a lead.
+ * Details of the service or purchase requested by a lead.
 */
 class LeadInquiry implements AdditionalDataHolder, Parsable 
 {

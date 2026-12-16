@@ -31,7 +31,7 @@ class DefaultRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Sets a payment method as the default for the current organization's future invoices and billing activity.
+     * Choose a payment method to use by default for future invoices and other billing activity in the current organization.
      * @param DefaultRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<StripePaymentMethodResponse|null>
      * @throws Exception
@@ -50,7 +50,7 @@ class DefaultRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Sets a payment method as the default for the current organization's future invoices and billing activity.
+     * Choose a payment method to use by default for future invoices and other billing activity in the current organization.
      * @param DefaultRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

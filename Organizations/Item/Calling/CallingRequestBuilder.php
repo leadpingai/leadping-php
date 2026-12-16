@@ -32,7 +32,7 @@ class CallingRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Update organization calling preferences.
+     * Updates call recording, transcription and AI summary preferences for the organization. Omitted settings keep their current values.
      * @param UpdateCallingSettingsRequest $body Updates the supplied calling preferences and preserves omitted values.
      * @param CallingRequestBuilderPutRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<OrganizationCallingSettings|null>
@@ -49,7 +49,7 @@ class CallingRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Update organization calling preferences.
+     * Updates call recording, transcription and AI summary preferences for the organization. Omitted settings keep their current values.
      * @param UpdateCallingSettingsRequest $body Updates the supplied calling preferences and preserves omitted values.
      * @param CallingRequestBuilderPutRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

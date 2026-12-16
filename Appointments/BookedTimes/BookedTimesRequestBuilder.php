@@ -31,7 +31,7 @@ class BookedTimesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Look up appointment times already booked for a lead’s selected assignee in Leadping before choosing a time for a new or rescheduled callback.
+     * Returns Leadping bookings and external busy intervals for the selected assignee. External intervals contain no calendar event details.
      * @param BookedTimesRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<array<AppointmentInterval>|null>
      * @throws Exception
@@ -49,7 +49,7 @@ class BookedTimesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Look up appointment times already booked for a lead’s selected assignee in Leadping before choosing a time for a new or rescheduled callback.
+     * Returns Leadping bookings and external busy intervals for the selected assignee. External intervals contain no calendar event details.
      * @param BookedTimesRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

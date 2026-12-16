@@ -30,7 +30,7 @@ class UnreadCountRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns the current user's unread notification count for badge updates and notification center state.
+     * Returns the current user's unread notification count. Use it to refresh the badge without fetching the full notification list.
      * @param UnreadCountRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<int|null>
      * @throws Exception
@@ -51,7 +51,7 @@ class UnreadCountRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns the current user's unread notification count for badge updates and notification center state.
+     * Returns the current user's unread notification count. Use it to refresh the badge without fetching the full notification list.
      * @param UnreadCountRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

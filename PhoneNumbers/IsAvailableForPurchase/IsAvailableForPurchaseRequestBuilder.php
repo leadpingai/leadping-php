@@ -32,7 +32,7 @@ class IsAvailableForPurchaseRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Checks whether a phone number can be purchased for the current organization before creating or assigning it.
+     * Check whether the current organization can purchase a specific phone number before you try to add it to the organization.
      * @param PhoneNumberAvailabilityRequest $body Defines the phone number and capability requirements Leadping should verify before purchase or assignment.
      * @param IsAvailableForPurchaseRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<PhoneNumberAvailabilityResponse|null>
@@ -53,7 +53,7 @@ class IsAvailableForPurchaseRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Checks whether a phone number can be purchased for the current organization before creating or assigning it.
+     * Check whether the current organization can purchase a specific phone number before you try to add it to the organization.
      * @param PhoneNumberAvailabilityRequest $body Defines the phone number and capability requirements Leadping should verify before purchase or assignment.
      * @param IsAvailableForPurchaseRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

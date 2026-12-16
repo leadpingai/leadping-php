@@ -44,8 +44,8 @@ class NotesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Creates a note event on a conversation so users can document lead context, handoffs, and follow-up details.
-     * @param CreateNoteRequest $body Defines the input used for create note.
+     * Add a note to a conversation to record details about the lead, share context with another team member or document the next follow-up.
+     * @param CreateNoteRequest $body Text to record when adding a note to a conversation.
      * @param NotesRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<EventTableRow|null>
      * @throws Exception
@@ -65,8 +65,8 @@ class NotesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Creates a note event on a conversation so users can document lead context, handoffs, and follow-up details.
-     * @param CreateNoteRequest $body Defines the input used for create note.
+     * Add a note to a conversation to record details about the lead, share context with another team member or document the next follow-up.
+     * @param CreateNoteRequest $body Text to record when adding a note to a conversation.
      * @param NotesRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Represents a blog article response.
+ * Published article content, author, publication dates and search metadata.
 */
 class BlogArticleResponse implements AdditionalDataHolder, Parsable 
 {

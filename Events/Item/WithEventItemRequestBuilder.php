@@ -31,7 +31,7 @@ class WithEventItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns one event record by ID, including event type, timestamps, related entities, and summary payload data.
+     * Retrieve a lead event by ID to inspect its type, timestamps, related entities and summary before requesting the full event payload.
      * @param WithEventItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<EventTableRow|null>
      * @throws Exception
@@ -50,7 +50,7 @@ class WithEventItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns one event record by ID, including event type, timestamps, related entities, and summary payload data.
+     * Retrieve a lead event by ID to inspect its type, timestamps, related entities and summary before requesting the full event payload.
      * @param WithEventItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

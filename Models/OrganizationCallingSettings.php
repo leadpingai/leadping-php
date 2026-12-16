@@ -8,7 +8,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Organization preferences for call processing.
+ * Organization preferences for call recording, transcription and AI summaries.
 */
 class OrganizationCallingSettings implements AdditionalDataHolder, Parsable 
 {

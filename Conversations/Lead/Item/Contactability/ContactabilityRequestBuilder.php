@@ -31,7 +31,7 @@ class ContactabilityRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Evaluates current contact hours, suppression, and consent rules for the lead without initiating contact.
+     * Check whether you can manually call or text a lead under current contact hours, suppression and consent rules without contacting the lead.
      * @param ContactabilityRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<LeadContactabilityResponse|null>
      * @throws Exception
@@ -50,7 +50,7 @@ class ContactabilityRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Evaluates current contact hours, suppression, and consent rules for the lead without initiating contact.
+     * Check whether you can manually call or text a lead under current contact hours, suppression and consent rules without contacting the lead.
      * @param ContactabilityRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

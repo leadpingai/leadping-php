@@ -50,6 +50,11 @@ class SourceTableRow implements AdditionalDataHolder, Parsable
     private ?bool $automaticPhoneLookup = null;
     
     /**
+     * @var bool|null $canImportLeads Whether this source is eligible for lead file imports.
+    */
+    private ?bool $canImportLeads = null;
+    
+    /**
      * @var bool|null $complianceApproved Indicates whether the organization or sender passed compliance review.
     */
     private ?bool $complianceApproved = null;
@@ -103,6 +108,11 @@ class SourceTableRow implements AdditionalDataHolder, Parsable
      * @var bool|null $isDemo Whether this record belongs to demo data.
     */
     private ?bool $isDemo = null;
+    
+    /**
+     * @var bool|null $isFileUploadSource Whether this is the organization's default file upload source.
+    */
+    private ?bool $isFileUploadSource = null;
     
     /**
      * @var DateTime|null $lastLeadReceivedAt UTC timestamp when this source most recently delivered a lead to Leadping.
@@ -222,6 +232,14 @@ class SourceTableRow implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the canImportLeads property value. Whether this source is eligible for lead file imports.
+     * @return bool|null
+    */
+    public function getCanImportLeads(): ?bool {
+        return $this->canImportLeads;
+    }
+
+    /**
      * Gets the complianceApproved property value. Indicates whether the organization or sender passed compliance review.
      * @return bool|null
     */
@@ -298,6 +316,7 @@ class SourceTableRow implements AdditionalDataHolder, Parsable
             'apiKeyTotalUses' => fn(ParseNode $n) => $o->setApiKeyTotalUses($n->getIntegerValue()),
             'automaticConsentValidation' => fn(ParseNode $n) => $o->setAutomaticConsentValidation($n->getBooleanValue()),
             'automaticPhoneLookup' => fn(ParseNode $n) => $o->setAutomaticPhoneLookup($n->getBooleanValue()),
+            'canImportLeads' => fn(ParseNode $n) => $o->setCanImportLeads($n->getBooleanValue()),
             'complianceApproved' => fn(ParseNode $n) => $o->setComplianceApproved($n->getBooleanValue()),
             'costPerLead' => fn(ParseNode $n) => $o->setCostPerLead($n->getFloatValue()),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
@@ -316,6 +335,7 @@ class SourceTableRow implements AdditionalDataHolder, Parsable
             'firstLeadReceivedAt' => fn(ParseNode $n) => $o->setFirstLeadReceivedAt($n->getDateTimeValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'isDemo' => fn(ParseNode $n) => $o->setIsDemo($n->getBooleanValue()),
+            'isFileUploadSource' => fn(ParseNode $n) => $o->setIsFileUploadSource($n->getBooleanValue()),
             'lastLeadReceivedAt' => fn(ParseNode $n) => $o->setLastLeadReceivedAt($n->getDateTimeValue()),
             'modifiedAt' => fn(ParseNode $n) => $o->setModifiedAt($n->getDateTimeValue()),
             'modifiedByUser' => fn(ParseNode $n) => $o->setModifiedByUser($n->getObjectValue([SourceTableRow_modifiedByUser::class, 'createFromDiscriminatorValue'])),
@@ -350,6 +370,14 @@ class SourceTableRow implements AdditionalDataHolder, Parsable
     */
     public function getIsDemo(): ?bool {
         return $this->isDemo;
+    }
+
+    /**
+     * Gets the isFileUploadSource property value. Whether this is the organization's default file upload source.
+     * @return bool|null
+    */
+    public function getIsFileUploadSource(): ?bool {
+        return $this->isFileUploadSource;
     }
 
     /**
@@ -435,6 +463,7 @@ class SourceTableRow implements AdditionalDataHolder, Parsable
         $writer->writeIntegerValue('apiKeyTotalUses', $this->getApiKeyTotalUses());
         $writer->writeBooleanValue('automaticConsentValidation', $this->getAutomaticConsentValidation());
         $writer->writeBooleanValue('automaticPhoneLookup', $this->getAutomaticPhoneLookup());
+        $writer->writeBooleanValue('canImportLeads', $this->getCanImportLeads());
         $writer->writeBooleanValue('complianceApproved', $this->getComplianceApproved());
         $writer->writeFloatValue('costPerLead', $this->getCostPerLead());
         $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
@@ -446,6 +475,7 @@ class SourceTableRow implements AdditionalDataHolder, Parsable
         $writer->writeDateTimeValue('firstLeadReceivedAt', $this->getFirstLeadReceivedAt());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeBooleanValue('isDemo', $this->getIsDemo());
+        $writer->writeBooleanValue('isFileUploadSource', $this->getIsFileUploadSource());
         $writer->writeDateTimeValue('lastLeadReceivedAt', $this->getLastLeadReceivedAt());
         $writer->writeDateTimeValue('modifiedAt', $this->getModifiedAt());
         $writer->writeObjectValue('modifiedByUser', $this->getModifiedByUser());
@@ -512,6 +542,14 @@ class SourceTableRow implements AdditionalDataHolder, Parsable
     */
     public function setAutomaticPhoneLookup(?bool $value): void {
         $this->automaticPhoneLookup = $value;
+    }
+
+    /**
+     * Sets the canImportLeads property value. Whether this source is eligible for lead file imports.
+     * @param bool|null $value Value to set for the canImportLeads property.
+    */
+    public function setCanImportLeads(?bool $value): void {
+        $this->canImportLeads = $value;
     }
 
     /**
@@ -600,6 +638,14 @@ class SourceTableRow implements AdditionalDataHolder, Parsable
     */
     public function setIsDemo(?bool $value): void {
         $this->isDemo = $value;
+    }
+
+    /**
+     * Sets the isFileUploadSource property value. Whether this is the organization's default file upload source.
+     * @param bool|null $value Value to set for the isFileUploadSource property.
+    */
+    public function setIsFileUploadSource(?bool $value): void {
+        $this->isFileUploadSource = $value;
     }
 
     /**

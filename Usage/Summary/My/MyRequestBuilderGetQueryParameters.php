@@ -10,7 +10,7 @@ use DateTime;
 class MyRequestBuilderGetQueryParameters 
 {
     /**
-     * @var DateTime|null $periodEnd The period end.
+     * @var DateTime|null $periodEnd End of the usage reporting period.
     */
     public ?DateTime $periodEnd = null;
     
@@ -21,7 +21,7 @@ class MyRequestBuilderGetQueryParameters
     
     /**
      * Instantiates a new MyRequestBuilderGetQueryParameters and sets the default values.
-     * @param DateTime|null $periodEnd The period end.
+     * @param DateTime|null $periodEnd End of the usage reporting period.
      * @param DateTime|null $periodStart The period start.
     */
     public function __construct(?DateTime $periodEnd = null, ?DateTime $periodStart = null) {

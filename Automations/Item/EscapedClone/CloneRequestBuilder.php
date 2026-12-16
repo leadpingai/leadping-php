@@ -32,7 +32,7 @@ class CloneRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * The Location header identifies the new workflow. Enable it separately when it is ready to run.
+     * Create a disabled copy of an automation in the same organization. Use the Location header to review the copy before enabling it.
      * @param CloneAutomationRequest $body Supplies the name of the new, disabled copy of an automation.
      * @param CloneRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<AutomationResponse|null>
@@ -53,7 +53,7 @@ class CloneRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * The Location header identifies the new workflow. Enable it separately when it is ready to run.
+     * Create a disabled copy of an automation in the same organization. Use the Location header to review the copy before enabling it.
      * @param CloneAutomationRequest $body Supplies the name of the new, disabled copy of an automation.
      * @param CloneRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

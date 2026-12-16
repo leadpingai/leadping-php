@@ -48,7 +48,7 @@ class PhoneNumberItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Deletes a phone number from the current organization when it should no longer be used for lead communication.
+     * Remove a phone number from the current organization when your team no longer needs it for calls or messages with leads.
      * @param PhoneNumberItemRequestBuilderDeleteRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<void|null>
      * @throws Exception
@@ -107,7 +107,7 @@ class PhoneNumberItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Deletes a phone number from the current organization when it should no longer be used for lead communication.
+     * Remove a phone number from the current organization when your team no longer needs it for calls or messages with leads.
      * @param PhoneNumberItemRequestBuilderDeleteRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

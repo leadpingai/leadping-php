@@ -3,7 +3,7 @@
 namespace Leadping\OpenApiClient\Conversations\Item\OutboundReadiness;
 
 /**
- * Checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+ * Check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
 */
 class OutboundReadinessRequestBuilderGetQueryParameters 
 {

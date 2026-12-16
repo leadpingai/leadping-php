@@ -31,7 +31,7 @@ class OutboundReadinessRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+     * Check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
      * @param OutboundReadinessRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<OutgoingNumberSelectionResponse|null>
      * @throws Exception
@@ -50,7 +50,7 @@ class OutboundReadinessRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+     * Check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
      * @param OutboundReadinessRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

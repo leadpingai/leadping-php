@@ -8,7 +8,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Defines the input used for compliance update.
+ * Compliance settings to apply and the source of the update.
 */
 class ComplianceUpdateRequest implements AdditionalDataHolder, Parsable 
 {

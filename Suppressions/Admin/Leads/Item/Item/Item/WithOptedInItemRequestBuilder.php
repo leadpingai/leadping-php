@@ -31,7 +31,7 @@ class WithOptedInItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Records the opt-in or opt-out for the specified lead and channel.
+     * As a platform administrator, record a lead’s opt-in or opt-out for SMS or voice calls. The change applies only to the selected channel.
      * @param WithOptedInItemRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<SuppressionCheckResult|null>
      * @throws Exception
@@ -49,7 +49,7 @@ class WithOptedInItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Records the opt-in or opt-out for the specified lead and channel.
+     * As a platform administrator, record a lead’s opt-in or opt-out for SMS or voice calls. The change applies only to the selected channel.
      * @param WithOptedInItemRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

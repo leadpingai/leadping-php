@@ -31,7 +31,7 @@ class WithSmsEventItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns one SMS event, including message metadata, provider status, related lead, and delivery context.
+     * Retrieve a single SMS event by ID to review message metadata, provider status, delivery details and the lead associated with the message.
      * @param WithSmsEventItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<SmsEventTableRow|null>
      * @throws Exception
@@ -50,7 +50,7 @@ class WithSmsEventItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns one SMS event, including message metadata, provider status, related lead, and delivery context.
+     * Retrieve a single SMS event by ID to review message metadata, provider status, delivery details and the lead associated with the message.
      * @param WithSmsEventItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

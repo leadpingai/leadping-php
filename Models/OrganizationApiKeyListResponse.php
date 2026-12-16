@@ -8,7 +8,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * A page of safe organization API-key previews.
+ * A page of organization API key previews that omit secret key material.
 */
 class OrganizationApiKeyListResponse implements AdditionalDataHolder, Parsable 
 {

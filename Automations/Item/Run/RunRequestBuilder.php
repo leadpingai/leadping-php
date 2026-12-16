@@ -31,7 +31,7 @@ class RunRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Starts the specified automation through its manual trigger and returns the newly created execution record.
+     * Start an automation through its manual trigger and use the returned execution record to track the progress of the new run.
      * @param RunRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<AutomationRunRecord|null>
      * @throws Exception
@@ -50,7 +50,7 @@ class RunRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Starts the specified automation through its manual trigger and returns the newly created execution record.
+     * Start an automation through its manual trigger and use the returned execution record to track the progress of the new run.
      * @param RunRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

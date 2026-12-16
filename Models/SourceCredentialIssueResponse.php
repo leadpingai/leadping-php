@@ -23,7 +23,7 @@ class SourceCredentialIssueResponse implements AdditionalDataHolder, Parsable
     private ?string $secret = null;
     
     /**
-     * @var SourceResponse|null $source Describes lead source data returned by Leadping.
+     * @var SourceResponse|null $source Lead source configuration and identifying information for attribution.
     */
     private ?SourceResponse $source = null;
     
@@ -72,7 +72,7 @@ class SourceCredentialIssueResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the source property value. Describes lead source data returned by Leadping.
+     * Gets the source property value. Lead source configuration and identifying information for attribution.
      * @return SourceResponse|null
     */
     public function getSource(): ?SourceResponse {
@@ -106,7 +106,7 @@ class SourceCredentialIssueResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the source property value. Describes lead source data returned by Leadping.
+     * Sets the source property value. Lead source configuration and identifying information for attribution.
      * @param SourceResponse|null $value Value to set for the source property.
     */
     public function setSource(?SourceResponse $value): void {

@@ -5,7 +5,7 @@ namespace Leadping\OpenApiClient\Automations\Item\Metrics;
 use Microsoft\Kiota\Abstractions\Types\Date;
 
 /**
- * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
+ * Select up to 365 days of automation metrics in a single reporting time zone. Both the start and end dates are inclusive.
 */
 class MetricsRequestBuilderGetQueryParameters 
 {

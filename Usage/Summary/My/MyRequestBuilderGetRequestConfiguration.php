@@ -29,7 +29,7 @@ class MyRequestBuilderGetRequestConfiguration extends BaseRequestConfiguration
 
     /**
      * Instantiates a new MyRequestBuilderGetQueryParameters.
-     * @param DateTime|null $periodEnd The period end.
+     * @param DateTime|null $periodEnd End of the usage reporting period.
      * @param DateTime|null $periodStart The period start.
      * @return MyRequestBuilderGetQueryParameters
     */

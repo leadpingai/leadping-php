@@ -62,7 +62,7 @@ class LeadStatusesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Creates a reusable lead status for the current organization to categorize, organize, and track leads consistently throughout its sales and follow-up workflow.
+     * Create a reusable lead status for your organization so team members can categorize leads and track their progress through follow-up.
      * @param LeadStatusRequest $body Defines the editable values used to create or update a lead status.
      * @param LeadStatusesRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<LeadStatusResponse|null>
@@ -101,7 +101,7 @@ class LeadStatusesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Creates a reusable lead status for the current organization to categorize, organize, and track leads consistently throughout its sales and follow-up workflow.
+     * Create a reusable lead status for your organization so team members can categorize leads and track their progress through follow-up.
      * @param LeadStatusRequest $body Defines the editable values used to create or update a lead status.
      * @param LeadStatusesRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

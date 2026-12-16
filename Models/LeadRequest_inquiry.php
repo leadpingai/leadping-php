@@ -7,7 +7,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * The service or purchase requested by a lead.
+ * Details of the service or purchase requested by a lead.
 */
 class LeadRequest_inquiry extends LeadInquiry implements Parsable 
 {

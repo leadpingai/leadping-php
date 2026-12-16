@@ -21,7 +21,7 @@ class ApiKeysRequestBuilder extends BaseRequestBuilder
     
     /**
      * Gets an item from the Leadping/OpenApiClient.organizations.apiKeys.item collection
-     * @param string $id The API key ID.
+     * @param string $id Identifier of the organization API key to preview.
      * @return ApiKeysItemRequestBuilder
     */
     public function byId(string $id): ApiKeysItemRequestBuilder {

@@ -3,7 +3,7 @@
 namespace Leadping\OpenApiClient\Appointments\BookedTimes;
 
 /**
- * Look up appointment times already booked for a lead’s selected assignee in Leadping before choosing a time for a new or rescheduled callback.
+ * Returns Leadping bookings and external busy intervals for the selected assignee. External intervals contain no calendar event details.
 */
 class BookedTimesRequestBuilderGetQueryParameters 
 {

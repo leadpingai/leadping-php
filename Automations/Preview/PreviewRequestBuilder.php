@@ -32,7 +32,7 @@ class PreviewRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+     * Preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
      * @param AutomationPreviewRequest $body Defines the fields clients can send when working with automation preview.
      * @param PreviewRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<AutomationPreviewResponse|null>
@@ -53,7 +53,7 @@ class PreviewRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+     * Preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
      * @param AutomationPreviewRequest $body Defines the fields clients can send when working with automation preview.
      * @param PreviewRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

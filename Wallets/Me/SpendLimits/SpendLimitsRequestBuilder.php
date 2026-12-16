@@ -32,7 +32,7 @@ class SpendLimitsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns organization and channel budgets and usage in the current UTC periods.
+     * Returns spending limits and current usage for the organization and each channel, measured over the applicable UTC periods.
      * @param SpendLimitsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<SpendLimitsResponse|null>
      * @throws Exception
@@ -71,7 +71,7 @@ class SpendLimitsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns organization and channel budgets and usage in the current UTC periods.
+     * Returns spending limits and current usage for the organization and each channel, measured over the applicable UTC periods.
      * @param SpendLimitsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

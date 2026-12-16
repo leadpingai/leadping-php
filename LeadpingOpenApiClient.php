@@ -10,6 +10,7 @@ use Leadping\OpenApiClient\Blog\BlogRequestBuilder;
 use Leadping\OpenApiClient\Conversations\ConversationsRequestBuilder;
 use Leadping\OpenApiClient\Events\EventsRequestBuilder;
 use Leadping\OpenApiClient\Feedback\FeedbackRequestBuilder;
+use Leadping\OpenApiClient\GoogleCalendar\GoogleCalendarRequestBuilder;
 use Leadping\OpenApiClient\Invitations\InvitationsRequestBuilder;
 use Leadping\OpenApiClient\Leads\LeadsRequestBuilder;
 use Leadping\OpenApiClient\LeadStatusChanges\LeadStatusChangesRequestBuilder;
@@ -102,6 +103,13 @@ class LeadpingOpenApiClient extends BaseRequestBuilder
     */
     public function feedback(): FeedbackRequestBuilder {
         return new FeedbackRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The googleCalendar property
+    */
+    public function googleCalendar(): GoogleCalendarRequestBuilder {
+        return new GoogleCalendarRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

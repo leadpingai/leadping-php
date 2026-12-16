@@ -31,7 +31,7 @@ class WithCallEventItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns one call event, including call metadata, provider status, related lead, and communication context.
+     * Retrieve a single call event by ID to review call metadata, provider status, the associated lead and the context of the call.
      * @param WithCallEventItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<CallEventTableRow|null>
      * @throws Exception
@@ -50,7 +50,7 @@ class WithCallEventItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns one call event, including call metadata, provider status, related lead, and communication context.
+     * Retrieve a single call event by ID to review call metadata, provider status, the associated lead and the context of the call.
      * @param WithCallEventItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

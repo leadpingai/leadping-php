@@ -5,7 +5,7 @@ namespace Leadping\OpenApiClient\Analytics\My\Sources\Item;
 use DateTime;
 
 /**
- * Returns the organization's dashboard metrics filtered to the selected lead source and date range.
+ * Returns dashboard metrics for leads from a single source within the selected date range in the current organization.
 */
 class WithSourceItemRequestBuilderGetQueryParameters 
 {

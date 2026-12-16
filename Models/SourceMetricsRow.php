@@ -43,6 +43,11 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
     private ?CustomerLeadOutcomes $outcomes = null;
     
     /**
+     * @var CustomerLeadOutcomes|null $previousOutcomes Current outcomes for non-deleted, non-demo leads created in the selected period.
+    */
+    private ?CustomerLeadOutcomes $previousOutcomes = null;
+    
+    /**
      * @var string|null $sourceId Identifier of the source.
     */
     private ?string $sourceId = null;
@@ -99,6 +104,7 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
             'leads' => fn(ParseNode $n) => $o->setLeads($n->getIntegerValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'outcomes' => fn(ParseNode $n) => $o->setOutcomes($n->getObjectValue([CustomerLeadOutcomes::class, 'createFromDiscriminatorValue'])),
+            'previousOutcomes' => fn(ParseNode $n) => $o->setPreviousOutcomes($n->getObjectValue([CustomerLeadOutcomes::class, 'createFromDiscriminatorValue'])),
             'sourceId' => fn(ParseNode $n) => $o->setSourceId($n->getStringValue()),
         ];
     }
@@ -128,6 +134,14 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the previousOutcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+     * @return CustomerLeadOutcomes|null
+    */
+    public function getPreviousOutcomes(): ?CustomerLeadOutcomes {
+        return $this->previousOutcomes;
+    }
+
+    /**
      * Gets the sourceId property value. Identifier of the source.
      * @return string|null
     */
@@ -145,6 +159,7 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
         $writer->writeIntegerValue('leads', $this->getLeads());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeObjectValue('outcomes', $this->getOutcomes());
+        $writer->writeObjectValue('previousOutcomes', $this->getPreviousOutcomes());
         $writer->writeStringValue('sourceId', $this->getSourceId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -195,6 +210,14 @@ class SourceMetricsRow implements AdditionalDataHolder, Parsable
     */
     public function setOutcomes(?CustomerLeadOutcomes $value): void {
         $this->outcomes = $value;
+    }
+
+    /**
+     * Sets the previousOutcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+     * @param CustomerLeadOutcomes|null $value Value to set for the previousOutcomes property.
+    */
+    public function setPreviousOutcomes(?CustomerLeadOutcomes $value): void {
+        $this->previousOutcomes = $value;
     }
 
     /**

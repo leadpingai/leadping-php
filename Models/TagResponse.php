@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Describes tag data returned by Leadping.
+ * Identifies a tag used to categorize leads within an organization.
 */
 class TagResponse implements AdditionalDataHolder, Parsable 
 {

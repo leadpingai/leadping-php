@@ -33,6 +33,11 @@ class UserMetricsRow implements AdditionalDataHolder, Parsable
     private ?CommunicationPerformance $performance = null;
     
     /**
+     * @var CustomerLeadOutcomes|null $previousOutcomes Current outcomes for non-deleted, non-demo leads created in the selected period.
+    */
+    private ?CustomerLeadOutcomes $previousOutcomes = null;
+    
+    /**
      * @var string|null $userId Identifier of the user.
     */
     private ?string $userId = null;
@@ -71,6 +76,7 @@ class UserMetricsRow implements AdditionalDataHolder, Parsable
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'outcomes' => fn(ParseNode $n) => $o->setOutcomes($n->getObjectValue([CustomerLeadOutcomes::class, 'createFromDiscriminatorValue'])),
             'performance' => fn(ParseNode $n) => $o->setPerformance($n->getObjectValue([CommunicationPerformance::class, 'createFromDiscriminatorValue'])),
+            'previousOutcomes' => fn(ParseNode $n) => $o->setPreviousOutcomes($n->getObjectValue([CustomerLeadOutcomes::class, 'createFromDiscriminatorValue'])),
             'userId' => fn(ParseNode $n) => $o->setUserId($n->getStringValue()),
         ];
     }
@@ -100,6 +106,14 @@ class UserMetricsRow implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the previousOutcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+     * @return CustomerLeadOutcomes|null
+    */
+    public function getPreviousOutcomes(): ?CustomerLeadOutcomes {
+        return $this->previousOutcomes;
+    }
+
+    /**
      * Gets the userId property value. Identifier of the user.
      * @return string|null
     */
@@ -115,6 +129,7 @@ class UserMetricsRow implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('name', $this->getName());
         $writer->writeObjectValue('outcomes', $this->getOutcomes());
         $writer->writeObjectValue('performance', $this->getPerformance());
+        $writer->writeObjectValue('previousOutcomes', $this->getPreviousOutcomes());
         $writer->writeStringValue('userId', $this->getUserId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -149,6 +164,14 @@ class UserMetricsRow implements AdditionalDataHolder, Parsable
     */
     public function setPerformance(?CommunicationPerformance $value): void {
         $this->performance = $value;
+    }
+
+    /**
+     * Sets the previousOutcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+     * @param CustomerLeadOutcomes|null $value Value to set for the previousOutcomes property.
+    */
+    public function setPreviousOutcomes(?CustomerLeadOutcomes $value): void {
+        $this->previousOutcomes = $value;
     }
 
     /**

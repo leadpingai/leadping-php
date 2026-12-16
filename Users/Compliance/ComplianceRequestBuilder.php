@@ -33,7 +33,7 @@ class ComplianceRequestBuilder extends BaseRequestBuilder
 
     /**
      * Updates current-user compliance settings used for messaging eligibility, billing readiness, and organization account setup.
-     * @param ComplianceUpdateRequest $body Defines the input used for compliance update.
+     * @param ComplianceUpdateRequest $body Compliance settings to apply and the source of the update.
      * @param ComplianceRequestBuilderPutRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<UserResponse|null>
      * @throws Exception
@@ -56,7 +56,7 @@ class ComplianceRequestBuilder extends BaseRequestBuilder
 
     /**
      * Updates current-user compliance settings used for messaging eligibility, billing readiness, and organization account setup.
-     * @param ComplianceUpdateRequest $body Defines the input used for compliance update.
+     * @param ComplianceUpdateRequest $body Compliance settings to apply and the source of the update.
      * @param ComplianceRequestBuilderPutRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

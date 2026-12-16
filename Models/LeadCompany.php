@@ -8,7 +8,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Business represented by a lead contact.
+ * Business information for the company represented by a lead contact.
 */
 class LeadCompany implements AdditionalDataHolder, Parsable 
 {

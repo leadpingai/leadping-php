@@ -31,7 +31,7 @@ class MetricsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
+     * Select up to 365 days of automation metrics in a single reporting time zone. Both the start and end dates are inclusive.
      * @param MetricsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<array<AutomationMetricsDay>|null>
      * @throws Exception
@@ -50,7 +50,7 @@ class MetricsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
+     * Select up to 365 days of automation metrics in a single reporting time zone. Both the start and end dates are inclusive.
      * @param MetricsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

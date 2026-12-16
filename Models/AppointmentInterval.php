@@ -24,6 +24,11 @@ class AppointmentInterval implements AdditionalDataHolder, Parsable
     private ?DateTime $endAt = null;
     
     /**
+     * @var bool|null $external The external property
+    */
+    private ?bool $external = null;
+    
+    /**
      * @var DateTime|null $startAt Timestamp for start on the appointment interval.
     */
     private ?DateTime $startAt = null;
@@ -61,6 +66,14 @@ class AppointmentInterval implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the external property value. The external property
+     * @return bool|null
+    */
+    public function getExternal(): ?bool {
+        return $this->external;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -68,6 +81,7 @@ class AppointmentInterval implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'endAt' => fn(ParseNode $n) => $o->setEndAt($n->getDateTimeValue()),
+            'external' => fn(ParseNode $n) => $o->setExternal($n->getBooleanValue()),
             'startAt' => fn(ParseNode $n) => $o->setStartAt($n->getDateTimeValue()),
         ];
     }
@@ -86,6 +100,7 @@ class AppointmentInterval implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeDateTimeValue('endAt', $this->getEndAt());
+        $writer->writeBooleanValue('external', $this->getExternal());
         $writer->writeDateTimeValue('startAt', $this->getStartAt());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -104,6 +119,14 @@ class AppointmentInterval implements AdditionalDataHolder, Parsable
     */
     public function setEndAt(?DateTime $value): void {
         $this->endAt = $value;
+    }
+
+    /**
+     * Sets the external property value. The external property
+     * @param bool|null $value Value to set for the external property.
+    */
+    public function setExternal(?bool $value): void {
+        $this->external = $value;
     }
 
     /**

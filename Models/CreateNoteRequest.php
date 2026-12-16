@@ -8,7 +8,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Defines the input used for create note.
+ * Text to record when adding a note to a conversation.
 */
 class CreateNoteRequest implements AdditionalDataHolder, Parsable 
 {

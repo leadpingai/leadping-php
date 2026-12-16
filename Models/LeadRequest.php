@@ -19,7 +19,7 @@ class LeadRequest implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var LeadRequest_company|null $company Business represented by a lead contact.
+     * @var LeadRequest_company|null $company Business information for the company represented by a lead contact.
     */
     private ?LeadRequest_company $company = null;
     
@@ -49,7 +49,7 @@ class LeadRequest implements AdditionalDataHolder, Parsable
     private ?string $id = null;
     
     /**
-     * @var LeadRequest_inquiry|null $inquiry The service or purchase requested by a lead.
+     * @var LeadRequest_inquiry|null $inquiry Details of the service or purchase requested by a lead.
     */
     private ?LeadRequest_inquiry $inquiry = null;
     
@@ -103,7 +103,7 @@ class LeadRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the company property value. Business represented by a lead contact.
+     * Gets the company property value. Business information for the company represented by a lead contact.
      * @return LeadRequest_company|null
     */
     public function getCompany(): ?LeadRequest_company {
@@ -187,7 +187,7 @@ class LeadRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the inquiry property value. The service or purchase requested by a lead.
+     * Gets the inquiry property value. Details of the service or purchase requested by a lead.
      * @return LeadRequest_inquiry|null
     */
     public function getInquiry(): ?LeadRequest_inquiry {
@@ -263,7 +263,7 @@ class LeadRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the company property value. Business represented by a lead contact.
+     * Sets the company property value. Business information for the company represented by a lead contact.
      * @param LeadRequest_company|null $value Value to set for the company property.
     */
     public function setCompany(?LeadRequest_company $value): void {
@@ -311,7 +311,7 @@ class LeadRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the inquiry property value. The service or purchase requested by a lead.
+     * Sets the inquiry property value. Details of the service or purchase requested by a lead.
      * @param LeadRequest_inquiry|null $value Value to set for the inquiry property.
     */
     public function setInquiry(?LeadRequest_inquiry $value): void {

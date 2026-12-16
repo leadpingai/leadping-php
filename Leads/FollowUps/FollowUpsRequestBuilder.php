@@ -31,7 +31,7 @@ class FollowUpsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+     * List incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
      * @param FollowUpsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<PagedResultOfLeadFollowUpResponse|null>
      * @throws Exception
@@ -50,7 +50,7 @@ class FollowUpsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+     * List incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
      * @param FollowUpsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

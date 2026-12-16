@@ -29,8 +29,8 @@ class WarmupRequestBuilderGetRequestConfiguration extends BaseRequestConfigurati
 
     /**
      * Instantiates a new WarmupRequestBuilderGetQueryParameters.
-     * @param Date|null $endDate The end date.
-     * @param Date|null $startDate The start date.
+     * @param Date|null $endDate End date of the reporting period.
+     * @param Date|null $startDate Start date of the reporting period.
      * @param int|null $windowDays The window days.
      * @return WarmupRequestBuilderGetQueryParameters
     */

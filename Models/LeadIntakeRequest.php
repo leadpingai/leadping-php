@@ -56,7 +56,7 @@ class LeadIntakeRequest implements AdditionalDataHolder, Parsable
     private ?string $city = null;
     
     /**
-     * @var LeadIntakeRequest_company|null $company Business represented by a lead contact.
+     * @var LeadIntakeRequest_company|null $company Business information for the company represented by a lead contact.
     */
     private ?LeadIntakeRequest_company $company = null;
     
@@ -131,7 +131,7 @@ class LeadIntakeRequest implements AdditionalDataHolder, Parsable
     private ?string $idempotencyKey = null;
     
     /**
-     * @var LeadIntakeRequest_inquiry|null $inquiry The service or purchase requested by a lead.
+     * @var LeadIntakeRequest_inquiry|null $inquiry Details of the service or purchase requested by a lead.
     */
     private ?LeadIntakeRequest_inquiry $inquiry = null;
     
@@ -346,7 +346,7 @@ class LeadIntakeRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the company property value. Business represented by a lead contact.
+     * Gets the company property value. Business information for the company represented by a lead contact.
      * @return LeadIntakeRequest_company|null
     */
     public function getCompany(): ?LeadIntakeRequest_company {
@@ -539,7 +539,7 @@ class LeadIntakeRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the inquiry property value. The service or purchase requested by a lead.
+     * Gets the inquiry property value. Details of the service or purchase requested by a lead.
      * @return LeadIntakeRequest_inquiry|null
     */
     public function getInquiry(): ?LeadIntakeRequest_inquiry {
@@ -876,7 +876,7 @@ class LeadIntakeRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the company property value. Business represented by a lead contact.
+     * Sets the company property value. Business information for the company represented by a lead contact.
      * @param LeadIntakeRequest_company|null $value Value to set for the company property.
     */
     public function setCompany(?LeadIntakeRequest_company $value): void {
@@ -996,7 +996,7 @@ class LeadIntakeRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the inquiry property value. The service or purchase requested by a lead.
+     * Sets the inquiry property value. Details of the service or purchase requested by a lead.
      * @param LeadIntakeRequest_inquiry|null $value Value to set for the inquiry property.
     */
     public function setInquiry(?LeadIntakeRequest_inquiry $value): void {

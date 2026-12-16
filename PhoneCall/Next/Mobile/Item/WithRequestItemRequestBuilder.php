@@ -32,7 +32,7 @@ class WithRequestItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Applies the supplied inbox filters and uses the mobile dialing flow.
+     * Applies the supplied inbox filters to select the next eligible conversation and starts the mobile dialing flow.
      * @param RequestDataOptions $body Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
      * @param WithRequestItemRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<PhoneCallResponse|null>
@@ -52,7 +52,7 @@ class WithRequestItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Applies the supplied inbox filters and uses the mobile dialing flow.
+     * Applies the supplied inbox filters to select the next eligible conversation and starts the mobile dialing flow.
      * @param RequestDataOptions $body Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
      * @param WithRequestItemRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

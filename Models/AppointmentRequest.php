@@ -49,6 +49,11 @@ class AppointmentRequest implements AdditionalDataHolder, Parsable
     private ?string $notes = null;
     
     /**
+     * @var bool|null $overrideGoogleBusy Confirms a manual booking despite an external calendar conflict.
+    */
+    private ?bool $overrideGoogleBusy = null;
+    
+    /**
      * @var DateTime|null $startAt Timestamp for start on the appointment.
     */
     private ?DateTime $startAt = null;
@@ -132,6 +137,7 @@ class AppointmentRequest implements AdditionalDataHolder, Parsable
             'expectedRevision' => fn(ParseNode $n) => $o->setExpectedRevision($n->getIntegerValue()),
             'leadId' => fn(ParseNode $n) => $o->setLeadId($n->getStringValue()),
             'notes' => fn(ParseNode $n) => $o->setNotes($n->getStringValue()),
+            'overrideGoogleBusy' => fn(ParseNode $n) => $o->setOverrideGoogleBusy($n->getBooleanValue()),
             'startAt' => fn(ParseNode $n) => $o->setStartAt($n->getDateTimeValue()),
             'timeZoneId' => fn(ParseNode $n) => $o->setTimeZoneId($n->getStringValue()),
             'title' => fn(ParseNode $n) => $o->setTitle($n->getStringValue()),
@@ -152,6 +158,14 @@ class AppointmentRequest implements AdditionalDataHolder, Parsable
     */
     public function getNotes(): ?string {
         return $this->notes;
+    }
+
+    /**
+     * Gets the overrideGoogleBusy property value. Confirms a manual booking despite an external calendar conflict.
+     * @return bool|null
+    */
+    public function getOverrideGoogleBusy(): ?bool {
+        return $this->overrideGoogleBusy;
     }
 
     /**
@@ -189,6 +203,7 @@ class AppointmentRequest implements AdditionalDataHolder, Parsable
         $writer->writeIntegerValue('expectedRevision', $this->getExpectedRevision());
         $writer->writeStringValue('leadId', $this->getLeadId());
         $writer->writeStringValue('notes', $this->getNotes());
+        $writer->writeBooleanValue('overrideGoogleBusy', $this->getOverrideGoogleBusy());
         $writer->writeDateTimeValue('startAt', $this->getStartAt());
         $writer->writeStringValue('timeZoneId', $this->getTimeZoneId());
         $writer->writeStringValue('title', $this->getTitle());
@@ -249,6 +264,14 @@ class AppointmentRequest implements AdditionalDataHolder, Parsable
     */
     public function setNotes(?string $value): void {
         $this->notes = $value;
+    }
+
+    /**
+     * Sets the overrideGoogleBusy property value. Confirms a manual booking despite an external calendar conflict.
+     * @param bool|null $value Value to set for the overrideGoogleBusy property.
+    */
+    public function setOverrideGoogleBusy(?bool $value): void {
+        $this->overrideGoogleBusy = $value;
     }
 
     /**

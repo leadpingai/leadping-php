@@ -10,7 +10,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
- * Describes lead source data returned by Leadping.
+ * Lead source configuration and identifying information for attribution.
 */
 class SourceResponse implements AdditionalDataHolder, Parsable 
 {

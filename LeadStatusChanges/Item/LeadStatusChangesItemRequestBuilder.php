@@ -107,7 +107,7 @@ class LeadStatusChangesItemRequestBuilder extends BaseRequestBuilder
             $requestInfo->addHeaders($requestConfiguration->headers);
             $requestInfo->addRequestOptions(...$requestConfiguration->options);
         }
-        $requestInfo->tryAddHeader('Accept', "application/json, application/problem+json");
+        $requestInfo->tryAddHeader('Accept', "application/problem+json");
         return $requestInfo;
     }
 

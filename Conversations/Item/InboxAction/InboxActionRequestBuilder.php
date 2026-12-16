@@ -30,7 +30,7 @@ class InboxActionRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns false if the conversation's reply version has changed since the caller read it.
+     * Returns false if the conversation's reply version has changed since the caller read it. Refresh the conversation before retrying.
      * @param InboxActionRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<bool|null>
      * @throws Exception
@@ -50,7 +50,7 @@ class InboxActionRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns false if the conversation's reply version has changed since the caller read it.
+     * Returns false if the conversation's reply version has changed since the caller read it. Refresh the conversation before retrying.
      * @param InboxActionRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

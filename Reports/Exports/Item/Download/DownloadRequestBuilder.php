@@ -31,7 +31,7 @@ class DownloadRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Validates an export download token and redirects to the generated file when the current-user report is ready.
+     * Use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
      * @param DownloadRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<UserDataExportDownloadResponse|null>
      * @throws Exception
@@ -51,7 +51,7 @@ class DownloadRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Validates an export download token and redirects to the generated file when the current-user report is ready.
+     * Use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
      * @param DownloadRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

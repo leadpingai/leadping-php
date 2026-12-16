@@ -64,6 +64,11 @@ class LeadStatusChangeRequest implements AdditionalDataHolder, Parsable
     private ?string $followUpStatus = null;
     
     /**
+     * @var float|null $fyc Optional first-year commission in USD for the sale.
+    */
+    private ?float $fyc = null;
+    
+    /**
      * @var string|null $leadStatusId Configured organization status ID, independent of its display name and history entry ID.
     */
     private ?string $leadStatusId = null;
@@ -77,6 +82,11 @@ class LeadStatusChangeRequest implements AdditionalDataHolder, Parsable
      * @var string|null $outcome Result of the interaction or workflow step that caused the status change.
     */
     private ?string $outcome = null;
+    
+    /**
+     * @var float|null $premium USD premium required when marking the lead Sold.
+    */
+    private ?float $premium = null;
     
     /**
      * @var string|null $reason The reason this lead status change was changed.
@@ -197,9 +207,11 @@ class LeadStatusChangeRequest implements AdditionalDataHolder, Parsable
             'expectedCurrentStatusId' => fn(ParseNode $n) => $o->setExpectedCurrentStatusId($n->getStringValue()),
             'expectedRevision' => fn(ParseNode $n) => $o->setExpectedRevision($n->getIntegerValue()),
             'followUpStatus' => fn(ParseNode $n) => $o->setFollowUpStatus($n->getStringValue()),
+            'fyc' => fn(ParseNode $n) => $o->setFyc($n->getFloatValue()),
             'leadStatusId' => fn(ParseNode $n) => $o->setLeadStatusId($n->getStringValue()),
             'notes' => fn(ParseNode $n) => $o->setNotes($n->getStringValue()),
             'outcome' => fn(ParseNode $n) => $o->setOutcome($n->getStringValue()),
+            'premium' => fn(ParseNode $n) => $o->setPremium($n->getFloatValue()),
             'reason' => fn(ParseNode $n) => $o->setReason($n->getStringValue()),
             'taskDueAt' => fn(ParseNode $n) => $o->setTaskDueAt($n->getDateTimeValue()),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
@@ -212,6 +224,14 @@ class LeadStatusChangeRequest implements AdditionalDataHolder, Parsable
     */
     public function getFollowUpStatus(): ?string {
         return $this->followUpStatus;
+    }
+
+    /**
+     * Gets the fyc property value. Optional first-year commission in USD for the sale.
+     * @return float|null
+    */
+    public function getFyc(): ?float {
+        return $this->fyc;
     }
 
     /**
@@ -236,6 +256,14 @@ class LeadStatusChangeRequest implements AdditionalDataHolder, Parsable
     */
     public function getOutcome(): ?string {
         return $this->outcome;
+    }
+
+    /**
+     * Gets the premium property value. USD premium required when marking the lead Sold.
+     * @return float|null
+    */
+    public function getPremium(): ?float {
+        return $this->premium;
     }
 
     /**
@@ -276,9 +304,11 @@ class LeadStatusChangeRequest implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('expectedCurrentStatusId', $this->getExpectedCurrentStatusId());
         $writer->writeIntegerValue('expectedRevision', $this->getExpectedRevision());
         $writer->writeStringValue('followUpStatus', $this->getFollowUpStatus());
+        $writer->writeFloatValue('fyc', $this->getFyc());
         $writer->writeStringValue('leadStatusId', $this->getLeadStatusId());
         $writer->writeStringValue('notes', $this->getNotes());
         $writer->writeStringValue('outcome', $this->getOutcome());
+        $writer->writeFloatValue('premium', $this->getPremium());
         $writer->writeStringValue('reason', $this->getReason());
         $writer->writeDateTimeValue('taskDueAt', $this->getTaskDueAt());
         $writer->writeStringValue('type', $this->getType());
@@ -366,6 +396,14 @@ class LeadStatusChangeRequest implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the fyc property value. Optional first-year commission in USD for the sale.
+     * @param float|null $value Value to set for the fyc property.
+    */
+    public function setFyc(?float $value): void {
+        $this->fyc = $value;
+    }
+
+    /**
      * Sets the leadStatusId property value. Configured organization status ID, independent of its display name and history entry ID.
      * @param string|null $value Value to set for the leadStatusId property.
     */
@@ -387,6 +425,14 @@ class LeadStatusChangeRequest implements AdditionalDataHolder, Parsable
     */
     public function setOutcome(?string $value): void {
         $this->outcome = $value;
+    }
+
+    /**
+     * Sets the premium property value. USD premium required when marking the lead Sold.
+     * @param float|null $value Value to set for the premium property.
+    */
+    public function setPremium(?float $value): void {
+        $this->premium = $value;
     }
 
     /**

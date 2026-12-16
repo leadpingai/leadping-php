@@ -3,7 +3,7 @@
 namespace Leadping\OpenApiClient\Conversations\Item\InboxAction;
 
 /**
- * Returns false if the conversation's reply version has changed since the caller read it.
+ * Returns false if the conversation's reply version has changed since the caller read it. Refresh the conversation before retrying.
 */
 class InboxActionRequestBuilderPostQueryParameters 
 {

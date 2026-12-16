@@ -10,12 +10,12 @@ use Microsoft\Kiota\Abstractions\Types\Date;
 class StatusRequestBuilderGetQueryParameters 
 {
     /**
-     * @var Date|null $endDate The end date.
+     * @var Date|null $endDate End date of the reporting period.
     */
     public ?Date $endDate = null;
     
     /**
-     * @var Date|null $startDate The start date.
+     * @var Date|null $startDate Start date of the reporting period.
     */
     public ?Date $startDate = null;
     
@@ -26,8 +26,8 @@ class StatusRequestBuilderGetQueryParameters
     
     /**
      * Instantiates a new StatusRequestBuilderGetQueryParameters and sets the default values.
-     * @param Date|null $endDate The end date.
-     * @param Date|null $startDate The start date.
+     * @param Date|null $endDate End date of the reporting period.
+     * @param Date|null $startDate Start date of the reporting period.
      * @param int|null $windowDays The window days.
     */
     public function __construct(?Date $endDate = null, ?Date $startDate = null, ?int $windowDays = null) {

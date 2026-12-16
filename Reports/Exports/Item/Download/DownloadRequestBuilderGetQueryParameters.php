@@ -3,7 +3,7 @@
 namespace Leadping\OpenApiClient\Reports\Exports\Item\Download;
 
 /**
- * Validates an export download token and redirects to the generated file when the current-user report is ready.
+ * Use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
 */
 class DownloadRequestBuilderGetQueryParameters 
 {

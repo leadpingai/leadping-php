@@ -31,7 +31,7 @@ class BudgetRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Uses the current organization to determine the wallet and spending limits that apply.
+     * Checks the calling budget against the wallet and spending limits of the current organization before placing a call.
      * @param BudgetRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<CallBudgetResponse|null>
      * @throws Exception
@@ -48,7 +48,7 @@ class BudgetRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Uses the current organization to determine the wallet and spending limits that apply.
+     * Checks the calling budget against the wallet and spending limits of the current organization before placing a call.
      * @param BudgetRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

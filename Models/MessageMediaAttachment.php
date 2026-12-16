@@ -8,7 +8,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Media attached to an SMS/MMS conversation event.
+ * Media file attached to a message in an SMS or MMS conversation.
 */
 class MessageMediaAttachment implements AdditionalDataHolder, Parsable 
 {

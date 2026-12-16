@@ -44,7 +44,7 @@ class MessageTemplatesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Retrieve your organization’s Leadping message templates in one request. The list includes enabled templates as well as templates that are currently disabled.
+     * Retrieve all message templates for the current organization in one request, including both enabled and disabled templates.
      * @param MessageTemplatesRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<array<MessageTemplate>|null>
      * @throws Exception
@@ -81,7 +81,7 @@ class MessageTemplatesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Retrieve your organization’s Leadping message templates in one request. The list includes enabled templates as well as templates that are currently disabled.
+     * Retrieve all message templates for the current organization in one request, including both enabled and disabled templates.
      * @param MessageTemplatesRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

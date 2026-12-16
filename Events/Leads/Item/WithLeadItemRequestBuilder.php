@@ -32,7 +32,7 @@ class WithLeadItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Lists event records for one lead with paging, covering communication, routing, automation, and event changes.
+     * Review a lead’s event history one page at a time, including communication records, routing decisions, automation activity and event changes.
      * @param RequestDataOptions $body Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
      * @param WithLeadItemRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<PagedResultOfEventTableRow|null>
@@ -53,7 +53,7 @@ class WithLeadItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Lists event records for one lead with paging, covering communication, routing, automation, and event changes.
+     * Review a lead’s event history one page at a time, including communication records, routing decisions, automation activity and event changes.
      * @param RequestDataOptions $body Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
      * @param WithLeadItemRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

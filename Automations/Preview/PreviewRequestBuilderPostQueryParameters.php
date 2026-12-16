@@ -3,7 +3,7 @@
 namespace Leadping\OpenApiClient\Automations\Preview;
 
 /**
- * Preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+ * Preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
 */
 class PreviewRequestBuilderPostQueryParameters 
 {

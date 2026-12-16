@@ -43,7 +43,7 @@ class LeadsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
+     * Cancel all open runs for every lead enrolled in the selected automation. To remove just one lead, use the single-lead operation.
      * @param LeadsRequestBuilderDeleteRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<bool|null>
      * @throws Exception
@@ -63,7 +63,7 @@ class LeadsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Each entry includes the lead ID, display name, current lead status, phone number, and email address.
+     * Lists leads in the automation with their identifiers, display names, current lead statuses, phone numbers and email addresses.
      * @param LeadsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<array<AutomationEnrolledLead>|null>
      * @throws Exception
@@ -81,7 +81,7 @@ class LeadsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
+     * Cancel all open runs for every lead enrolled in the selected automation. To remove just one lead, use the single-lead operation.
      * @param LeadsRequestBuilderDeleteRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
@@ -99,7 +99,7 @@ class LeadsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Each entry includes the lead ID, display name, current lead status, phone number, and email address.
+     * Lists leads in the automation with their identifiers, display names, current lead statuses, phone numbers and email addresses.
      * @param LeadsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

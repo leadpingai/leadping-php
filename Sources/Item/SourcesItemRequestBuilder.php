@@ -48,7 +48,7 @@ class SourcesItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Deletes a lead source from the current organization so it can no longer accept or route newly captured leads.
+     * Delete a lead source from the current organization to stop it from accepting new leads or routing them to the sales team.
      * @param SourcesItemRequestBuilderDeleteRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<void|null>
      * @throws Exception
@@ -107,7 +107,7 @@ class SourcesItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Deletes a lead source from the current organization so it can no longer accept or route newly captured leads.
+     * Delete a lead source from the current organization to stop it from accepting new leads or routing them to the sales team.
      * @param SourcesItemRequestBuilderDeleteRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

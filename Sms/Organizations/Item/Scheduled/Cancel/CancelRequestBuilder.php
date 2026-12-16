@@ -30,7 +30,7 @@ class CancelRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns the number of scheduled messages cancelled for the specified organization.
+     * Cancels scheduled SMS messages for the specified organization and returns the number of messages that were cancelled.
      * @param CancelRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<int|null>
      * @throws Exception
@@ -49,7 +49,7 @@ class CancelRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns the number of scheduled messages cancelled for the specified organization.
+     * Cancels scheduled SMS messages for the specified organization and returns the number of messages that were cancelled.
      * @param CancelRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

@@ -38,7 +38,7 @@ class WithLeadItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Cancels this lead's open runs for the selected automation.
+     * Cancels the selected lead's open runs for this automation. Runs for other leads in the same automation continue.
      * @param WithLeadItemRequestBuilderDeleteRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<bool|null>
      * @throws Exception
@@ -58,7 +58,7 @@ class WithLeadItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Cancels this lead's open runs for the selected automation.
+     * Cancels the selected lead's open runs for this automation. Runs for other leads in the same automation continue.
      * @param WithLeadItemRequestBuilderDeleteRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

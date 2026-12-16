@@ -10,7 +10,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
- * Describes user data returned by Leadping.
+ * User profile and account preferences returned by Leadping.
 */
 class UserResponse implements AdditionalDataHolder, Parsable 
 {
