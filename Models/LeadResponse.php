@@ -7,6 +7,7 @@ use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
  * Lead contact details, source attribution and current workflow status.
@@ -47,6 +48,11 @@ class LeadResponse implements AdditionalDataHolder, Parsable
      * @var string|null $assignedToUserId Leadping user currently responsible for this lead, or null when it is in the unassigned queue.
     */
     private ?string $assignedToUserId = null;
+    
+    /**
+     * @var array<string>|null $automationNames Names of the distinct automations in which this lead is currently enrolled.
+    */
+    private ?array $automationNames = null;
     
     /**
      * @var LeadResponse_company|null $company Business information for the company represented by a lead contact.
@@ -92,6 +98,11 @@ class LeadResponse implements AdditionalDataHolder, Parsable
      * @var bool|null $enabled Whether the lead is enabled.
     */
     private ?bool $enabled = null;
+    
+    /**
+     * @var bool|null $hasFileAttestation Whether the uploader attested to automated quote texts for this phone.
+    */
+    private ?bool $hasFileAttestation = null;
     
     /**
      * @var bool|null $hasSourceSmsConsent Whether the source provides consent for manual quote calls and manual or automated quote texts to this recipient.
@@ -241,6 +252,14 @@ class LeadResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the automationNames property value. Names of the distinct automations in which this lead is currently enrolled.
+     * @return array<string>|null
+    */
+    public function getAutomationNames(): ?array {
+        return $this->automationNames;
+    }
+
+    /**
      * Gets the company property value. Business information for the company represented by a lead contact.
      * @return LeadResponse_company|null
     */
@@ -325,6 +344,14 @@ class LeadResponse implements AdditionalDataHolder, Parsable
             'archiveReason' => fn(ParseNode $n) => $o->setArchiveReason($n->getIntegerValue()),
             'assignedTo' => fn(ParseNode $n) => $o->setAssignedTo($n->getObjectValue([LeadResponse_assignedTo::class, 'createFromDiscriminatorValue'])),
             'assignedToUserId' => fn(ParseNode $n) => $o->setAssignedToUserId($n->getStringValue()),
+            'automationNames' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setAutomationNames($val);
+            },
             'company' => fn(ParseNode $n) => $o->setCompany($n->getObjectValue([LeadResponse_company::class, 'createFromDiscriminatorValue'])),
             'contact' => fn(ParseNode $n) => $o->setContact($n->getObjectValue([LeadContact::class, 'createFromDiscriminatorValue'])),
             'contactPreferences' => fn(ParseNode $n) => $o->setContactPreferences($n->getObjectValue([LeadResponse_contactPreferences::class, 'createFromDiscriminatorValue'])),
@@ -334,6 +361,7 @@ class LeadResponse implements AdditionalDataHolder, Parsable
             'deletedAt' => fn(ParseNode $n) => $o->setDeletedAt($n->getDateTimeValue()),
             'deletedByUserId' => fn(ParseNode $n) => $o->setDeletedByUserId($n->getStringValue()),
             'enabled' => fn(ParseNode $n) => $o->setEnabled($n->getBooleanValue()),
+            'hasFileAttestation' => fn(ParseNode $n) => $o->setHasFileAttestation($n->getBooleanValue()),
             'hasSourceSmsConsent' => fn(ParseNode $n) => $o->setHasSourceSmsConsent($n->getBooleanValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'inquiry' => fn(ParseNode $n) => $o->setInquiry($n->getObjectValue([LeadResponse_inquiry::class, 'createFromDiscriminatorValue'])),
@@ -350,6 +378,14 @@ class LeadResponse implements AdditionalDataHolder, Parsable
             'serviceAddress' => fn(ParseNode $n) => $o->setServiceAddress($n->getObjectValue([LeadResponse_serviceAddress::class, 'createFromDiscriminatorValue'])),
             'tags' => fn(ParseNode $n) => $o->setTags($n->getCollectionOfObjectValues([TagSummary::class, 'createFromDiscriminatorValue'])),
         ];
+    }
+
+    /**
+     * Gets the hasFileAttestation property value. Whether the uploader attested to automated quote texts for this phone.
+     * @return bool|null
+    */
+    public function getHasFileAttestation(): ?bool {
+        return $this->hasFileAttestation;
     }
 
     /**
@@ -483,6 +519,7 @@ class LeadResponse implements AdditionalDataHolder, Parsable
         $writer->writeIntegerValue('archiveReason', $this->getArchiveReason());
         $writer->writeObjectValue('assignedTo', $this->getAssignedTo());
         $writer->writeStringValue('assignedToUserId', $this->getAssignedToUserId());
+        $writer->writeCollectionOfPrimitiveValues('automationNames', $this->getAutomationNames());
         $writer->writeObjectValue('company', $this->getCompany());
         $writer->writeObjectValue('contact', $this->getContact());
         $writer->writeObjectValue('contactPreferences', $this->getContactPreferences());
@@ -492,6 +529,7 @@ class LeadResponse implements AdditionalDataHolder, Parsable
         $writer->writeDateTimeValue('deletedAt', $this->getDeletedAt());
         $writer->writeStringValue('deletedByUserId', $this->getDeletedByUserId());
         $writer->writeBooleanValue('enabled', $this->getEnabled());
+        $writer->writeBooleanValue('hasFileAttestation', $this->getHasFileAttestation());
         $writer->writeBooleanValue('hasSourceSmsConsent', $this->getHasSourceSmsConsent());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeObjectValue('inquiry', $this->getInquiry());
@@ -567,6 +605,14 @@ class LeadResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the automationNames property value. Names of the distinct automations in which this lead is currently enrolled.
+     * @param array<string>|null $value Value to set for the automationNames property.
+    */
+    public function setAutomationNames(?array $value): void {
+        $this->automationNames = $value;
+    }
+
+    /**
      * Sets the company property value. Business information for the company represented by a lead contact.
      * @param LeadResponse_company|null $value Value to set for the company property.
     */
@@ -636,6 +682,14 @@ class LeadResponse implements AdditionalDataHolder, Parsable
     */
     public function setEnabled(?bool $value): void {
         $this->enabled = $value;
+    }
+
+    /**
+     * Sets the hasFileAttestation property value. Whether the uploader attested to automated quote texts for this phone.
+     * @param bool|null $value Value to set for the hasFileAttestation property.
+    */
+    public function setHasFileAttestation(?bool $value): void {
+        $this->hasFileAttestation = $value;
     }
 
     /**
