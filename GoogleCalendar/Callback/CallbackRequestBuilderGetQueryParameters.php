@@ -3,7 +3,7 @@
 namespace Leadping\OpenApiClient\GoogleCalendar\Callback;
 
 /**
- * Validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+ * Validates the browser authorization state and redirects to Account Settings → Connections with the connection result in the calendar query parameter.
 */
 class CallbackRequestBuilderGetQueryParameters 
 {

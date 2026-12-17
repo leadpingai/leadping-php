@@ -54,9 +54,14 @@ class EventTableRow implements AdditionalDataHolder, Parsable
     private ?string $automationRunId = null;
     
     /**
-     * @var string|null $automationTextFailure Customer-visible reason a text step failed in the associated automation run.
+     * @var string|null $automationTextFailure Customer-visible reason a text step failed or was skipped in the associated automation run.
     */
     private ?string $automationTextFailure = null;
+    
+    /**
+     * @var bool|null $automationTextSkipped Whether the automated text was skipped before sending.
+    */
+    private ?bool $automationTextSkipped = null;
     
     /**
      * @var float|null $billableAmount Monetary amount billed for this Leadping communication or transaction.
@@ -409,11 +414,19 @@ class EventTableRow implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the automationTextFailure property value. Customer-visible reason a text step failed in the associated automation run.
+     * Gets the automationTextFailure property value. Customer-visible reason a text step failed or was skipped in the associated automation run.
      * @return string|null
     */
     public function getAutomationTextFailure(): ?string {
         return $this->automationTextFailure;
+    }
+
+    /**
+     * Gets the automationTextSkipped property value. Whether the automated text was skipped before sending.
+     * @return bool|null
+    */
+    public function getAutomationTextSkipped(): ?bool {
+        return $this->automationTextSkipped;
     }
 
     /**
@@ -591,6 +604,7 @@ class EventTableRow implements AdditionalDataHolder, Parsable
             'automationOutcome' => fn(ParseNode $n) => $o->setAutomationOutcome($n->getStringValue()),
             'automationRunId' => fn(ParseNode $n) => $o->setAutomationRunId($n->getStringValue()),
             'automationTextFailure' => fn(ParseNode $n) => $o->setAutomationTextFailure($n->getStringValue()),
+            'automationTextSkipped' => fn(ParseNode $n) => $o->setAutomationTextSkipped($n->getBooleanValue()),
             'billableAmount' => fn(ParseNode $n) => $o->setBillableAmount($n->getFloatValue()),
             'billingStatus' => fn(ParseNode $n) => $o->setBillingStatus($n->getStringValue()),
             'blockedAt' => fn(ParseNode $n) => $o->setBlockedAt($n->getDateTimeValue()),
@@ -933,6 +947,7 @@ class EventTableRow implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('automationOutcome', $this->getAutomationOutcome());
         $writer->writeStringValue('automationRunId', $this->getAutomationRunId());
         $writer->writeStringValue('automationTextFailure', $this->getAutomationTextFailure());
+        $writer->writeBooleanValue('automationTextSkipped', $this->getAutomationTextSkipped());
         $writer->writeFloatValue('billableAmount', $this->getBillableAmount());
         $writer->writeStringValue('billingStatus', $this->getBillingStatus());
         $writer->writeDateTimeValue('blockedAt', $this->getBlockedAt());
@@ -1055,11 +1070,19 @@ class EventTableRow implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the automationTextFailure property value. Customer-visible reason a text step failed in the associated automation run.
+     * Sets the automationTextFailure property value. Customer-visible reason a text step failed or was skipped in the associated automation run.
      * @param string|null $value Value to set for the automationTextFailure property.
     */
     public function setAutomationTextFailure(?string $value): void {
         $this->automationTextFailure = $value;
+    }
+
+    /**
+     * Sets the automationTextSkipped property value. Whether the automated text was skipped before sending.
+     * @param bool|null $value Value to set for the automationTextSkipped property.
+    */
+    public function setAutomationTextSkipped(?bool $value): void {
+        $this->automationTextSkipped = $value;
     }
 
     /**

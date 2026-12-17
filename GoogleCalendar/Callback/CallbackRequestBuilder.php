@@ -30,7 +30,7 @@ class CallbackRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+     * Validates the browser authorization state and redirects to Account Settings → Connections with the connection result in the calendar query parameter.
      * @param CallbackRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<void|null>
      * @throws Exception
@@ -44,7 +44,7 @@ class CallbackRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+     * Validates the browser authorization state and redirects to Account Settings → Connections with the connection result in the calendar query parameter.
      * @param CallbackRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

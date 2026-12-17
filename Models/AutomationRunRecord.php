@@ -24,6 +24,16 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
+     * @var string|null $appointmentId Booking that triggered this run.
+    */
+    private ?string $appointmentId = null;
+    
+    /**
+     * @var DateTime|null $appointmentStartAt Original start time used to detect a rescheduled booking.
+    */
+    private ?DateTime $appointmentStartAt = null;
+    
+    /**
      * @var string|null $automationId Automation ID connected to this workflow, run, or event.
     */
     private ?string $automationId = null;
@@ -156,6 +166,22 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the appointmentId property value. Booking that triggered this run.
+     * @return string|null
+    */
+    public function getAppointmentId(): ?string {
+        return $this->appointmentId;
+    }
+
+    /**
+     * Gets the appointmentStartAt property value. Original start time used to detect a rescheduled booking.
+     * @return DateTime|null
+    */
+    public function getAppointmentStartAt(): ?DateTime {
+        return $this->appointmentStartAt;
+    }
+
+    /**
      * Gets the automationId property value. Automation ID connected to this workflow, run, or event.
      * @return string|null
     */
@@ -219,6 +245,8 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'actions' => fn(ParseNode $n) => $o->setActions($n->getCollectionOfObjectValues([AutomationActionRunRecord::class, 'createFromDiscriminatorValue'])),
+            'appointmentId' => fn(ParseNode $n) => $o->setAppointmentId($n->getStringValue()),
+            'appointmentStartAt' => fn(ParseNode $n) => $o->setAppointmentStartAt($n->getDateTimeValue()),
             'automationId' => fn(ParseNode $n) => $o->setAutomationId($n->getStringValue()),
             'automationLineage' => fn(ParseNode $n) => $o->setAutomationLineage($n->getObjectValue([AutomationRunRecord_automationLineage::class, 'createFromDiscriminatorValue'])),
             'awaitingSmsReply' => fn(ParseNode $n) => $o->setAwaitingSmsReply($n->getBooleanValue()),
@@ -352,6 +380,8 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfObjectValues('actions', $this->getActions());
+        $writer->writeStringValue('appointmentId', $this->getAppointmentId());
+        $writer->writeDateTimeValue('appointmentStartAt', $this->getAppointmentStartAt());
         $writer->writeStringValue('automationId', $this->getAutomationId());
         $writer->writeObjectValue('automationLineage', $this->getAutomationLineage());
         $writer->writeBooleanValue('awaitingSmsReply', $this->getAwaitingSmsReply());
@@ -389,6 +419,22 @@ class AutomationRunRecord implements AdditionalDataHolder, Parsable
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the appointmentId property value. Booking that triggered this run.
+     * @param string|null $value Value to set for the appointmentId property.
+    */
+    public function setAppointmentId(?string $value): void {
+        $this->appointmentId = $value;
+    }
+
+    /**
+     * Sets the appointmentStartAt property value. Original start time used to detect a rescheduled booking.
+     * @param DateTime|null $value Value to set for the appointmentStartAt property.
+    */
+    public function setAppointmentStartAt(?DateTime $value): void {
+        $this->appointmentStartAt = $value;
     }
 
     /**
